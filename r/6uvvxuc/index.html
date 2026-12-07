@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nail Moda — маникюр и педикюр, Смоленск</title>
+<meta name="description" content="Nail Moda: маникюр, покрытие, наращивание и педикюр в городе Смоленск. Запись в WhatsApp и Telegram.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5eff1;--card:#fbf8f9;--ink:#2a2124;--mute:#7c6f73;--line:#e3d8dc;--lac:#8e1b38}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.top .mark{font-family:"Tenor Sans",sans-serif;font-size:20px;letter-spacing:.5px}
+.top a.book{text-decoration:none;font-weight:600;color:var(--lac);transition:color .3s}
+/* первый экран */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-top:30px;padding-bottom:64px}
+.kicker{color:var(--mute);font-size:15px;margin:0 0 16px}
+h1{font-family:"Tenor Sans",sans-serif;font-weight:400;font-size:clamp(42px,6.4vw,84px);line-height:1;margin:0 0 22px;letter-spacing:-.5px;overflow-wrap:anywhere}
+.lead{font-size:19px;max-width:32ch;margin:0 0 28px;color:#3d3236}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--lac);color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:background .3s,transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--lac);outline-offset:3px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;color:var(--mute);font-size:15px}.trust b{color:var(--ink)}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 18px 18px}
+.photo .tag{position:absolute;left:-18px;bottom:28px;background:var(--card);border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(42,33,36,.12);font-size:14px}
+.photo .tag b{display:block;font-size:22px;font-family:"Tenor Sans"}
+/* оттенки: тап перекрашивает акцент сайта */
+.shades{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.shades .wrap{display:flex;gap:34px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.shades p{margin:0;max-width:30ch;color:var(--mute)}.shades p b{color:var(--ink);font-weight:600;display:block;font-size:19px}
+.sw{display:flex;gap:14px;flex-wrap:wrap}
+.sw button{width:44px;height:60px;border:0;border-radius:22px 22px 10px 10px;cursor:pointer;position:relative;box-shadow:inset 0 -8px 14px rgba(0,0,0,.12),inset 6px 6px 10px rgba(255,255,255,.35);transition:transform .2s}
+.sw button:hover{transform:translateY(-3px)}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:4px}
+.sw>div{width:48px;text-align:center}.sw small{display:block;text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+/* услуги */
+section{padding:80px 0}
+h2{font-family:"Tenor Sans",sans-serif;font-weight:400;font-size:clamp(30px,4.2vw,48px);line-height:1.08;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 38px;max-width:54ch}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc article{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{aspect-ratio:1/1;object-fit:cover}
+.svc .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.svc h3{margin:0;font-size:18px;font-weight:600}.svc p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.svc .p{font-family:"Tenor Sans";font-size:20px;color:var(--lac);transition:color .3s}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
+/* стерильность */
+.clean{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.clean img{border-radius:18px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.clean ul{list-style:none;margin:0;padding:0}.clean li{padding:16px 0;border-bottom:1px solid var(--line)}
+.clean li b{display:block;font-weight:600}.clean li span{color:var(--mute);font-size:15px}
+/* запись — последовательность */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.steps div{background:var(--card);border-radius:18px;padding:26px 24px;counter-increment:s}
+.steps div:before{content:counter(s);display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--lac);color:#fff;font-weight:600;margin-bottom:14px;transition:background .3s}
+.steps b{display:block;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+/* контакты */
+.contact{background:var(--ink);color:#f5eff1;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact h2{color:#fff}.contact .btn.alt{color:#fff;border-color:#fff}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px}.contact dt{color:#b8aab0}.contact dd{margin:0}
+.contact a.map{color:#fff}
+footer{padding-top:30px;padding-bottom:120px;color:var(--mute);font-size:14px}
+.draft{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(42,33,36,.15);display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 16px;font-size:14px}
+.draft a{color:var(--lac);font-weight:600;white-space:nowrap}.draft button{background:none;border:0;font-size:20px;cursor:pointer;color:var(--mute)}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;gap:30px;padding-top:10px}.photo img{aspect-ratio:4/3;border-radius:140px 140px 18px 18px}.photo .tag{left:12px}
+ .svc{grid-template-columns:1fr 1fr}.clean,.contact{grid-template-columns:1fr}.contact{padding:34px 24px}.steps{grid-template-columns:1fr}
+}
+@media (max-width:520px){.svc{grid-template-columns:1fr}.btn{width:100%}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.draft>span:first-child{flex:1;min-width:0}.draft>span:last-child{flex:none;display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="mark">Nail Moda</div><a class="book" href="#contact">Записаться</a></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="kicker">Маникюр и педикюр · Смоленск</p>
+    <h1>Nail Moda</h1>
+    <p class="lead">Аккуратный маникюр, покрытие, которое держится три недели, и стерильные инструменты для каждой гостьи.</p>
+    <div class="cta" id="cta"></div>
+    <div class="trust" id="trust"></div>
+  </div>
+  <div class="photo">
+    <img src="https://hasesites.github.io/img/n-art.webp" alt="Маникюр с тонким дизайном" width="1400" height="781" fetchpriority="high">
+    <div class="tag" id="tag"></div>
+  </div>
+</div>
+
+<div class="shades"><div class="wrap">
+  <p><b>Подберите оттенок</b>Нажмите на флакон — и сайт перекрасится. В студии палитра больше сотни цветов.</p>
+  <div class="sw" id="sw"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Услуги</h2>
+  <p class="sub">Сначала снятие и аппаратная обработка, потом покрытие. Время указали, чтобы было удобно планировать день.</p>
+  <div class="svc">
+    <article><img src="https://hasesites.github.io/img/n-mani-sq.webp" alt="Маникюр с покрытием" loading="lazy"><div class="b"><h3>Маникюр с покрытием</h3><p>Обработка, выравнивание, гель-лак. 1,5 часа.</p><div class="p">от 1 800 ₽</div></div></article>
+    <article><img src="https://hasesites.github.io/img/n-ext-sq.webp" alt="Наращивание ногтей" loading="lazy"><div class="b"><h3>Наращивание</h3><p>Любая длина и форма. 2,5 часа.</p><div class="p">от 2 800 ₽</div></div></article>
+    <article><img src="https://hasesites.github.io/img/n-art-sq.webp" alt="Дизайн ногтей" loading="lazy"><div class="b"><h3>Дизайн</h3><p>Френч, втирка, рисунки, стразы.</p><div class="p">от 100 ₽ / ноготь</div></div></article>
+    <article><img src="https://hasesites.github.io/img/n-pedi-sq.webp" alt="Педикюр" loading="lazy"><div class="b"><h3>Педикюр</h3><p>Обработка стоп и пальцев, покрытие. 1,5 часа.</p><div class="p">от 2 200 ₽</div></div></article>
+  </div>
+  <p class="note">Это черновик сайта: цены, тексты и фото — пример. В готовой версии будут ваши услуги, мастера и работы.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap clean">
+  <img src="https://hasesites.github.io/img/n-studio.webp" alt="Стерильные инструменты в крафт-пакете" loading="lazy">
+  <div>
+    <h2>Стерильно — значит при вас</h2>
+    <ul>
+      <li><b>Крафт-пакет вскрывается при вас</b><span>Инструменты проходят сухожар после каждой гостьи.</span></li>
+      <li><b>Одноразовые пилки и бафы</b><span>Новые для каждого клиента.</span></li>
+      <li><b>Гарантия на покрытие</b><span>Если скол в первую неделю — исправим бесплатно.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Как записаться</h2>
+  <p class="sub">Без звонков: напишите, в какой день удобно, — подберём время.</p>
+  <div class="steps">
+    <div><b>Напишите</b><p>В WhatsApp или Telegram — в любое время.</p></div>
+    <div><b>Выберите время</b><p>Пришлём свободные окна на неделю.</p></div>
+    <div><b>Приходите</b><p>Напомним о записи за день.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="contact">
+    <div><h2>Ждём вас</h2><div class="cta" id="cta2"></div></div>
+    <dl id="dl"></dl>
+  </div>
+</div></section>
+</main>
+<footer class="wrap">© Nail Moda, Смоленск</footer>
+<div class="draft">
+  <span>Это бесплатный черновик сайта для «Nail Moda». Понравился — напишите, доделаем под вас.</span>
+  <span><a id="drafta" href="https://wa.me/79931374214" target="_blank" rel="noopener">Обсудить</a> <button aria-label="Скрыть" onclick="this.closest('.draft').remove()">×</button></span>
+</div>
+<script>window.DEMO={"name": "Nail Moda", "full_name": "Nail Moda, дом маникюра", "city": "Смоленск", "addr": "улица Шевченко, 33", "rating": "4,9", "reviews": "297", "phone": "+7 951 712-21-11", "phone_raw": "79517122111", "wa": "https://wa.me/79517122111", "tg": "", "map": "https://2gis.ru/smolensk/firm/70000001046986835", "niche": "Маникюр и салоны красоты"};
+(function(){var d=window.DEMO||{};
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function btns(id){var h='';
+ if(d.wa)h+='<a class="btn" href="'+d.wa+'?text='+encodeURIComponent('Здравствуйте! Хочу записаться на маникюр')+'" target="_blank" rel="noopener">Записаться в WhatsApp</a>';
+ if(d.tg)h+='<a class="btn alt" href="'+d.tg+'" target="_blank" rel="noopener">Telegram</a>';
+ if(!d.wa&&d.phone_raw)h+='<a class="btn" href="tel:+'+d.phone_raw+'">Позвонить</a>';
+ document.getElementById(id).innerHTML=h;}
+btns('cta');btns('cta2');
+var t=[];if(d.addr)t.push('<span><b>'+esc(d.addr)+'</b></span>');if(d.rating)t.push('<span>★ <b>'+d.rating+'</b> в 2ГИС</span>');
+document.getElementById('trust').innerHTML=t.join('');
+var tag=document.getElementById('tag');if(d.rating){tag.innerHTML='<b>★ '+d.rating+'</b>'+(d.reviews?d.reviews+' отзывов в 2ГИС':'рейтинг в 2ГИС');}else tag.remove();
+var dl='';if(d.addr)dl+='<dt>Адрес</dt><dd>'+esc(d.city?d.city+', ':'')+esc(d.addr)+'</dd>';if(d.phone)dl+='<dt>Телефон</dt><dd><a href="tel:+'+d.phone_raw+'">'+d.phone+'</a></dd>';if(d.map)dl+='<dt>Маршрут</dt><dd><a class="map" href="'+d.map+'" target="_blank" rel="noopener">Открыть в 2ГИС</a></dd>';
+document.getElementById('dl').innerHTML=dl;
+document.getElementById('drafta').href='https://wa.me/79931374214?text='+encodeURIComponent('Здравствуйте! Посмотрела черновик сайта для «'+(d.name||'')+'»');
+var S=[['Вишня','#8e1b38'],['Роза','#b76e79'],['Нюд','#c9a49a'],['Мокко','#6b4a3f'],['Олива','#5f6b3a'],['Сапфир','#22346b']];
+var sw=document.getElementById('sw');
+S.forEach(function(s,i){var w=document.createElement('div');w.innerHTML='<button style="background:'+s[1]+'" aria-pressed="'+(i===0)+'" aria-label="'+s[0]+'"></button><small>'+s[0]+'</small>';
+ w.firstChild.onclick=function(){document.documentElement.style.setProperty('--lac',s[1]);sw.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed','false')});this.setAttribute('aria-pressed','true')};sw.appendChild(w)});
+})();
+</script>
+</body>
+</html>
