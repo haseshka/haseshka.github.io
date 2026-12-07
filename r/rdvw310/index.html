@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yak — тату-студия, Санкт-Петербург</title>
+<meta name="description" content="Yak: тату-студия в городе Санкт-Петербург. Эскиз под вас, запись в WhatsApp и Telegram.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Golos+Text:wght@400;500;700&family=Ruslan+Display&family=Cormorant+Garamond:ital,wght@1,300&family=Manrope:wght@200&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#efe8da;--paper2:#e6dcc8;--ink:#141210;--red:#c3271b;--mute:#6b6257}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* бумага: лёгкое зерно без картинок */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(20,18,16,.08) 1px,transparent 1px);background-size:3px 3px;z-index:0}
+main,header,footer{position:relative;z-index:1}
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.top .mark{font-family:"Rubik Mono One",sans-serif;font-size:15px;letter-spacing:.5px}
+.top nav{display:flex;gap:22px;font-size:15px}.top nav a{text-decoration:none}.top nav a:hover{color:var(--red)}
+/* первый экран: лист эскизов */
+.hero{padding-top:56px;padding-bottom:36px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.ribbon{position:relative;display:inline-block;margin:0 0 22px}
+.ribbon svg{display:block;width:min(560px,100%);height:auto}
+.hero h1{font-family:"Rubik Mono One",sans-serif;font-weight:400;font-size:clamp(40px,7.4vw,92px);line-height:.95;margin:0 0 18px;letter-spacing:-1px;text-transform:uppercase;overflow-wrap:anywhere}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:20px;max-width:30ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:16px;box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--mute)}
+.meta b{color:var(--ink)}
+/* правая часть: «флеш» из штампов */
+.flash{border:2px solid var(--ink);padding:18px;background:var(--paper2);transform:rotate(1.2deg);box-shadow:8px 8px 0 var(--ink)}
+.flash .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flash svg{width:100%;height:auto;display:block}
+.flash .cap{font-family:"Rubik Mono One";font-size:11px;letter-spacing:1px;margin-top:12px;display:flex;justify-content:space-between}
+/* стили — каждое название набрано «своим» шрифтом */
+section{padding:72px 0;border-top:2px solid var(--ink)}
+h2{font-family:"Rubik Mono One",sans-serif;font-weight:400;font-size:clamp(26px,4vw,44px);text-transform:uppercase;margin:0 0 8px;line-height:1}
+.sub{color:var(--mute);margin:0 0 34px;max-width:52ch}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}
+.styles>div{padding:26px 22px 24px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);min-height:168px;display:flex;flex-direction:column;justify-content:space-between}
+.styles>div:nth-child(3n){border-right:0}.styles>div:nth-last-child(-n+3){border-bottom:0}
+.styles .nm{font-size:34px;line-height:1.05}
+.styles p{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.s1 .nm{font-family:"Rubik Mono One";font-size:24px}
+.s2 .nm{font-family:"Ruslan Display";font-size:36px}
+.s3 .nm{font-family:"Cormorant Garamond";font-style:italic;font-weight:300;font-size:40px}
+.s4 .nm{font-family:"Manrope";font-weight:200;letter-spacing:6px;font-size:28px}
+.s5 .nm{font-family:"Golos Text";font-weight:700;font-size:30px;color:var(--red)}
+.s6 .nm{font-family:"Rubik Mono One";font-size:22px;-webkit-text-stroke:1.5px var(--ink);color:transparent}
+/* цены */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.price .r{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed var(--ink)}
+.price .r span:first-child{flex:none}.price .r i{flex:1;border-bottom:2px dotted rgba(20,18,16,.35);transform:translateY(-5px)}
+.price .r b{font-family:"Rubik Mono One";font-weight:400;font-size:16px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+/* как записаться — последовательность */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.steps div{counter-increment:s;padding-top:58px;position:relative}
+.steps div:before{content:counter(s);position:absolute;top:0;left:0;font-family:"Rubik Mono One";font-size:40px;color:var(--red);line-height:1}
+.steps b{display:block;margin-bottom:6px}.steps p{margin:0;color:var(--mute);font-size:15px}
+/* уход */
+.care{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.care ul{margin:0;padding:0;list-style:none}.care li{padding:12px 0 12px 34px;border-bottom:1px solid rgba(20,18,16,.18);position:relative}
+.care li:before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:700}
+.care .ok li:before{content:"✓";color:var(--ink)}
+/* контакты */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact .big{font-family:"Rubik Mono One";font-size:clamp(22px,3vw,32px);line-height:1.2;margin:0 0 16px;text-transform:uppercase}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}.contact dt{color:var(--mute)}.contact dd{margin:0}
+.rate{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--ink);padding:10px 14px;text-decoration:none;font-weight:700}
+.rate span{color:var(--red)}
+footer{border-top:2px solid var(--ink);padding-top:26px;padding-bottom:110px;font-size:14px;color:var(--mute)}
+/* плашка черновика */
+.draft{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;background:var(--ink);color:var(--paper);display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 16px;font-size:14px;box-shadow:4px 4px 0 var(--red)}
+.draft a{color:#fff;font-weight:700;white-space:nowrap}
+.draft button{background:none;border:0;color:var(--paper);font-size:20px;cursor:pointer;padding:0 4px}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:34px}.flash{margin-right:8px}.flash{transform:none;max-width:420px}
+ .styles{grid-template-columns:1fr 1fr}.styles>div{border-right:2px solid var(--ink)!important;border-bottom:2px solid var(--ink)!important}.styles>div:nth-child(2n){border-right:0!important}
+ .price,.care,.contact{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+ .top nav{display:none}
+}
+@media (max-width:520px){.styles{grid-template-columns:1fr}.styles>div{border-right:0!important}.steps{grid-template-columns:1fr}.hero p.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.draft>span:first-child{flex:1;min-width:0}.draft>span:last-child{flex:none;display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="mark">Yak</div>
+  <nav><a href="#styles">Стили</a><a href="#price">Цены</a><a href="#how">Запись</a><a href="#contact">Контакты</a></nav>
+</header>
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="ribbon" aria-hidden="true">
+      <svg viewBox="0 0 560 92"><path d="M40 22h480l-26 24 26 24H40l26-24z" fill="#c3271b" stroke="#141210" stroke-width="3"/><path d="M4 34h52l-16 17 16 17H4l14-17z" fill="#efe8da" stroke="#141210" stroke-width="3"/><path d="M504 34h52l-14 17 14 17h-52l16-17z" fill="#efe8da" stroke="#141210" stroke-width="3"/><text x="280" y="55" text-anchor="middle" font-family="Rubik Mono One" font-size="20" fill="#efe8da" letter-spacing="2">ТАТУ-СТУДИЯ · Санкт-Петербург</text></svg>
+    </div>
+    <h1>Yak</h1>
+    <p class="lead">Эскиз под вашу идею, чистая работа и честный уход после сеанса. Напишите — обсудим идею и подберём дату.</p>
+    <div class="cta" id="cta"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="flash" aria-hidden="true">
+    <div class="grid">
+      <svg viewBox="0 0 100 100"><path d="M50 8l11 27 29 2-22 19 7 29-25-16-25 16 7-29-22-19 29-2z" fill="#c3271b" stroke="#141210" stroke-width="3" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M50 90C20 66 8 50 8 33a20 20 0 0142-9 20 20 0 0142 9c0 17-12 33-42 57z" fill="#efe8da" stroke="#141210" stroke-width="3"/><path d="M12 70L88 26" stroke="#c3271b" stroke-width="3.5"/><path d="M88 26l-12 1 5 9z" fill="#c3271b"/><path d="M12 70l6-12M12 70l12-4" stroke="#c3271b" stroke-width="3"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M50 6l8 54H42z" fill="#efe8da" stroke="#141210" stroke-width="3"/><path d="M32 60h36v6H32z" fill="#141210"/><path d="M46 66h8v20l-4 8-4-8z" fill="#c3271b" stroke="#141210" stroke-width="2.5"/></svg>
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#141210" stroke-width="3"/><circle cx="50" cy="50" r="16" fill="#c3271b" stroke="#141210" stroke-width="3"/><path d="M50 10v18M50 72v18M10 50h18M72 50h18" stroke="#141210" stroke-width="3"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M14 62c18-30 54-30 72 0-18 18-54 18-72 0z" fill="#efe8da" stroke="#141210" stroke-width="3"/><circle cx="50" cy="58" r="11" fill="#141210"/><circle cx="54" cy="54" r="3" fill="#efe8da"/><path d="M50 22v12M30 28l6 10M70 28l-6 10" stroke="#c3271b" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 100 100"><path d="M18 30c20-14 44-14 64 0-4 32-24 52-32 58-8-6-28-26-32-58z" fill="#141210"/><path d="M50 30v44" stroke="#efe8da" stroke-width="3"/><path d="M34 44h32" stroke="#c3271b" stroke-width="4"/></svg>
+    </div>
+    <div class="cap"><span>FLASH</span><span>№ 01</span></div>
+  </div>
+</div>
+
+<section id="styles"><div class="wrap">
+  <h2>Стили</h2>
+  <p class="sub">Работаем в разных техниках. Не знаете, какой стиль ваш, — пришлите пару референсов, подскажем.</p>
+  <div class="styles">
+    <div class="s1"><div class="nm">Олдскул</div><p>Чёткий контур, плотный цвет, классические сюжеты.</p></div>
+    <div class="s2"><div class="nm">Леттеринг</div><p>Надписи и шрифтовые композиции на любом языке.</p></div>
+    <div class="s3"><div class="nm">Файнлайн</div><p>Тонкие линии, деликатные небольшие работы.</p></div>
+    <div class="s4"><div class="nm">МИНИМАЛИЗМ</div><p>Простые знаки и символы, быстро заживают.</p></div>
+    <div class="s5"><div class="nm">Цвет</div><p>Яркие пигменты, проработанные переходы.</p></div>
+    <div class="s6"><div class="nm">Блэкворк</div><p>Графика и заливки чёрным, орнаменты.</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>Цены</h2>
+  <p class="sub">Точную стоимость назовём после эскиза: она зависит от размера, места и детализации.</p>
+  <div class="price">
+    <div class="r"><span>Мини-тату до 5 см</span><i></i><b>от 3 000 ₽</b></div>
+    <div class="r"><span>Эскиз по вашей идее</span><i></i><b>бесплатно</b></div>
+    <div class="r"><span>Работа до 10 см</span><i></i><b>от 5 000 ₽</b></div>
+    <div class="r"><span>Перекрытие старой тату</span><i></i><b>от 7 000 ₽</b></div>
+    <div class="r"><span>Час работы мастера</span><i></i><b>от 4 000 ₽</b></div>
+    <div class="r"><span>Коррекция в течение месяца</span><i></i><b>бесплатно</b></div>
+  </div>
+  <p class="note">Это черновик сайта: цены и тексты — пример. В готовой версии будут ваши цены, мастера и фото работ.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>Как записаться</h2>
+  <p class="sub">Без звонков, всё в переписке.</p>
+  <div class="steps">
+    <div><b>Идея</b><p>Напишите в WhatsApp или Telegram, что хотите и где.</p></div>
+    <div><b>Эскиз</b><p>Мастер рисует вариант и правит его вместе с вами.</p></div>
+    <div><b>Сеанс</b><p>Стерильные расходники, вскрываются при вас.</p></div>
+    <div><b>Уход</b><p>Даём памятку и бесплатную коррекцию.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap care">
+  <div><h2>Перед сеансом</h2><p class="sub">Чтобы тату легла ровно и зажила быстро.</p></div>
+  <div>
+    <ul><li>Алкоголь за сутки до сеанса</li><li>Загар и солярий на месте будущей тату</li><li>Энергетики и крепкий кофе утром</li></ul>
+    <ul class="ok"><li>Выспаться и плотно поесть</li><li>Взять удобную одежду</li></ul>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div>
+    <p class="big">Запишитесь на консультацию</p>
+    <div class="cta" id="cta2"></div>
+  </div>
+  <div>
+    <dl id="dl"></dl>
+    <p style="margin-top:22px"><a class="rate" id="rate" target="_blank" rel="noopener"></a></p>
+  </div>
+</div></section>
+</main>
+<footer class="wrap">© Yak, Санкт-Петербург</footer>
+<div class="draft" id="draft">
+  <span>Это бесплатный черновик сайта для «Yak». Понравился — напишите, доделаем под вас.</span>
+  <span><a id="drafta" href="https://wa.me/79931374214?text=" target="_blank" rel="noopener">Обсудить</a> <button aria-label="Скрыть" onclick="this.closest('.draft').remove()">×</button></span>
+</div>
+<script>window.DEMO={"name": "Yak", "full_name": "Yak, тату-студия", "city": "Санкт-Петербург", "addr": "проспект Обуховской Обороны, 112 к2 лит З", "rating": "5,0", "reviews": "5", "phone": "+7 995 980-73-57", "phone_raw": "79959807357", "wa": "https://wa.me/79959807357", "tg": "", "map": "https://2gis.ru/spb/firm/70000001115614270", "niche": "Тату-салоны"};
+(function(){var d=window.DEMO||{};
+function btns(id){var h='';
+ if(d.wa)h+='<a class="btn" href="'+d.wa+'?text='+encodeURIComponent('Здравствуйте! Хочу записаться на консультацию')+'" target="_blank" rel="noopener">Записаться в WhatsApp</a>';
+ if(d.tg)h+='<a class="btn alt" href="'+d.tg+'" target="_blank" rel="noopener">Telegram</a>';
+ if(d.phone_raw)h+='<a class="btn alt" href="tel:+'+d.phone_raw+'">Позвонить</a>';
+ document.getElementById(id).innerHTML=h;}
+btns('cta');btns('cta2');
+var m=[];if(d.addr)m.push('<span><b>'+esc(d.addr)+'</b></span>');if(d.rating)m.push('<span>★ <b>'+d.rating+'</b>'+(d.reviews?' · '+d.reviews+' отзывов в 2ГИС':'')+'</span>');
+document.getElementById('meta').innerHTML=m.join('');
+var dl='';if(d.addr)dl+='<dt>Адрес</dt><dd>'+esc(d.city?d.city+', ':'')+esc(d.addr)+'</dd>';if(d.phone)dl+='<dt>Телефон</dt><dd><a href="tel:+'+d.phone_raw+'">'+d.phone+'</a></dd>';dl+='<dt>Запись</dt><dd>по предварительной договорённости</dd>';
+document.getElementById('dl').innerHTML=dl;
+var r=document.getElementById('rate');if(d.map){r.href=d.map;r.innerHTML=(d.rating?'<span>★ '+d.rating+'</span> ':'')+'Отзывы и маршрут в 2ГИС';}else r.remove();
+document.getElementById('drafta').href='https://wa.me/79931374214?text='+encodeURIComponent('Здравствуйте! Посмотрел черновик сайта для «'+(d.name||'')+'»');
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+})();
+</script>
+</body>
+</html>
