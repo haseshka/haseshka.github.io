@@ -1,0 +1,614 @@
+<!doctype html><html lang="ru" data-theme="ink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'sha256-0vjc5uhx6bBUgyxFL6PpLbtXo6wJ5fUeKZMw77v1EPU='; script-src 'sha256-9WC15JaA7fIbIWfDmOdTkedJfWnKnc6B8qezxAECIy8='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; manifest-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Winter: тату-студия в городе Омск</title><meta name="description" content="Тату-студия Winter, Омск. Блэкворк и графика, Реализм, Ориентал и Япония, Дотворк и орнамент. Запись на консультацию в WhatsApp или Telegram."><meta name="robots" content="noindex, nofollow"><meta property="og:type" content="website"><meta property="og:title" content="Winter: тату-студия в городе Омск"><meta property="og:description" content="Тату-студия Winter, Омск. Блэкворк и графика, Реализм, Ориентал и Япония, Дотворк и орнамент. Запись на консультацию в WhatsApp или Telegram."><meta name="theme-color" content="#0b0a09"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b0a09%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-family%3D%27Arial%20Black%2CArial%27%20font-weight%3D%27900%27%20font-size%3D%2736%27%20text-anchor%3D%27middle%27%20fill%3D%27%23efe8dc%27%3EW%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="preload" href="../_t/dela-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../_t/ink-fonts.css"><style>/* Тату-студия «Тушь». Темы: ink (по умолчанию, тёмная) и bone (светлая). */
+:root{
+  --bg:#1a0d0c;--bg2:#241310;--bg3:#2e1914;--fg:#ecdfcb;--mute:#a8927c;--line:rgba(236,223,203,.14);--acc:#c23b26;--gold:#a8835a;
+
+  --disp:"Dela Gothic One","Arial Black",Impact,sans-serif;
+  --text:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --pad:clamp(18px,3.4vw,56px);--ease:cubic-bezier(.16,1,.3,1);--bar:68px
+}
+[data-theme="bone"]{--bg:#e9dfcf;--bg2:#ded2bf;--bg3:#d3c5ae;--fg:#1e1210;--mute:#6f5c4c;--line:rgba(30,18,16,.16);--acc:#b0301f}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--bar);background:var(--bg)}
+body{margin:0;color:var(--fg);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:var(--bg);padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+.tiny{font-size:13px;color:var(--mute);margin-top:14px;max-width:46ch}
+
+/* типографика */
+.h2{font:400 clamp(40px,5.6vw,92px)/.88 var(--disp);letter-spacing:-.02em;text-transform:uppercase}
+.ln{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.04em;margin-bottom:-.04em}
+.ln>span{display:inline-block;transform:translateY(108%);transition:transform 1.25s var(--ease)}
+.ln+.ln>span{transition-delay:.08s}
+.in .ln>span,.ln.in>span{transform:none}
+.sec{padding:clamp(80px,10vw,150px) 0}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(40px,6vw,80px);flex-wrap:wrap}
+.sec-note{color:var(--mute);max-width:36ch;font-size:16px}
+.slot{color:var(--mute);font-style:italic}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rvi{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
+.rvi img{transform:scale(1.18);transition:transform 1.8s var(--ease)}
+.rvi.in{clip-path:inset(0 0 0 0)}
+.rvi.in img{transform:none}
+
+/* кнопки */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;
+  background:var(--fg);color:var(--bg);font:500 16px/1 var(--text);letter-spacing:.01em;border:1px solid var(--fg);
+  transition:background .4s var(--ease),color .4s var(--ease),transform .5s var(--ease);will-change:transform}
+.btn:hover{background:transparent;color:var(--fg)}
+.btn-line{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-line:hover{border-color:var(--fg)}
+.pill{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:background .3s,color .3s}
+.pill:hover{background:var(--fg);color:var(--bg)}
+
+/* шапка */
+.demo-bar{position:relative;z-index:60;background:var(--fg);color:var(--bg);font-size:13px;padding:8px var(--pad);text-align:center}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:32px;padding:0 var(--pad);
+  transition:background .4s,border-color .4s,transform .5s var(--ease);border-bottom:1px solid transparent}
+.demo-bar~.bar{top:33px}
+.bar.solid{background:var(--bg);border-color:var(--line);top:0}
+.bar.hide{transform:translateY(-100%)}
+.logo{font:400 18px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{opacity:.7;transition:opacity .3s}
+.nav a:hover{opacity:1}
+.burger{display:none;width:44px;height:44px;background:none;border:0;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--fg);transition:transform .4s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:26px}
+.burger[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* первый экран */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#140908;color:#ecdfcb}
+.h-media{position:absolute;inset:0}
+.h-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.gl .h-img{opacity:1}
+#ink{position:absolute;inset:0;width:100%;height:100%;display:block;background:#140908}
+.gl #ink{background:transparent}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,9,8,.6) 0,transparent 24%,transparent 52%,rgba(20,9,8,.82) 100%)}
+.h-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--bar) + 40px) var(--pad) clamp(28px,4vw,56px);pointer-events:none}
+.h-in a{pointer-events:auto}
+.h-kick{display:flex;gap:18px;font-size:14px;letter-spacing:.04em;opacity:.8;margin-bottom:auto;padding-top:24px}
+.h-kick span+span::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:18px;opacity:.6}
+.h-name{font:400 clamp(56px,11vw,190px)/.82 var(--disp);letter-spacing:-.035em;text-transform:uppercase;color:#ecdfcb;margin:0 0 clamp(24px,3vw,44px) -.04em}
+.h-name .ln>span{transition-duration:1.6s}
+.h-name .ln:nth-child(2)>span{transition-delay:.12s}
+.h-name .ln:nth-child(3)>span{transition-delay:.24s}
+.h-foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:32px;align-items:end}
+.h-lead{max-width:34ch;font-size:17px;opacity:.85}
+.h-cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{background:#ecdfcb;color:#1a0d0c;border-color:#ecdfcb}
+.hero .btn:hover{background:transparent;color:#ecdfcb}
+.hero .btn-line{background:transparent;color:#ecdfcb;border-color:rgba(239,232,220,.3)}
+.h-rate{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.h-rate b{font:400 44px/1 var(--disp)}
+.h-rate span{font-size:13px;opacity:.7}
+.h-hint{position:absolute;z-index:2;right:var(--pad);top:50%;writing-mode:vertical-rl;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.45}
+.h-foot,.h-kick,.h-hint{opacity:0;transition:opacity 1.4s var(--ease) .9s}
+.loaded .h-foot{opacity:1}.loaded .h-kick{opacity:.8}.loaded .h-hint{opacity:.45}
+
+/* манифест */
+.mani{padding:clamp(110px,16vw,240px) var(--pad) 0;max-width:1600px;margin:0 auto}
+.mani-t{font:500 clamp(30px,4.6vw,74px)/1.08 var(--text);letter-spacing:-.025em;max-width:22ch}
+.mani-t .wd{opacity:.14;transition:opacity .5s linear}
+.mani-t .wd.on{opacity:1}
+
+/* работы: горизонтальная лента */
+.work{position:relative}
+.work-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:calc(var(--bar) + 10px) 0 28px}
+.work-head{display:flex;align-items:flex-end;gap:28px;padding:0 var(--pad);margin-bottom:clamp(20px,3vh,40px);flex-wrap:wrap}
+.work-head .h2{margin-right:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px;transition:background .3s,color .3s,border-color .3s}
+.chip:hover{border-color:var(--fg)}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.work-count{font-size:14px;color:var(--mute)}
+.work-count span{font-family:var(--disp);color:var(--fg);font-size:22px}
+.track-wrap{flex:1;min-height:0;display:flex;align-items:center}
+.track{--th:min(60vh,640px);display:flex;gap:clamp(14px,2vw,32px);padding:0 var(--pad);height:var(--th);will-change:transform}
+.w{--fh:var(--th);--ar:.75;margin:0;flex:none;height:var(--fh);display:flex;flex-direction:column;transition:opacity .5s var(--ease),transform .8s var(--ease)}
+.w.sq{--ar:1}.w.wide{--ar:1.333}
+.w[hidden]{display:none}
+.w-open{flex:none;height:calc(var(--fh) - 36px);width:calc((var(--fh) - 36px) * var(--ar));padding:0;border:0;background:var(--bg2);overflow:hidden;border-radius:4px;cursor:none}
+.w-open img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .8s}
+.w figcaption{max-width:100%}
+.w-open:hover img{transform:scale(1.045)}
+.w figcaption{display:flex;gap:12px;align-items:baseline;padding-top:12px;font-size:14px;color:var(--mute)}
+.w figcaption span{font-family:var(--disp);color:var(--fg)}
+.w figcaption em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:auto}
+.work-bar{height:2px;background:var(--line);margin:clamp(18px,3vh,32px) var(--pad) 0;position:relative;overflow:hidden}
+.work-bar i{position:absolute;inset:0;background:var(--fg);transform-origin:0 50%;transform:scaleX(0)}
+
+/* стили */
+.s-list{border-top:1px solid var(--line)}
+.s-list li{border-bottom:1px solid var(--line);position:relative;transition:opacity .5s var(--ease)}
+.s-list:hover li{opacity:.28}
+.s-list li:hover{opacity:1}
+.s-list a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(18px,2.4vw,34px) 0;cursor:none}
+.s-n{font:400 clamp(26px,3.2vw,52px)/1 var(--disp);text-transform:uppercase;letter-spacing:-.02em;transition:transform .7s var(--ease)}
+.s-list a:hover .s-n{transform:translateX(18px)}
+.s-d{color:var(--mute);max-width:42ch;font-size:16px}
+.s-thumb{display:none}
+.s-float{position:fixed;left:0;top:0;width:min(300px,24vw);aspect-ratio:3/4;object-fit:cover;pointer-events:none;z-index:40;border-radius:4px;
+  opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .4s var(--ease);will-change:transform}
+.s-float.on{opacity:1}
+
+/* цены */
+.p-list{border-top:1px solid var(--line)}
+.p-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:clamp(16px,1.6vw,22px) 0;border-bottom:1px solid var(--line)}
+.p-t h3{font:500 clamp(18px,1.5vw,22px)/1.2 var(--text);letter-spacing:-.01em}
+.p-t p{color:var(--mute);margin-top:6px;font-size:15px}
+.p-p{font:400 clamp(20px,2vw,30px)/1 var(--disp);white-space:nowrap;letter-spacing:-.02em}
+.dep{margin-top:20px}
+.p-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,4vw,56px);padding:clamp(24px,3vw,40px);background:var(--bg2);border-radius:6px;flex-wrap:wrap}
+.p-cta p{font:500 clamp(17px,1.4vw,20px)/1.3 var(--text);max-width:34ch}
+
+/* процесс */
+.pr-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:start}
+.steps{position:relative;display:grid;gap:clamp(22px,2.6vw,36px);padding-left:40px}
+.needle{position:absolute;left:6px;top:8px;bottom:8px;width:2px;height:calc(100% - 16px);overflow:visible}
+.needle line{stroke:var(--fg);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:100;stroke-dashoffset:100}
+.steps li{position:relative}
+.steps li::before{content:"";position:absolute;left:-39px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:1.5px solid var(--fg)}
+.st-n{display:block;font:400 15px/1 var(--disp);color:var(--acc);margin-bottom:12px}
+.steps h3{font:500 clamp(18px,1.5vw,22px)/1.2 var(--text);margin-bottom:6px}
+.steps p{color:var(--mute);max-width:40ch}
+.pr-phs{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin-left:auto}
+.pr-ph{margin:0;border-radius:4px;overflow:hidden}
+.pr-ph img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pr-ph:nth-child(2){margin-top:22%}
+
+/* о студии */
+.ab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:end}
+.ab-ph{margin:0;border-radius:4px;overflow:hidden}
+.ab-ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ab-t{font:400 clamp(17px,1.4vw,20px)/1.5 var(--text);letter-spacing:-.01em;margin:clamp(24px,3vw,44px) 0;max-width:30ch}
+.ab-t.is-demo{color:var(--mute);font-style:italic}
+.facts{margin:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0}
+.facts a{border-bottom:1px solid var(--line);transition:border-color .3s}
+.facts a:hover{border-color:var(--fg)}
+
+/* запись */
+.bk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px);align-items:start}
+.bk-left{position:sticky;top:calc(var(--bar) + 24px)}
+.bk-left .sec-note{margin-top:28px}
+.booking{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,44px)}
+fieldset{border:0;margin:0 0 24px;padding:0}
+legend{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;transition:background .3s var(--ease),color .3s,border-color .3s}
+.opts label:hover span{border-color:var(--fg)}
+.opts input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.opts input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.idea{display:grid;gap:10px;margin-bottom:24px}
+.idea span,.msg span{font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+textarea{width:100%;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--line);font:400 17px/1.5 var(--text);padding:8px 0;resize:vertical}
+textarea:focus{outline:none;border-color:var(--fg)}
+textarea::placeholder{color:var(--mute);opacity:.6}
+.msg pre{white-space:pre-wrap;font:400 15px/1.55 var(--text);margin:10px 0 24px;padding:16px 18px;border-radius:6px;background:var(--bg);min-height:60px}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.copied{margin-top:12px;color:var(--acc)}
+
+/* вопросы */
+.fq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,110px)}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:18px 48px 18px 0;position:relative;font:500 17px/1.35 var(--text)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before,.qa summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:1.5px;background:var(--fg);transition:transform .5s var(--ease)}
+.qa summary::after{transform:rotate(90deg)}
+.qa details[open] summary::after{transform:rotate(0)}
+.qa p{color:var(--mute);padding:0 0 24px;max-width:58ch}
+
+/* контакты */
+.contacts{padding-bottom:clamp(80px,10vw,160px)}
+.big-cta{display:block;font:400 clamp(40px,6.4vw,110px)/.88 var(--disp);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:clamp(40px,6vw,90px);cursor:none}
+.big-cta .ln:nth-child(2){color:transparent;-webkit-text-stroke:1.5px var(--fg);transition:color .6s var(--ease)}
+.big-cta:hover .ln:nth-child(2){color:var(--fg)}
+.c-facts{max-width:860px;margin-left:auto}
+.c-facts dd{font-size:clamp(17px,1.5vw,21px)}
+
+/* подвал */
+.foot{background:radial-gradient(70% 90% at 85% 100%,#2c1510 0,transparent 70%),var(--bg);border-top:1px solid var(--line);padding:clamp(48px,6vw,90px) 0 calc(36px + env(safe-area-inset-bottom));overflow:hidden}
+.f-name{font:400 clamp(48px,10vw,170px)/.8 var(--disp);text-transform:uppercase;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--line);white-space:nowrap;margin-bottom:clamp(40px,5vw,80px)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px)}
+.legal{font-size:13px;line-height:1.6;color:var(--mute)}
+.legal h2{font:500 13px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);margin-bottom:14px}
+.legal p{margin-bottom:6px}
+.legal b{font-weight:500;color:var(--fg)}
+.legal a{border-bottom:1px solid var(--line)}
+.credits{margin-top:32px;font-size:12px;color:var(--mute);max-width:90ch}
+.credits summary{cursor:pointer;margin-bottom:8px}
+.credits li{margin-bottom:3px}
+.credits a{border-bottom:1px solid var(--line)}
+.copy{margin-top:28px;font-size:12px;color:var(--mute)}
+.actionbar{display:none}
+
+/* курсор */
+.cursor{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:none;will-change:transform}
+.cursor span{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ecdfcb;color:#1a0d0c;
+  display:flex;align-items:center;justify-content:center;font:500 0px/1 var(--text);letter-spacing:.02em;
+  transition:width .25s ease,height .25s ease,margin .25s ease,font-size .2s}
+.cursor.big span{width:84px;height:84px;margin:-42px 0 0 -42px;font-size:12px}
+@media (hover:hover) and (pointer:fine){.cursor{display:block}}
+@media not ((hover:hover) and (pointer:fine)){.w-open,.s-list a,.big-cta{cursor:pointer}}
+
+/* просмотр фото */
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(7,6,6,.97);color:#ecdfcb;overscroll-behavior:contain}
+.lb[open]{display:grid;grid-template-rows:auto 1fr auto;animation:lbin .5s var(--ease)}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb::backdrop{background:rgba(7,6,6,.85)}
+.lb-top,.lb-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad)}
+.lb-top span{font-size:14px;opacity:.8}
+.lb-bot p{margin:0;font-size:12px;opacity:.6;text-align:center;flex:1}
+.lb-bot a{border-bottom:1px solid rgba(239,232,220,.3)}
+.lb button{background:none;border:1px solid rgba(239,232,220,.25);color:#ecdfcb;min-height:46px;min-width:46px;padding:0 18px;border-radius:999px;transition:background .3s,color .3s}
+.lb button:hover{background:#ecdfcb;color:#1a0d0c}
+.lb-stage{overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pinch-zoom;min-height:0;padding:0 var(--pad)}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;transition:transform .5s var(--ease),opacity .4s;user-select:none;border-radius:3px}
+.lb-stage.zoom img{cursor:zoom-out}
+.lb-stage img.fade{opacity:0}
+
+/* политика */
+.doc .bar{position:sticky}
+.doc-in{max-width:760px;padding-top:calc(var(--bar) + 40px);padding-bottom:96px}
+.doc-in h1{font:400 clamp(34px,5vw,60px)/1 var(--disp);text-transform:uppercase;margin-bottom:28px}
+.doc-in h2{font:500 20px/1.3 var(--text);margin:32px 0 10px}
+.doc-in p{color:var(--mute);margin-bottom:12px}
+.demo-note{border:1px solid var(--line);padding:12px 16px;border-radius:6px}
+
+/* адаптив */
+@media (max-width:980px){
+  .nav{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);background:var(--bg);
+    clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease)}
+  .nav.open{clip-path:inset(0 0 0 0)}
+  .nav a{font:400 clamp(40px,11vw,64px)/1.05 var(--disp);text-transform:uppercase;opacity:1}
+  .burger{display:block}
+  .bar>.pill{display:none}
+  .h-foot{grid-template-columns:1fr;gap:22px}
+  .h-rate{align-items:flex-start;text-align:left;flex-direction:row;gap:12px;align-items:baseline}
+  .h-rate b{font-size:30px}
+  .h-hint{display:none}
+  .pr-grid,.ab-grid,.bk-grid,.fq-grid,.f-grid{grid-template-columns:1fr}
+  .bk-left{position:static}
+  .s-list a{grid-template-columns:1fr;gap:6px;padding-right:110px}
+  .s-thumb{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);width:84px;height:104px;object-fit:cover;border-radius:3px}
+  .s-list:hover li{opacity:1}
+  .s-float{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .demo-bar~.bar{top:0}
+  .demo-bar{font-size:12px}
+  .h-name{font-size:clamp(54px,17vw,120px)}
+  .h-cta .btn{flex:1 1 auto}
+  .work{height:auto!important}
+  .work-pin{position:relative;height:auto;padding:0}
+  .track-wrap{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .track-wrap::-webkit-scrollbar{display:none}
+  .track{--th:min(62vh,500px);transform:none!important}
+  .w{scroll-snap-align:center}
+  .p-list li{grid-template-columns:1fr;gap:10px}
+  .facts div{grid-template-columns:1fr;gap:2px}
+  .pr-ph:nth-child(2){margin-top:20%}
+  .go .btn{flex:1 1 100%}
+  .actionbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--bg);border-top:1px solid var(--line);
+    transform:translateY(110%);transition:transform .6s var(--ease)}
+  .actionbar.show{transform:none}
+  .actionbar .btn{flex:1;min-height:50px}
+  .lb-bot p{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .ln>span{transform:none}.rv{opacity:1;transform:none}.rvi{clip-path:none}.rvi img{transform:none}
+  .mani-t .wd{opacity:1}
+}
+
+/* галерейные детали: печать, вертикальные подписи, мазок кисти */
+.seal{display:inline-grid;place-items:center;width:58px;height:58px;background:var(--acc);color:#f3e6d2;border-radius:4px;
+  font:400 26px/1 var(--disp);transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(243,230,210,.85),inset 0 0 0 5px var(--acc);
+  -webkit-mask:var(--sealmask,none);filter:saturate(1.05)}
+.h-seal{position:absolute;z-index:3;right:var(--pad);top:calc(var(--bar) + 36px)}
+.vlabel{writing-mode:vertical-rl;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.sec-rail{position:absolute;left:calc(var(--pad) * .35);top:clamp(96px,14vw,200px)}
+.sec{position:relative}
+.brush{display:block;width:min(420px,60vw);height:22px;color:var(--acc);opacity:.9;margin-top:22px}
+.mani{position:relative}
+.mani-by{display:flex;align-items:center;gap:18px;margin-top:40px;color:var(--mute);font-size:14px}
+.w figcaption span{color:var(--acc)}
+.st-n{color:var(--acc)}
+.p-p{color:var(--fg)}
+.p-cta{background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.booking{background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.msg pre{background:rgba(0,0,0,.18)}
+.big-cta .ln:nth-child(2){-webkit-text-stroke-color:var(--acc)}
+.big-cta:hover .ln:nth-child(2){color:var(--acc)}
+.f-seal{margin-bottom:28px}
+@media (max-width:760px){.seal{width:46px;height:46px;font-size:20px}.sec-rail{display:none}}
+.track{align-items:flex-start}
+.w{--fh:calc(var(--th) * .86)}
+.w:nth-child(even){align-self:flex-end}
+.w:nth-child(3n){--fh:calc(var(--th) * .72);align-self:center}
+@media (max-width:760px){.w,.w:nth-child(3n){--fh:var(--th);align-self:flex-start}}
+
+/* журнальный ритм: тёмные разделы с разводами туши, светлые на бумаге */
+.sec,.work{background-color:var(--bg)}
+.prices{background:url("../_t/ink-0.jpg") center/cover no-repeat,var(--bg)}
+.about{background:url("../_t/ink-1.jpg") center/cover no-repeat,var(--bg)}
+.contacts{background:url("../_t/ink-2.jpg") center/cover no-repeat,var(--bg)}
+.work{background:url("../_t/ink-1.jpg") center/cover no-repeat,var(--bg)}
+.light{--bg:#e8ddcc;--bg2:#ddd0bb;--bg3:#d4c5ad;--fg:#1d100d;--mute:#6c5747;--line:rgba(29,16,13,.15);--acc:#a52c1c;
+  color:var(--fg);background:url("../_t/paper-light-0.jpg") center/cover no-repeat,var(--bg)!important}
+.process.light{background:url("../_t/paper-light-1.jpg") center/cover no-repeat,var(--bg)!important}
+.light .slot{color:var(--mute)}
+.light ::selection{background:var(--fg);color:var(--bg)}
+.light .s-thumb,.light .pr-ph,.light .ab-ph,.light .s-float{box-shadow:0 24px 50px -28px rgba(29,16,13,.55)}
+.contacts{padding-bottom:clamp(80px,10vw,160px)}
+</style></head><body><a class="skip" href="#work">К работам</a><div class="demo-bar" role="note">Демо-сайт для Winter. Фото работ других мастеров по открытой лицензии, цены примерные.</div><header class="bar"><a class="logo" href="#top">Winter</a><nav class="nav" id="nav" aria-label="Разделы"><a href="#work">Работы</a><a href="#styles">Стили</a><a href="#prices">Цены</a><a href="#book">Запись</a><a href="#contacts">Контакты</a></nav><a class="pill" href="#book" data-magnet>Записаться</a><button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button></header><main><section class="hero" id="top"><div class="h-media" aria-hidden="true"><img class="h-img" src="../_t/p04-gm.jpg" srcset="../_t/p04-gm.jpg 960w, ../_t/p04-gl.jpg 1600w" sizes="100vw" width="960" height="1319" alt="Японская работа на всю спину: дракон и волны" fetchpriority="high" decoding="async"><canvas id="ink"></canvas></div><div class="h-in"><p class="h-kick"><span>Тату-студия</span><span>Омск</span></p><h1 class="h-name" data-fit aria-label="Winter, тату-студия, Омск"><span class="ln"><span>Winter</span></span></h1><div class="h-foot"><p class="h-lead">Блэкворк, реализм, ориентал, дотворк. Рисуем эскиз под вас и под место на теле.</p><div class="h-cta"><a class="btn" href="#book" data-magnet>Записаться на консультацию</a><a class="btn btn-line" href="#prices">Цены</a></div><a class="h-rate" href="https://2gis.ru/omsk/firm/70000001038399678" target="_blank" rel="noopener"><b>5,0</b><span>1995 оценок на 2ГИС</span></a></div></div></section><section class="work" id="work"><div class="work-pin"><div class="work-head"><h2 class="h2" data-fit><span class="ln"><span>Работы</span></span></h2><div class="chips" role="toolbar" aria-label="Фильтр по стилю"><button type="button" class="chip on" data-filter="all" aria-pressed="true">Все</button><button type="button" class="chip" data-filter="realism" aria-pressed="false">Реализм</button><button type="button" class="chip" data-filter="blackwork" aria-pressed="false">Блэкворк и графика</button><button type="button" class="chip" data-filter="color" aria-pressed="false">Цвет</button><button type="button" class="chip" data-filter="oriental" aria-pressed="false">Ориентал и Япония</button><button type="button" class="chip" data-filter="dotwork" aria-pressed="false">Дотворк и орнамент</button></div><p class="work-count"><span id="wc">08</span> работ</p></div><div class="track-wrap"><div class="track" id="track"><figure class="w tall" data-style="realism"><button type="button" class="w-open" data-i="0" data-cursor="Смотреть" aria-label="Открыть: Реализм: волк на плече"><img class="" src="../_t/p05-gm.jpg" srcset="../_t/p05-gm.jpg 960w, ../_t/p05-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="1311" alt="Реализм: волк на плече" loading="lazy" decoding="async"></button><figcaption><span>01</span>Реализм<em>демо</em></figcaption></figure><figure class="w tall" data-style="blackwork"><button type="button" class="w-open" data-i="1" data-cursor="Смотреть" aria-label="Открыть: Блэкворк: дракон на спине"><img class="" src="../_t/p02-gm.jpg" srcset="../_t/p02-gm.jpg 960w, ../_t/p02-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="1440" alt="Блэкворк: дракон на спине" loading="lazy" decoding="async"></button><figcaption><span>02</span>Блэкворк и графика<em>демо</em></figcaption></figure><figure class="w wide" data-style="color"><button type="button" class="w-open" data-i="2" data-cursor="Смотреть" aria-label="Открыть: Цветной рукав с фениксом"><img class="" src="../_t/p07-gm.jpg" srcset="../_t/p07-gm.jpg 960w, ../_t/p07-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="764" alt="Цветной рукав с фениксом" loading="lazy" decoding="async"></button><figcaption><span>03</span>Цвет<em>демо</em></figcaption></figure><figure class="w tall" data-style="blackwork"><button type="button" class="w-open" data-i="3" data-cursor="Смотреть" aria-label="Открыть: Графика: сова с орнаментом на предплечье"><img class="" src="../_t/p03-gm.jpg" srcset="../_t/p03-gm.jpg 960w, ../_t/p03-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="1280" alt="Графика: сова с орнаментом на предплечье" loading="lazy" decoding="async"></button><figcaption><span>04</span>Блэкворк и графика<em>демо</em></figcaption></figure><figure class="w tall" data-style="oriental"><button type="button" class="w-open" data-i="4" data-cursor="Смотреть" aria-label="Открыть: Японская работа на всю спину: дракон и волны"><img class="" src="../_t/p04-gm.jpg" srcset="../_t/p04-gm.jpg 960w, ../_t/p04-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="1319" alt="Японская работа на всю спину: дракон и волны" loading="lazy" decoding="async"></button><figcaption><span>05</span>Ориентал и Япония<em>демо</em></figcaption></figure><figure class="w tall" data-style="dotwork"><button type="button" class="w-open" data-i="5" data-cursor="Смотреть" aria-label="Открыть: Дотворк: карта мира в круге"><img class="" src="../_t/p09-gm.jpg" srcset="../_t/p09-gm.jpg 960w, ../_t/p09-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="1280" alt="Дотворк: карта мира в круге" loading="lazy" decoding="async"></button><figcaption><span>06</span>Дотворк и орнамент<em>демо</em></figcaption></figure><figure class="w tall" data-style="blackwork"><button type="button" class="w-open" data-i="6" data-cursor="Смотреть" aria-label="Открыть: Графика: бабочка и геометрия на голени"><img class="" src="../_t/p08-gm.jpg" srcset="../_t/p08-gm.jpg 960w, ../_t/p08-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="1280" alt="Графика: бабочка и геометрия на голени" loading="lazy" decoding="async"></button><figcaption><span>07</span>Блэкворк и графика<em>демо</em></figcaption></figure><figure class="w sq" data-style="dotwork"><button type="button" class="w-open" data-i="7" data-cursor="Смотреть" aria-label="Открыть: Дотворк: мандала на затылке"><img class="" src="../_t/p06-gm.jpg" srcset="../_t/p06-gm.jpg 960w, ../_t/p06-gl.jpg 1600w" sizes="(max-width: 760px) 80vw, 40vw" width="960" height="943" alt="Дотворк: мандала на затылке" loading="lazy" decoding="async"></button><figcaption><span>08</span>Дотворк и орнамент<em>демо</em></figcaption></figure></div></div><div class="work-bar"><i id="wbar"></i></div></div></section><section class="sec styles light" id="styles"><div class="wrap"><div class="sec-top"><div><h2 class="h2" data-fit><span class="ln"><span>Стили</span></span></h2></div><p class="sec-note">Не знаете свой? Подскажем на консультации.</p></div><ul class="s-list"><li data-img="../_t/p02-gm.jpg"><a href="#work" data-filter="blackwork" data-cursor="Работы"><span class="s-n">Блэкворк и графика</span><span class="s-d">Плотный чёрный, чистые линии, графика и геометрия. Хорошо стареет и читается издалека.</span></a><img class="s-thumb" src="../_t/p02-gm.jpg" alt="" loading="lazy" width="96" height="120"></li><li data-img="../_t/p05-gm.jpg"><a href="#work" data-filter="realism" data-cursor="Работы"><span class="s-n">Реализм</span><span class="s-d">Портреты, животные, предметы как на фото. Нужен крупный размер, чтобы детали жили годами.</span></a><img class="s-thumb" src="../_t/p05-gm.jpg" alt="" loading="lazy" width="96" height="120"></li><li data-img="../_t/p01-gm.jpg"><a href="#work" data-filter="oriental" data-cursor="Работы"><span class="s-n">Ориентал и Япония</span><span class="s-d">Драконы, карпы, волны, пионы. Крупные цельные композиции: рукав, спина, бедро.</span></a><img class="s-thumb" src="../_t/p01-gm.jpg" alt="" loading="lazy" width="96" height="120"></li><li data-img="../_t/p06-gm.jpg"><a href="#work" data-filter="dotwork" data-cursor="Работы"><span class="s-n">Дотворк и орнамент</span><span class="s-d">Изображение из точек: мандалы, геометрия, мягкие переходы тона.</span></a><img class="s-thumb" src="../_t/p06-gm.jpg" alt="" loading="lazy" width="96" height="120"></li><li data-img="../_t/p07-gm.jpg"><a href="#work" data-filter="color" data-cursor="Работы"><span class="s-n">Цвет</span><span class="s-d">Насыщенные цветные работы, нео-традишнл и акварельные решения.</span></a><img class="s-thumb" src="../_t/p07-gm.jpg" alt="" loading="lazy" width="96" height="120"></li><li data-img="../_t/p12-gm.jpg"><a href="#work" data-filter="lettering" data-cursor="Работы"><span class="s-n">Леттеринг</span><span class="s-d">Надписи и шрифтовые композиции, от тонкого скрипта до каллиграфии.</span></a><img class="s-thumb" src="../_t/p12-gm.jpg" alt="" loading="lazy" width="96" height="120"></li></ul></div><img class="s-float" id="sfloat" alt="" aria-hidden="true"></section><section class="sec prices" id="prices"><div class="wrap"><div class="sec-top"><div><h2 class="h2" data-fit><span class="ln"><span>Цены</span></span></h2></div><p class="sec-note">На демо цены примерные.</p></div><ul class="p-list"><li class="rv"><div class="p-t"><h3>Мини</h3><p>До 5 см, один сеанс</p></div><b class="p-p">от 3 000 ₽</b></li><li class="rv"><div class="p-t"><h3>Средняя работа</h3><p>Предплечье, голень, лопатка</p></div><b class="p-p">от 8 000 ₽</b></li><li class="rv"><div class="p-t"><h3>Крупный проект</h3><p>Рукав, спина, бедро. Делаем за несколько сеансов</p></div><b class="p-p">от 15 000 ₽ / сеанс</b></li><li class="rv"><div class="p-t"><h3>Перекрытие</h3><p>Новая работа поверх старой, оценка по фото</p></div><b class="p-p">от 10 000 ₽</b></li></ul><div class="p-cta"><p>Пришлите идею, мастер назовёт точную цену.</p><a class="btn" href="#book" data-magnet>Узнать цену</a></div></div></section><section class="sec process light" id="process"><div class="wrap"><div class="sec-top"><h2 class="h2" data-fit><span class="ln"><span>От идеи</span></span><span class="ln"><span>до сеанса</span></span></h2></div><div class="pr-grid"><ol class="steps"><svg class="needle" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" id="needle"/></svg><li class="rv"><h3>Заявка</h3><p>Идея, место и размер. Можно с референсами.</p></li><li class="rv"><h3>Эскиз</h3><p>Мастер рисует под вас и называет цену.</p></li><li class="rv"><h3>Сеанс</h3><p>Расходники вскрываем при вас.</p></li><li class="rv"><h3>Уход</h3><p>Расскажем, как ухаживать за татуировкой.</p></li></ol><div class="pr-phs"><figure class="pr-ph rvi"><img class="" src="../_t/p01-gm.jpg" srcset="../_t/p01-gm.jpg 960w, ../_t/p01-gl.jpg 1600w" sizes="(max-width: 760px) 100vw, 40vw" width="960" height="720" alt="Мастер заполняет цветом крупную работу в японском стиле" loading="lazy" decoding="async"></figure><figure class="pr-ph rvi"><img class="" src="../_t/p12-gm.jpg" srcset="../_t/p12-gm.jpg 960w, ../_t/p12-gl.jpg 1600w" sizes="(max-width: 760px) 100vw, 40vw" width="960" height="640" alt="Леттеринг и графика на руке" loading="lazy" decoding="async"></figure></div></div></div></section><section class="sec about" id="about"><div class="wrap ab-grid"><figure class="ab-ph rvi"><img class="" src="../_t/p14-gm.jpg" srcset="../_t/p14-gm.jpg 960w, ../_t/p14-gl.jpg 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="960" height="640" alt="Татуированные руки" loading="lazy" decoding="async"></figure><div><h2 class="h2" data-fit><span class="ln"><span>Студия</span></span></h2><p class="ab-t is-demo">Здесь пара абзацев о студии: кто её открыл, сколько мастеров, чем вы гордитесь. Напишем вместе с вами.</p><dl class="facts"><div><dt>Адрес</dt><dd>Омск, улица Ленина, 47</dd></div><div><dt>2ГИС</dt><dd>5,0, 1995 оценок</dd></div></dl></div></div></section><section class="sec book" id="book"><div class="wrap bk-grid"><div class="bk-left"><h2 class="h2" data-fit><span class="ln"><span>Запись</span></span></h2><p class="sec-note">Отметьте варианты, сообщение соберётся само и откроется в мессенджере.</p><p class="tiny">Сайт ничего не сохраняет. О здоровье не пишите, это обсудим лично.</p></div><form class="booking" id="booking" novalidate><fieldset><legend>Стиль</legend><div class="opts"><label><input type="radio" name="b-style" value="Блэкворк и графика"><span>Блэкворк и графика</span></label><label><input type="radio" name="b-style" value="Реализм"><span>Реализм</span></label><label><input type="radio" name="b-style" value="Ориентал и Япония"><span>Ориентал и Япония</span></label><label><input type="radio" name="b-style" value="Дотворк и орнамент"><span>Дотворк и орнамент</span></label><label><input type="radio" name="b-style" value="Цвет"><span>Цвет</span></label><label><input type="radio" name="b-style" value="Леттеринг"><span>Леттеринг</span></label><label><input type="radio" name="b-style" value="Не знаю, нужен совет"><span>Не знаю, нужен совет</span></label></div></fieldset><fieldset><legend>Место</legend><div class="opts"><label><input type="radio" name="b-place" value="Предплечье"><span>Предплечье</span></label><label><input type="radio" name="b-place" value="Плечо"><span>Плечо</span></label><label><input type="radio" name="b-place" value="Спина"><span>Спина</span></label><label><input type="radio" name="b-place" value="Грудь"><span>Грудь</span></label><label><input type="radio" name="b-place" value="Бедро"><span>Бедро</span></label><label><input type="radio" name="b-place" value="Голень"><span>Голень</span></label><label><input type="radio" name="b-place" value="Кисть"><span>Кисть</span></label><label><input type="radio" name="b-place" value="Шея"><span>Шея</span></label><label><input type="radio" name="b-place" value="Другое"><span>Другое</span></label></div></fieldset><fieldset><legend>Размер</legend><div class="opts"><label><input type="radio" name="b-size" value="До 5 см"><span>До 5 см</span></label><label><input type="radio" name="b-size" value="5–10 см"><span>5–10 см</span></label><label><input type="radio" name="b-size" value="10–20 см"><span>10–20 см</span></label><label><input type="radio" name="b-size" value="Крупная, рукав или спина"><span>Крупная, рукав или спина</span></label><label><input type="radio" name="b-size" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset><label class="idea"><span>Идея в двух словах, необязательно</span><textarea name="b-idea" rows="2" maxlength="400" placeholder="Например: волк в лесу, чёрно-серый"></textarea></label><div class="msg"><span>Ваше сообщение</span><pre id="msg" aria-live="polite"></pre></div><div class="go"><a class="btn" id="go-wa" href="https://wa.me/79139614133" target="_blank" rel="noopener" data-magnet>Отправить в WhatsApp</a><a class="btn btn-line" id="go-tg" href="https://t.me/wintertattooo" target="_blank" rel="noopener">Скопировать и открыть Telegram</a><a class="btn btn-line" href="tel:+79139614133">Позвонить</a></div><p class="copied" id="copied" role="status" hidden>Текст скопирован, вставьте его в чат.</p></form></div></section><section class="sec faq light" id="faq"><div class="wrap fq-grid"><h2 class="h2" data-fit><span class="ln"><span>Вопросы</span></span></h2><div class="qa"><details class="rv"><summary>Больно ли?</summary><p>Ощущения у всех разные и зависят от места и длительности сеанса. Мастер подскажет, где мягче, и остановится, когда попросите.</p></details><details class="rv"><summary>Как подготовиться?</summary><p>Выспитесь, поешьте за пару часов, не пейте алкоголь накануне. Наденьте одежду, которая открывает место татуировки.</p></details><details class="rv"><summary>Можно со своим эскизом?</summary><p>Да. Мастер посмотрит, как рисунок ляжет на выбранное место, и предложит, что поправить.</p></details><details class="rv"><summary>Сколько заживает?</summary><p>Обычно несколько недель, у всех по-разному. Мастер расскажет про уход. Если что-то беспокоит, обратитесь к врачу.</p></details><details class="rv"><summary>С какого возраста?</summary><p>Правило по возрасту клиентов студия укажет здесь.</p></details><details class="rv"><summary>Предоплата и перенос</summary><p>Условия предоплаты и переноса студия укажет здесь.</p></details></div></div></section><section class="sec contacts" id="contacts"><div class="wrap"><a class="big-cta" data-fit href="#book" data-cursor="Записаться"><span class="ln"><span>Записаться</span></span><span class="ln"><span>на сеанс</span></span></a><dl class="facts c-facts"><div><dt>Адрес</dt><dd>Омск, улица Ленина, 47<br><a href="https://2gis.ru/omsk/firm/70000001038399678" target="_blank" rel="noopener">Открыть в 2ГИС</a></dd></div><div><dt>Телефон</dt><dd><a href="tel:+79139614133">+7 913 961-41-33</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/79139614133" target="_blank" rel="noopener">Написать</a></dd></div><div><dt>Telegram</dt><dd><a href="https://t.me/wintertattooo" target="_blank" rel="noopener">@wintertattooo</a></dd></div></dl></div></section></main><footer class="foot"><div class="wrap"><span class="seal f-seal" aria-hidden="true">W</span><p class="f-name" aria-hidden="true">Winter</p><div class="f-grid"><div class="legal" id="legal"><h2>Юридическая информация</h2><p><b>Исполнитель:</b> <span class="slot">ИП или ООО, заполнит студия</span></p><p><b>Реквизиты:</b> ИНН <span class="slot">номер</span>, <span class="slot">ОГРНИП или ОГРН</span></p><p><b>Адрес:</b> Омск, улица Ленина, 47</p><p><b>Почта:</b> <span class="slot">e-mail</span></p></div><div class="legal"><p>Цены на сайте не являются публичной офертой. Стоимость мастер называет до начала сеанса.</p><p>Сайт не использует cookies и счётчики и не собирает персональные данные. <a href="privacy.html">Политика обработки персональных данных</a></p><p>Татуировка не является медицинской услугой. Противопоказания мастер уточнит перед сеансом.</p></div></div><details class="credits"><summary>Фото в демо: авторы и лицензии</summary><p>Это не работы студии. Снимки с Wikimedia Commons по свободным лицензиям, будут заменены на фото студии.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Tattooing_in_progress.jpg" target="_blank" rel="noopener">Tattooing in progress</a>, Michael Deschenes, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Dragon_blackwork_tattoo.jpg" target="_blank" rel="noopener">Dragon blackwork tattoo</a>, Technopop.tattoo, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Dom_Carter_Blackwork_Owl_Tattoo.jpg" target="_blank" rel="noopener">Dom Carter Blackwork Owl Tattoo</a>, DomCarterTattoo, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Custom_Japanese_backpiece_tattoo_by_Greg_James.jpg" target="_blank" rel="noopener">Custom Japanese backpiece tattoo by Greg James</a>, Tattooenthusiast, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tattoo_Sleeve_Done_In_Belfast_Northern_Ireland.jpg" target="_blank" rel="noopener">Tattoo Sleeve Done In Belfast Northern Ireland</a>, Gypates, CC BY 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Dotwork_Mandala_Head_Tattoo.jpg" target="_blank" rel="noopener">Dotwork Mandala Head Tattoo</a>, Inkindia, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Phoenix_full_sleeve_tattoo_by_Maaika.jpg" target="_blank" rel="noopener">Phoenix full sleeve tattoo by Maaika</a>, InvestigadorDeTodo, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Dom_Carter_Butterfly_Blackwork_Tattoo.jpg" target="_blank" rel="noopener">Dom Carter Butterfly Blackwork Tattoo</a>, DomCarterTattoo, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tatouage_en_dotwork.jpg" target="_blank" rel="noopener">Tatouage en dotwork</a>, Leahuyghhhhhhh, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:View_1_-_Half_Sleeve_Tatoo.jpg" target="_blank" rel="noopener">View 1 - Half Sleeve Tatoo</a>, Tony Alter, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Nice_Sleeve_Work.jpg" target="_blank" rel="noopener">Nice Sleeve Work</a>, Tony Alter, CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tattooed_arm_(Unsplash).jpg" target="_blank" rel="noopener">Tattooed arm (Unsplash)</a>, Matheus Ferrero, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Vivian_gets_inked_20.jpg" target="_blank" rel="noopener">Vivian gets inked 20</a>, Joe Mabel, CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Man_Tattooed_Hands_MOD_(Unsplash).jpg" target="_blank" rel="noopener">Man Tattooed Hands MOD (Unsplash)</a>, Tanja Heffner, CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:02-tattoo_inks_specifically_for_tattooing.jpg" target="_blank" rel="noopener">02-tattoo inks specifically for tattooing</a>, Myotus, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:19-Loading_rotary_tattoo_machine_needle_tip_with_ink.jpg" target="_blank" rel="noopener">19-Loading rotary tattoo machine needle tip with ink</a>, Myotus, CC BY-SA 4.0</li><li><a href="https://commons.wikimedia.org/wiki/File:23A-applying_transparent_dressing_to_protect_tattoo_during_early_stages_of_healing_process.jpg" target="_blank" rel="noopener">23A-applying transparent dressing to protect tattoo during early stages of healing process</a>, Myotus, CC BY-SA 4.0</li></ul></details><p class="copy">© 2026 Winter</p></div></footer><nav class="actionbar" aria-label="Быстрые действия"><a class="btn" href="#book">Записаться</a><a class="btn btn-line" href="https://wa.me/79139614133" target="_blank" rel="noopener">WhatsApp</a></nav><dialog class="lb" id="lb" aria-label="Просмотр работы"><div class="lb-top"><span id="lb-n"></span><button type="button" class="lb-x">Закрыть</button></div><div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div><div class="lb-bot"><button type="button" class="lb-prev" aria-label="Предыдущая">←</button><p id="lb-cap"></p><button type="button" class="lb-next" aria-label="Следующая">→</button></div></dialog><div class="cursor" aria-hidden="true"><span></span></div><script type="application/json" id="studio">{"wa": "79139614133", "tg": "wintertattooo", "name": "Winter", "hero": "../_t/p04-gl.jpg", "photos": [{"big": "../_t/p05-gl.jpg", "alt": "Реализм: волк на плече", "style": "realism", "credit": "Демо-фото: Gypates, CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tattoo_Sleeve_Done_In_Belfast_Northern_Ireland.jpg"}, {"big": "../_t/p02-gl.jpg", "alt": "Блэкворк: дракон на спине", "style": "blackwork", "credit": "Демо-фото: Technopop.tattoo, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Dragon_blackwork_tattoo.jpg"}, {"big": "../_t/p07-gl.jpg", "alt": "Цветной рукав с фениксом", "style": "color", "credit": "Демо-фото: InvestigadorDeTodo, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Phoenix_full_sleeve_tattoo_by_Maaika.jpg"}, {"big": "../_t/p03-gl.jpg", "alt": "Графика: сова с орнаментом на предплечье", "style": "blackwork", "credit": "Демо-фото: DomCarterTattoo, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Dom_Carter_Blackwork_Owl_Tattoo.jpg"}, {"big": "../_t/p04-gl.jpg", "alt": "Японская работа на всю спину: дракон и волны", "style": "oriental", "credit": "Демо-фото: Tattooenthusiast, CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Custom_Japanese_backpiece_tattoo_by_Greg_James.jpg"}, {"big": "../_t/p09-gl.jpg", "alt": "Дотворк: карта мира в круге", "style": "dotwork", "credit": "Демо-фото: Leahuyghhhhhhh, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Tatouage_en_dotwork.jpg"}, {"big": "../_t/p08-gl.jpg", "alt": "Графика: бабочка и геометрия на голени", "style": "blackwork", "credit": "Демо-фото: DomCarterTattoo, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Dom_Carter_Butterfly_Blackwork_Tattoo.jpg"}, {"big": "../_t/p06-gl.jpg", "alt": "Дотворк: мандала на затылке", "style": "dotwork", "credit": "Демо-фото: Inkindia, CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Dotwork_Mandala_Head_Tattoo.jpg"}], "styles": {"blackwork": "Блэкворк и графика", "realism": "Реализм", "oriental": "Ориентал и Япония", "dotwork": "Дотворк и орнамент", "color": "Цвет", "ornament": "Орнамент", "lettering": "Леттеринг", "fineline": "Fine line"}}</script><script>(function(){
+"use strict";
+var D={};try{D=JSON.parse(document.getElementById("studio").textContent)}catch(_){}
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+var lerp=function(a,b,t){return a+(b-a)*t};
+var H=document.documentElement;
+
+/* ── тушь: лёгкий WebGL-слой в низком разрешении поверх фото. Фото обычной картинкой, слой только «закрывает» его тушью ── */
+(function ink(){
+  var cv=$("#ink");if(!cv)return;
+  var gl=cv.getContext("webgl",{antialias:false,alpha:true,premultipliedAlpha:true,depth:false,stencil:false,powerPreference:"low-power"});
+  if(!gl)return;
+  var vs="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+  var fs=[
+  "precision mediump float;",
+  "uniform vec2 R;uniform float T,I,K;uniform vec2 M,V;",
+  "float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+  "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
+  "float fb(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++){v+=a*n(p);p=r*p*2.03+3.1;a*=.5;}return v;}",
+  "void main(){",
+  " vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;",
+  " vec2 m=(M-.5*R)/R.y;float d=length(p-m);float md=exp(-d*d*9.);",
+  " float t=T*.045;",
+  " vec2 q=vec2(fb(p*1.25+vec2(0.,t)),fb(p*1.25+vec2(5.2,1.3)-t));",
+  " q+=V*md*1.6;",
+  " float f=fb(p*1.2+3.4*q+vec2(1.7,9.2)+t*.6);",
+  " float ink=smoothstep(.47,.86,f+md*.34+I*.55-.55)*K;",
+  " float vig=clamp(pow(length((uv-vec2(.62,.55))*vec2(1.,1.2))*1.5,2.),0.,1.);",
+  " float a=clamp(max(1.-ink+vig*ink,.18),0.,1.);",
+  " vec3 bg=vec3(.085,.038,.032)+vec3(.05,.018,.012)*(1.-length(uv-vec2(.7,.6)));",
+  " float edge=smoothstep(.44,.5,f)*(1.-smoothstep(.5,.62,f))*.22*(1.-ink);",
+  " vec3 c=bg*a+vec3(.76,.2,.13)*edge;",
+  " gl_FragColor=vec4(c,min(1.,a+edge));}"].join("\n");
+  function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null}
+  var v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+  gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  var U={};["R","T","I","K","M","V"].forEach(function(k){U[k]=gl.getUniformLocation(pr,k)});
+  var ready=0,K=0,img=$(".h-img");
+  function ok(){ready=1}
+  if(img){if(img.complete&&img.naturalWidth)ok();else img.addEventListener("load",ok)}else ready=1;
+  H.classList.add("gl");
+  var W=0,Hh=0;
+  function size(){var r=cv.getBoundingClientRect();var q=r.width<760?.4:.28;W=Math.max(2,Math.round(r.width*q));Hh=Math.max(2,Math.round(r.height*q));cv.width=W;cv.height=Hh;gl.viewport(0,0,W,Hh)}
+  size();window.addEventListener("resize",size);
+  var mx=-9999,my=-9999,tx=-9999,ty=-9999,vx=0,vy=0,auto=true,t0=performance.now(),vis=true,last=0,scrolling=0;
+  function pt(x,y){var r=cv.getBoundingClientRect();var q=W/r.width;tx=(x-r.left)*q;ty=(r.bottom-y)*q;if(mx<-999){mx=tx;my=ty}auto=false}
+  window.addEventListener("pointermove",function(e){if(vis)pt(e.clientX,e.clientY)},{passive:true});
+  window.addEventListener("touchmove",function(e){if(vis&&e.touches[0])pt(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  window.addEventListener("scroll",function(){scrolling=performance.now()},{passive:true});
+  new IntersectionObserver(function(es){vis=es[0].intersectionRatio>.15},{threshold:[0,.15,.5]}).observe(cv);
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!vis||document.hidden)return;
+    if(now-last<32)return;                       // 30 кадров в секунду хватает для туши
+    if(now-scrolling<140&&K>.99)return;         // пока страница едет, тушь ждёт
+    last=now;
+    var t=(now-t0)/1000;
+    if(auto){tx=W*(.62+.18*Math.sin(t*.35));ty=Hh*(.5+.22*Math.cos(t*.27))}
+    if(mx<-999){mx=tx;my=ty}
+    var nx=lerp(mx,tx,.12),ny=lerp(my,ty,.12);
+    vx=lerp(vx,(nx-mx)/W*40,.2);vy=lerp(vy,(ny-my)/Hh*40,.2);mx=nx;my=ny;
+    K=lerp(K,ready,.05);
+    var intro=reduce?1:Math.min(1,t/3.2);intro=1-Math.pow(1-intro,3);
+    gl.uniform2f(U.R,W,Hh);gl.uniform1f(U.T,reduce?12:t+12);gl.uniform1f(U.I,intro);gl.uniform1f(U.K,K);
+    gl.uniform2f(U.M,mx,my);gl.uniform2f(U.V,vx,vy);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ── крупные заголовки подгоняются под ширину ── */
+function fit(){
+  $$("[data-fit]").forEach(function(el){
+    el.style.fontSize="";
+    var cs=getComputedStyle(el);var avail=el.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+    var max=0;$$(".ln>span",el).forEach(function(s){max=Math.max(max,s.scrollWidth)});
+    if(max>avail&&max>0){var fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(fs*avail/max*.98)+"px"}
+  });
+}
+fit();window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();layoutWork&&layoutWork()});
+
+/* ── появление ── */
+requestAnimationFrame(function(){setTimeout(function(){H.classList.add("loaded");$$(".hero .ln").forEach(function(l){l.classList.add("in")})},120)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
+$$(".sec .ln,.work .ln,.big-cta .ln,.rv,.rvi").forEach(function(el){io.observe(el)});
+if(reduce)$$(".ln,.rv,.rvi").forEach(function(el){el.classList.add("in")});
+
+/* ── плавный переход по ссылкам меню ── */
+var anim=null;
+function glide(y){
+  if(reduce){window.scrollTo(0,y);return}
+  var s=window.scrollY,d=y-s,dur=Math.min(1400,Math.max(650,Math.abs(d)*.35)),t0=performance.now();
+  if(anim)cancelAnimationFrame(anim);
+  function step(now){var p=Math.min(1,(now-t0)/dur);var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;window.scrollTo(0,s+d*e);if(p<1)anim=requestAnimationFrame(step);else anim=null}
+  anim=requestAnimationFrame(step);
+}
+["wheel","touchstart","keydown"].forEach(function(ev){window.addEventListener(ev,function(){if(anim){cancelAnimationFrame(anim);anim=null}},{passive:true})});
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute("href");if(id.length<2)return;
+  var t=document.querySelector(id);if(!t)return;
+  e.preventDefault();
+  var bh=(bar&&id!=="#top")?bar.offsetHeight:0;
+  glide(Math.max(0,t.getBoundingClientRect().top+window.scrollY-(id==="#work"?0:bh*.6)));
+  if(history.replaceState)history.replaceState(null,"",id);
+});
+
+/* ── шапка ── */
+var bar=$(".bar"),lastY=0;
+var burger=$(".burger"),nav=$("#nav");
+if(burger&&nav){
+  burger.addEventListener("click",function(){var o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o?"true":"false");document.body.style.overflow=o?"hidden":""});
+  $$("a",nav).forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("open");burger.setAttribute("aria-expanded","false");document.body.style.overflow=""})});
+}
+var actionbar=$(".actionbar");
+
+
+/* ── работы: горизонтальная лента по вертикальной прокрутке ── */
+var work=$(".work"),track=$("#track"),wbar=$("#wbar"),wc=$("#wc");
+var figs=$$("#track .w"),chips=$$(".chips .chip"),visible=figs.map(function(_,i){return i});
+var pinOn=false,dist=0,wx=0,wtx=0;
+function layoutWork(){
+  pinOn=window.innerWidth>760&&!reduce;
+  if(!work||!track)return;
+  if(!pinOn){work.style.height="";track.style.transform="";return}
+  dist=Math.max(0,track.scrollWidth-window.innerWidth);
+  work.style.height=(window.innerHeight+dist)+"px";
+}
+function filter(style){
+  visible=[];
+  figs.forEach(function(f,i){var ok=style==="all"||f.dataset.style===style;f.hidden=!ok;if(ok)visible.push(i)});
+  chips.forEach(function(c){var on=c.dataset.filter===style;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on?"true":"false")});
+  if(wc)wc.textContent=(visible.length<10?"0":"")+visible.length;
+  layoutWork();
+  if(work&&pinOn){var y=work.getBoundingClientRect().top+window.scrollY;if(window.scrollY>y)window.scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
+  var tw=$(".track-wrap");if(tw)tw.scrollLeft=0;
+}
+chips.forEach(function(c){c.addEventListener("click",function(){filter(c.dataset.filter)})});
+$$("a[data-filter]").forEach(function(a){a.addEventListener("click",function(){filter(a.dataset.filter)})});
+window.addEventListener("resize",layoutWork);window.addEventListener("load",layoutWork);layoutWork();
+
+/* ── стили: превью за курсором ── */
+var sf=$("#sfloat"),sx=0,sy=0,stx=0,sty=0,son=false;
+if(sf&&fine){
+  $$(".s-list li").forEach(function(li){
+    li.addEventListener("mouseenter",function(){if(li.dataset.img){if(sf.getAttribute("src")!==li.dataset.img)sf.src=li.dataset.img;sf.classList.add("on");son=true}});
+    li.addEventListener("mouseleave",function(){sf.classList.remove("on");son=false});
+  });
+}
+
+/* ── курсор и магнитные кнопки ── */
+var cur=$(".cursor"),cs=cur&&cur.firstElementChild,cx=-100,cy=-100,ctx=-100,cty=-100;
+if(fine){
+  window.addEventListener("pointermove",function(e){stx=e.clientX;sty=e.clientY},{passive:true});
+  document.addEventListener("pointerover",function(e){
+    var t=e.target.closest&&e.target.closest("[data-cursor]");
+    if(t){cur.classList.add("big");cs.textContent=t.dataset.cursor}else{cur.classList.remove("big");cs.textContent=""}
+  });
+  $$("[data-magnet]").forEach(function(b){
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.28)+"px)"});
+    b.addEventListener("pointerleave",function(){b.style.transform=""});
+  });
+}
+
+/* ── процесс: «игла» проводит линию ── */
+var needle=$("#needle"),steps=$(".steps");
+
+/* ── всё, что зависит от прокрутки: считаем только когда страница двигается ── */
+var queued=false;
+function onScroll(){if(!queued){queued=true;requestAnimationFrame(update)}}
+function update(){
+  queued=false;
+  var y=window.scrollY,vh=window.innerHeight;
+  if(bar){bar.classList.toggle("solid",y>40);bar.classList.toggle("hide",y>vh&&y>lastY+2&&!(nav&&nav.classList.contains("open")));if(y<lastY-2)bar.classList.remove("hide")}
+  if(actionbar)actionbar.classList.toggle("show",y>vh*.6);
+  lastY=y;
+  if(work&&pinOn){
+    var wr=work.getBoundingClientRect();
+    if(wr.bottom>0&&wr.top<vh){var pp=Math.min(1,Math.max(0,-wr.top/Math.max(1,dist)));
+      track.style.transform="translate3d("+(-pp*dist).toFixed(1)+"px,0,0)";if(wbar)wbar.style.transform="scaleX("+pp.toFixed(4)+")"}
+  }
+  if(needle&&steps){var sr=steps.getBoundingClientRect();if(sr.bottom>0&&sr.top<vh){var q=Math.min(1,Math.max(0,(vh*.7-sr.top)/sr.height));needle.style.strokeDashoffset=(100-q*100).toFixed(2)}}
+}
+window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",onScroll);update();
+var tw0=$(".track-wrap");if(tw0&&wbar)tw0.addEventListener("scroll",function(){if(!pinOn)wbar.style.transform="scaleX("+(tw0.scrollLeft/Math.max(1,tw0.scrollWidth-tw0.clientWidth)).toFixed(4)+")"},{passive:true});
+if(fine&&cur){
+  window.addEventListener("pointermove",function(e){cur.style.transform="translate3d("+e.clientX+"px,"+e.clientY+"px,0)"},{passive:true});
+}
+if(sf&&fine){
+  (function float(){
+    requestAnimationFrame(float);if(!son)return;
+    sx=lerp(sx,stx,.25);sy=lerp(sy,sty,.25);sf.style.transform="translate3d("+(sx-sf.offsetWidth/2)+"px,"+(sy-sf.offsetHeight/2)+"px,0)";
+  })();
+}
+
+/* ── просмотр фото ── */
+var lb=$("#lb"),img=$("#lb-img"),cap=$("#lb-cap"),num=$("#lb-n"),stage=$("#lb-stage"),cur2=0,opener=null;
+function show(i){
+  if(!visible.length)return;
+  cur2=(i+visible.length)%visible.length;
+  var p=D.photos[visible[cur2]];if(!p)return;
+  stage.classList.remove("zoom");img.style.transform="";img.classList.add("fade");
+  var pre=new Image();pre.onload=pre.onerror=function(){img.src=p.big;img.alt=p.alt||"";img.classList.remove("fade")};pre.src=p.big;
+  num.textContent=(cur2<9?"0":"")+(cur2+1)+" / "+(visible.length<10?"0":"")+visible.length+(D.styles&&D.styles[p.style]?"   "+D.styles[p.style]:"");
+  cap.textContent="";
+  if(p.credit){if(p.page){var a=document.createElement("a");a.href=p.page;a.target="_blank";a.rel="noopener";a.textContent=p.credit;cap.appendChild(a)}else cap.textContent=p.credit}
+}
+function open(i){opener=document.activeElement;var k=visible.indexOf(i);show(k<0?0:k);if(lb.showModal)lb.showModal();else lb.setAttribute("open","");H.style.overflow="hidden"}
+function close(){if(lb.close)lb.close();else lb.removeAttribute("open")}
+if(lb){
+  $$(".w-open").forEach(function(b){b.addEventListener("click",function(){open(+b.dataset.i)})});
+  $(".lb-x",lb).addEventListener("click",close);
+  $(".lb-prev",lb).addEventListener("click",function(){show(cur2-1)});
+  $(".lb-next",lb).addEventListener("click",function(){show(cur2+1)});
+  lb.addEventListener("close",function(){H.style.overflow="";if(opener&&opener.focus)opener.focus({preventScroll:true})});
+  lb.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(cur2+1);else if(e.key==="ArrowLeft")show(cur2-1)});
+  img.addEventListener("click",function(e){
+    var z=stage.classList.toggle("zoom");
+    if(z){var r=img.getBoundingClientRect();img.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";img.style.transform="scale(2.2)"}else img.style.transform="";
+  });
+  var x0=null;
+  stage.addEventListener("touchstart",function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  stage.addEventListener("touchend",function(e){if(x0===null||stage.classList.contains("zoom"))return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(cur2+(dx<0?1:-1));x0=null},{passive:true});
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target===stage)close()});
+}
+
+/* ── запись: собираем сообщение ── */
+var form=$("#booking"),pre=$("#msg"),wa=$("#go-wa"),tg=$("#go-tg"),copied=$("#copied");
+function val(n){var c=$("input[name="+n+"]:checked",form);return c?c.value:""}
+function text(){
+  var s=["Здравствуйте! Хочу записаться на консультацию."];
+  var st=val("b-style"),pl=val("b-place"),sz=val("b-size"),idea=($("textarea",form).value||"").trim();
+  if(st)s.push("Стиль: "+st);if(pl)s.push("Место: "+pl);if(sz)s.push("Размер: "+sz);if(idea)s.push("Идея: "+idea);
+  return s.join("\n");
+}
+function msg(){if(!form)return;var t=text();pre.textContent=t;if(wa&&D.wa)wa.href="https://wa.me/"+encodeURIComponent(D.wa)+"?text="+encodeURIComponent(t)}
+if(form){
+  form.addEventListener("input",msg);form.addEventListener("change",msg);form.addEventListener("submit",function(e){e.preventDefault()});msg();
+  if(tg)tg.addEventListener("click",function(){
+    var t=text(),done=function(){copied.hidden=false};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){});
+    else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(_){}ta.remove()}
+  });
+}
+})();
+</script></body></html>
