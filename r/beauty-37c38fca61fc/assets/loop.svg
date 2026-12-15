@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="#203bfd"><ellipse id="petal" cx="16" cy="16" rx="4" ry="16"/><use href="#petal" transform="rotate(36 16 16)"/><use href="#petal" transform="rotate(72 16 16)"/><use href="#petal" transform="rotate(108 16 16)"/><use href="#petal" transform="rotate(144 16 16)"/></g></svg>
