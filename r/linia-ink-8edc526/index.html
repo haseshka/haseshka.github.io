@@ -43,10 +43,7 @@ nav{margin:auto}
 h1{position:absolute;z-index:1;bottom:12%;width:94%;left:3%;height:37%;container-type:inline-size;display:flex;justify-content:center;align-items:end;transition:opacity .45s}
 h1 svg{width:100%;height:100%}
 h1 span,.sign span{font:800 1em/1.04 Title,sans-serif;text-transform:uppercase;text-align:center;text-wrap:balance;max-width:100%}
-.magnify h1,.magnify .layer{opacity:0}
-.magnify .cast:not(.layer){transform:scale(1.72)}
-.inspect{position:absolute;top:36%;left:9%;width:clamp(155px,21vw,420px);aspect-ratio:1;z-index:3;transform:translate(-21%,-30%)}
-.inspect span{display:grid;place-items:center;position:absolute;inset:40%;background:var(--accent);border-radius:50%;font:400 clamp(23px,2.4vw,48px) Arial;transition:scale .35s}
+.flourish{pointer-events:none;position:absolute;top:36%;left:9%;width:clamp(155px,21vw,420px);aspect-ratio:1;z-index:3;transform:translate(-21%,-30%)}
 .metal{position:absolute;pointer-events:none;aspect-ratio:1}
 .metal img,.metal canvas{position:absolute;inset:0;width:100%;height:100%}
 .metal.ready img{opacity:0}
@@ -74,7 +71,7 @@ small{font-size:.85em}
 .wide figcaption{left:auto;right:var(--pad)}
 .facts:not(:empty){padding:var(--pad);max-width:70ch}
 .facts h3{margin:1em 0 .4em}
-#session{background:var(--white);color:var(--ink)}
+#session{background:#302e2c;color:var(--white)}
 .steps{display:grid;grid-template-columns:26% 1fr 24%;gap:5%;align-items:center;margin-top:3em}
 .detail{position:relative}
 .stepPhoto{aspect-ratio:3/4;position:relative;overflow:hidden}
@@ -85,7 +82,7 @@ article button,summary{display:flex;width:100%;justify-content:space-between;ali
 article button:after,summary:after{content:'+';font:400 1em Arial}
 article button[aria-expanded=true]:after,details[open] summary:after{content:'−'}
 article p{max-width:38ch;margin:.4em 0 1.6em}
-.info .cta,dialog .cta{background:var(--ink);color:var(--white);margin-top:1em}
+dialog .cta{background:var(--ink);color:var(--white);margin-top:1em}
 .workbench{position:relative;transform:rotate(3deg);text-align:center}
 .pair{position:relative;aspect-ratio:4/5;overflow:hidden}
 .pair>img,.paper{transition:opacity .8s ease;background:#d6d3ce}
@@ -109,9 +106,8 @@ footer{background:#971326;color:#fff4ea;padding-bottom:2em}
 .edit{margin-left:1em}
 #light div{display:flex;justify-content:space-between;align-items:center}
 @media(hover:hover){
-.cta:hover,.info .cta:hover{background:#c41732;color:white}
+.cta:hover{background:#c41732;color:white}
 nav a:hover,.choices a:hover,#list button:hover{color:#ff5662}
-.inspect:hover span{scale:1.18}
 }
 @media(min-width:761px) and (min-aspect-ratio:1.9){
 .cast picture{top:-11vw}
@@ -135,8 +131,7 @@ nav,.quick{display:none}
 .cast picture{width:max(100%,55svh);aspect-ratio:4/5;top:7%;mask-image:linear-gradient(transparent,black 10%,black 82%,transparent)}
 .layer picture{clip-path:url(#phone);mask-image:none}
 h1{height:26%;bottom:14%}
-.inspect{left:6%;width:36vw;top:23%}
-.inspect span{inset:34%}
+.flourish{left:6%;width:36vw;top:23%}
 .choices{bottom:max(4%,env(safe-area-inset-bottom));font-size:clamp(12px,3.55vw,18px)}
 .cta{gap:1em;padding:0 1em}
 #works,#session,#faq,footer{padding-block:14vw}
@@ -176,7 +171,7 @@ h1{bottom:11%;height:24%}
 @media(min-aspect-ratio:3/5) and (max-width:760px){
 .cast picture{top:0;width:100%}
 h1{bottom:15%;height:27%}
-.inspect{width:27vw}
+.flourish{width:27vw}
 }
 @media(min-aspect-ratio:4/5) and (max-width:760px){
 .cast picture{top:-28vw}
@@ -186,7 +181,7 @@ h1{bottom:15%;height:27%}
 @media(min-width:761px){
 .cast picture{top:min(0px,66svh - 52vw)}
 h1{height:30%;bottom:12%}
-.inspect{top:29%;width:min(22vw,34vh)}
+.flourish{top:29%;width:min(22vw,34vh)}
 .coil{top:-15%;width:57%}
 }
 @media(min-width:761px) and (min-aspect-ratio:171/100){
@@ -210,6 +205,51 @@ h1{height:30%;bottom:12%}
 @media(min-width:761px) and (min-aspect-ratio:171/100){.cast picture{top:-22%}}
 @media(min-width:761px){h1 svg{max-width:var(--extent,100%)}}
 @media(max-width:760px) and (min-aspect-ratio:4/5){.cast picture{width:max(100%,520px);top:calc(120px - max(47vw,244px))}}
+#works,#session,#faq,footer{padding-block:clamp(34px,4vw,78px)}
+#works .line{margin-bottom:clamp(20px,2vw,38px)}
+#works h2{font-size:clamp(52px,8vw,150px)}
+#about h2,#session h2,#faq h2,footer h2{font-size:clamp(38px,5vw,92px)}
+.wide{height:min(68svh,43vw)}
+.wide img{object-position:center 65%}
+.wide h2,.wide figcaption{text-shadow:0 1px 14px #0009}
+.wide h2{font-size:clamp(30px,4vw,68px)!important}
+.steps{margin-top:1.75em}
+.info .cta{margin-top:1em}
+article{border-color:#79736d}
+article button{font-size:clamp(24px,2.2vw,42px)}
+article p{color:#ded9d1}
+.arrows{border-color:#79736d}
+.arrows [aria-pressed=true]{color:#ff9799;text-underline-offset:4px}
+#faq .line{margin:0;align-items:start}
+details{border-color:#514f4d;padding-bottom:0}
+details[open]{padding-bottom:1em}
+summary{font-size:clamp(18px,1.8vw,34px);padding:.8em 0}
+footer{padding-bottom:1.5em}
+.contact{margin:0;font-size:1em}
+.sign{margin:1.6em 0}
+@media(min-width:761px){
+#works{display:grid;grid-template-columns:1fr auto;align-items:center;padding-bottom:2vw}
+#works .line,.deck{grid-column:1/-1}
+#list{gap:1em 2.5vw}
+#list button{font-size:clamp(18px,1.85vw,38px)}
+.pick{gap:1.5vw}
+#faq{display:grid;grid-template-columns:32% 1fr;gap:0 4vw}
+#faq .line{grid-row:1/5}
+.link{left:6%;top:5.2vw;width:min(55%,190px);bottom:auto}
+footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:5vw}
+.sign,.base{grid-column:1/-1}
+.contact>div{max-width:65%}
+}
+@media(max-width:760px){
+.wide{height:68vw}
+#list{margin:.65em 0 .35em}
+#list button{font-size:clamp(17px,4.7vw,23px)}
+#faq .line{margin-bottom:1.4em}
+.link{width:clamp(75px,22vw,110px);bottom:-50%}
+.contact{display:flex;margin-top:1.25em;flex-wrap:wrap}
+.contact>div{max-width:100%}
+.steps{row-gap:1.8em}
+}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
@@ -223,7 +263,7 @@ h1{height:30%;bottom:12%}
 <clipPath id="phone" clipPathUnits="objectBoundingBox"><path transform="scale(.003125 .0025)" d="M0 233Q58 178 120 227 Q187 194 320 171V304 Q168 369 60 382 Q8 384 0 335Z"/></clipPath>
 </defs></svg>
 <div class="cast layer" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/close1.webp"><img src="assets/dark1.webp" alt=""></picture></div>
-<button class="inspect" aria-label="Рассмотреть татуировку" aria-pressed="false"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke.webp" alt=""><canvas data-model="stroke"></canvas></div><span>＋</span></button>
+<div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
 <div class="choices"><a href="#works">Смотреть работы ↓</a><button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button></div>
 </section>
 <section id="works">
@@ -277,7 +317,7 @@ function show(i){
  img.src=x.querySelector('img').dataset.src;img.alt=x.dataset.title
  $('#light span').textContent=(current+1)+' / '+plates.length+'　'+x.dataset.title
  if(!light.open)light.showModal()
- if(!reduce.matches)img.animate([{clipPath:'inset(0 10%)'},{clipPath:'inset(0)'}],{duration:380,easing:'ease-out'})
+ if(!reduce.matches)img.animate([{opacity:.7},{opacity:1}],{duration:380,easing:'ease-out'})
 }
 plates.forEach((x,i)=>x.onclick=()=>i===selected?show(i):choose(i))
 all('#light div button').forEach((x,i)=>x.onclick=()=>show(current+(i?1:-1)))
@@ -324,13 +364,7 @@ function compare(paper){
 }
 all('.arrows button').forEach((el,i)=>el.onclick=()=>compare(i===0))
 compare(true)
-const inspect=$('.inspect')
-inspect.onclick=()=>{
- const on=$('.cover').classList.toggle('magnify')
- inspect.setAttribute('aria-pressed',on)
- inspect.querySelector('span').textContent=on?'−':'＋'
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inspect.getAttribute('aria-pressed')==='true')inspect.click()})
+const flourish=$('.flourish')
 const stepImg=$('.stepPhoto img')
 function step(i){
  all('article').forEach((a,j)=>{a.lastChild.hidden=i!==j;a.firstChild.setAttribute('aria-expanded',i===j)})
@@ -343,13 +377,11 @@ new IntersectionObserver(([e])=>e.target.classList.toggle('inView',e.isIntersect
 const reveal=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting})=>{
  if(!isIntersecting)return
  reveal.unobserve(t)
- if(t.matches('h2,.caption'))trace(t)
- else if(t.matches('.wide,.deck'))animate(t,[{clipPath:'inset(12% 21% 0 21%)'},{clipPath:'inset(0)'}],1050)
- else if(t.matches('.cut'))animate(t,[{transform:'rotate(-10deg) scale(.8)'},{transform:'rotate(14deg)'}],1150)
+ if(t.matches('h2'))animate(t,[{opacity:.65,transform:'translateY(8px)'},{opacity:1,transform:'none'}],450)
  else if(t.matches('.sign'))animate(t,[{transform:'translateX(-22%)'},{transform:'none'}],1450)
- else animate(t,[{transform:'translateX(12%)',clipPath:'inset(0 0 0 100%)'},{transform:'none',clipPath:'inset(0)'}],720)
+ else animate(t,[{opacity:.7},{opacity:1}],400)
 }),{threshold:.12})
-all('h2,.deck,.wide,.caption,.cut,.sign,article,details').forEach(x=>reveal.observe(x))
+all('h2,.sign,article,details').forEach(x=>reveal.observe(x))
 const images=new IntersectionObserver(entries=>entries.forEach(({target:x,isIntersecting})=>{
  if(isIntersecting){images.unobserve(x);x.loading='eager';x.src=x.dataset.src}
 }),{rootMargin:'680px'})
@@ -537,11 +569,11 @@ function position(){
  header.classList.toggle('solid',scrollY>35)
  if(reduce.matches)return
  const v=wide.getBoundingClientRect().top/innerHeight
- if(v<1.4&&v>-2)wide.firstChild.style.transform='scale(1.11) translateY('+Math.max(-4,Math.min(4,v*4))+'%)'
+ if(v<1.4&&v>-2)wide.firstChild.style.transform='scale(1.05) translateY('+Math.max(-2,Math.min(2,v*2))+'%)'
  if(scrollY<innerHeight*1.25){
  $('h1').style.translate='0 '+Math.min(scrollY,innerHeight)*.018+'px'
  $('.cover').style.setProperty('--shift',scrollY*.055+'px')
- inspect.style.translate='0 '+(-scrollY*.06)+'px'
+ flourish.style.translate='0 '+(-scrollY*.06)+'px'
  }
 }
 position();addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(position)}},{passive:true})
