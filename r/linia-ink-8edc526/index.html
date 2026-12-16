@@ -295,6 +295,41 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
  .cta:hover .ui-arrow{transform:translate(3px,-3px)}
 }
 :where(main section, footer, body)[tabindex="-1"]:focus{outline:none}
+
+/* Scroll accents are painted over the existing composition. */
+.wide,.deck,.end-art{position:relative}
+@media(prefers-reduced-motion:no-preference){
+ .wide::before,.deck::before,.end-art::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:#080608;opacity:0;
+ }
+ .wide h2,.wide figcaption{z-index:2}
+ h2.motion-accent::after{
+  content:'';display:block;position:absolute;left:0;bottom:-.12em;
+  width:clamp(34px,6vw,102px);height:2px;background:#ff4258;
+  transform-origin:left center;opacity:0;
+ }
+ h2.motion-accent:not(.wide h2){position:relative}
+ #end h2.motion-accent::after{background:#ffb1a9}
+ @supports (animation-timeline:view()){
+  .wide::before,.deck::before,.end-art::before{
+   animation:photo-light linear both;
+   animation-timeline:view();
+   animation-range:entry 0% entry 90%;
+  }
+  h2.motion-accent::after{
+   animation:ink-line linear both;
+   animation-timeline:view();
+   animation-range:entry 0% cover 32%;
+  }
+ }
+ @supports not (animation-timeline:view()){
+  .motion-play::before{animation:photo-light .48s ease-out both}
+  h2.motion-play::after{animation:ink-line .48s ease-out both}
+ }
+}
+@keyframes photo-light{from{opacity:.30}to{opacity:0}}
+@keyframes ink-line{from{opacity:0;transform:scaleX(.12)}to{opacity:1;transform:scaleX(1)}}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
@@ -611,6 +646,18 @@ function setup(){
  if(window.requestIdleCallback)requestIdleCallback(start,{timeout:800});else setTimeout(start,80)
 }
 hero.decode().catch(()=>{}).then(()=>requestAnimationFrame(setup))
+const accents=all('main h2, footer h2')
+accents.forEach(heading=>heading.classList.add('motion-accent'))
+if(!reduce.matches&&!CSS.supports('animation-timeline:view()')){
+ const accentsObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   entry.target.classList.add('motion-play')
+   accentsObserver.unobserve(entry.target)
+  }
+ },{threshold:.12})
+ ;[...accents,...all('.wide,.deck,.end-art')].forEach(element=>accentsObserver.observe(element))
+}
 function updateHeader(){
  header.classList.toggle('solid',scrollY>35)
 }
