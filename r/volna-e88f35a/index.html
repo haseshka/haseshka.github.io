@@ -1,0 +1,398 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Волна — Тату-студия Москва</title>
+<link rel="preload" as="image" href="assets/small.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" href="assets/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>dialog{background:white;color:var(--ink);border:0;width:min(94%,510px);max-height:92svh;padding:34px}
+dialog::backdrop{background:#181118b8}
+dialog p{margin:22px 0}
+dialog h3{font-size:46px}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;background:white;font:28px Arial;border-radius:50%}
+input,select,textarea{display:block;width:100%;background:transparent;font:16px Body,sans-serif;border:1px solid;padding:12px;color:inherit;margin:5px 0 18px}
+textarea{height:105px}
+textarea[readonly]{height:200px}
+#light{padding:12px;text-align:center}
+#light img{height:60svh;object-fit:contain;touch-action:pan-y}
+#light div button{font:26px Arial;width:54px;height:54px}
+html:has(dialog[open]){overflow:hidden}
+@font-face{font-family:Body;font-weight:100 900;src:url(assets/onest-latin.woff2);unicode-range:U+0000-03FF,U+2000-2FFF;font-display:swap}
+@font-face{font-family:Body;font-weight:100 900;src:url(assets/onest-cyrillic.woff2);unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:Title;font-weight:100 900;src:url(assets/unbounded-latin.woff2);unicode-range:U+0000-03FF,U+2000-2FFF;font-display:swap}
+@font-face{font-family:Title;font-weight:100 900;src:url(assets/unbounded-cyrillic.woff2);unicode-range:U+0400-052F;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#071638;--ice:#dbf5ff;--lime:#dcff32;--pad:4vw;--bar:76px;color:var(--ink);font:500 17px/1.45 Body,sans-serif;scroll-padding-top:var(--bar);overflow-wrap:anywhere}
+body,h1,h2,h3,p,figure{margin:0}
+a,button{color:inherit;text-decoration:none;background:none;border:none;padding:0;cursor:pointer;font:inherit}
+header,nav,.brand,.base,.row,.cta,summary,#light div{display:flex;align-items:center;justify-content:space-between}
+header{height:var(--bar);position:fixed;inset:0 0 auto;z-index:5;padding:0 var(--pad);color:white;font-size:16px;transition:background .3s}
+header.solid,header.open{background:var(--ink)}
+.brand{gap:12px;line-height:1;font-size:15px;max-width:28%;font-weight:650}
+.brand svg{width:62px;fill:var(--lime);flex:none}
+nav{gap:3vw}
+nav a:hover,header button:hover{color:var(--lime)}
+.menu{display:none}
+section,footer{position:relative;padding:7vw var(--pad);overflow:clip}
+.cover{background:#004e83;color:white;padding:0;min-height:max(56vw,100svh);display:flex;align-items:flex-end}
+img{display:block;width:100%;object-fit:cover}
+picture,picture:after{position:absolute;inset:0}
+picture:after{content:'';background:linear-gradient(#00153970,transparent 23%,transparent 60%,#00153990)}
+picture img{height:100%;object-position:39% center;animation:swim 2s ease-out}
+.mast{position:relative;width:100%;container-type:inline-size;padding-top:var(--bar)}
+h1,h2,h3,.base strong,.selector button:not(.zoom){font:900 11vw/.96 Title,sans-serif;letter-spacing:-.075em;text-transform:uppercase}
+h1{color:var(--lime);text-align:center;line-height:1}
+h1 svg{display:block;width:100%;fill:currentColor;overflow:visible;letter-spacing:-.075em;animation:stamp 1.25s cubic-bezier(.15,.83,.3,1)}
+h1 span{display:block;max-width:94%;margin:auto;text-wrap:balance}
+.row{gap:12px}
+.mast .row{padding:1vw var(--pad) 2.4vw}
+.mast small{position:absolute;left:50%;transform:translateX(-50%)}
+small,figcaption{font-size:13px;font-weight:650;letter-spacing:.045em;text-transform:uppercase}
+.cta{display:inline-flex;gap:3vw;background:var(--lime);color:var(--ink);padding:0 25px;height:60px;border-radius:99px;transition:.3s;font-weight:650}
+.cta b{font:26px Arial;transition:transform .35s}
+.cta:hover b{transform:translate(4px,-4px)}
+.cta:hover{background:#78eafa}
+.metal{position:absolute;aspect-ratio:1;pointer-events:none;background:center/contain no-repeat;z-index:1}
+canvas{width:100%;display:block;opacity:0}
+.fish{background-image:url(assets/metal0.webp);top:9%;right:5%;width:26%;transform:rotate(-26deg);animation:drift 6s ease-in-out infinite alternate}
+#works{background:var(--ink);color:var(--ice);padding-bottom:11vw}
+h2{margin:3vw 0 5vw}
+#works h2{color:var(--lime);font-size:14vw}
+.jelly{background-image:url(assets/metal1.webp);right:13%;top:6vw;width:24%;transform:rotate(22deg)}
+.album,.story,.steps{display:grid;grid-template-columns:47% 47%;gap:6%;align-items:center}
+.deck{position:relative;width:77%;margin:auto;aspect-ratio:.86;touch-action:pan-y}
+.plate{position:absolute;inset:0;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform:translateX(var(--x)) rotate(var(--angle));overflow:hidden;border:5px solid white;background:var(--ink)}
+.plate img{height:100%;transition:transform .6s}
+.plate:hover img{transform:scale(1.055)}
+.plate span{display:none}
+.plate.active{animation:deal .65s ease-out}
+.selector{position:relative;z-index:2}
+#list button{display:flex;align-items:center;width:100%;text-align:left;border-bottom:1px solid #78eafa69;gap:2vw;padding:1.75vw 0;font-size:3.85vw;transition:color .25s,padding .4s}
+#list button[aria-pressed=true]{color:var(--lime);padding-left:2vw}
+.zoom,.line{margin-top:30px;border-bottom:1px solid;padding:8px 0}
+#about{background:var(--ice);padding-bottom:0}
+.story figure{overflow:hidden;clip-path:ellipse(49% 50%);transform:rotate(-12deg);width:85%;margin:auto}
+.story img{aspect-ratio:.78;transform:rotate(12deg) scale(1.16)}
+.story h2{font-size:6.8vw}
+.story p,footer p{font-size:clamp(20px,2vw,38px);letter-spacing:-.04em}
+.story h3{margin:28px 0 12px}
+.wide{margin:7vw calc(-1 * var(--pad)) 0;position:relative;overflow:hidden}
+.wide img{aspect-ratio:2}
+.wide figcaption{position:absolute;left:var(--pad);bottom:6%;background:var(--lime);padding:10px 16px}
+#session{background:var(--lime)}
+.eddy{background-image:url(assets/metal2.webp);position:relative;width:100%}
+article{border-top:2px solid;display:flex;gap:2vw;padding:2vw 0}
+h3{font-size:clamp(24px,3vw,75px);margin-bottom:16px}
+#session .cta{background:var(--ink);color:white}
+#faq{background:var(--ice)}
+#faq small{display:block;margin-bottom:4vw}
+details{border-top:1px solid;font-size:18px}
+details[open]{padding-bottom:30px}
+summary{font-size:3.1vw;letter-spacing:-.055em;font-weight:700;cursor:pointer;padding:1.6vw 0;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:32px Arial}
+details[open] summary:after{content:'−'}
+footer{background:#063ceb;color:white;padding-bottom:0}
+footer img{position:absolute;width:50%;height:100%;top:0;right:0;clip-path:ellipse(58% 60% at 60% 51%);object-position:center}
+footer>div{position:relative}
+footer h2{font-size:13vw}
+footer p{margin:3vw 0;max-width:46%}
+.base{background:var(--ink);padding:2vw var(--pad);gap:14px;margin:6vw calc(-1 * var(--pad)) 0}
+.base strong{color:var(--lime);font-size:4vw;max-width:50%}
+dialog h3{font-size:26px;margin-right:28px}
+@keyframes stamp{from{transform:scaleY(.62) translateY(18%);letter-spacing:.04em}}
+@keyframes swim{from{transform:scale(1.054)}}
+@keyframes drift{to{translate:-14% 11%;rotate:12deg}}
+@keyframes deal{from{transform:translate(22%,-6%) rotate(16deg)}}
+@keyframes lift{from{clip-path:inset(0 13% 17% 13% round 45%)}to{clip-path:inset(0)}}
+@keyframes rise{from{transform:translateY(90%) rotate(8deg)}}
+.wide.show{animation:lift 1.2s cubic-bezier(.2,.8,.2,1)}
+h2.show{overflow:hidden;padding:.08em .08em .1em 0}
+h2.show span{display:inline-block;animation:rise .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*35ms)}
+h2{padding:.08em .08em .1em 0}
+@media(max-width:800px){
+:root{--bar:62px;--pad:5vw}
+header{gap:18px;font-size:14px}
+.brand{margin-right:auto;max-width:55%;font-size:12px;gap:6px}
+.brand svg{width:42px}
+.menu{display:block;width:38px;height:44px}
+.menu:before,.menu:after{content:'';display:block;height:1.5px;background:currentColor;margin:7px 0}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:24px;font:700 29px Body;max-height:80svh;overflow:auto}
+header.open nav{display:grid;gap:16px}
+.cover{min-height:100svh}
+h1 svg{transform-origin:bottom;scale:1 1.55}
+.mast .row{padding:6vw var(--pad) 7vw;font-size:14px}
+.mast small{display:none}
+.cta{height:52px;padding:0 18px;gap:18px;font-size:15px}
+.fish{top:9%;width:43%;right:0}
+section,footer{padding:15vw var(--pad)}
+small,figcaption{font-size:10px}
+#works .row small:last-child{text-align:right;max-width:55%}
+h2{font-size:13vw;margin:6vw 0 8vw}
+#works h2{font-size:16vw;margin:8vw 0 13vw}
+.jelly{top:32vw;right:0;width:38%}
+.album,.story,.steps{display:block}
+.deck{width:74%;margin-bottom:13vw}
+#list button{font-size:7.5vw;gap:5vw;padding:4vw 0}
+#works{padding-bottom:14vw}
+.story h2{font-size:12vw}
+.story figure{margin-bottom:9vw}
+.wide{margin-top:10vw}
+.wide img{aspect-ratio:.92;object-position:36% center}
+#session h2{font-size:12vw;margin-bottom:0}
+.eddy{width:76%;margin:auto}
+article{gap:6vw;padding:7vw 0}
+summary{font-size:6.3vw;padding:6vw 0}
+#faq small{margin-bottom:8vw}
+footer{padding-bottom:0}
+footer h2{font-size:16vw;margin-bottom:38vw}
+footer img{width:73%;top:24vw;height:83vw;clip-path:ellipse(60% 49% at 64% 50%)}
+footer p{max-width:100%;margin-top:6vw}
+.base{flex-wrap:wrap;font-size:14px;padding-block:6vw;margin-top:12vw}
+.base strong{max-width:100%;width:100%;font-size:9vw}
+dialog{padding:28px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2,h3,.base strong,.selector button:not(.zoom){letter-spacing:-.043em;word-spacing:.04em}
+h1 svg{letter-spacing:-.055em}
+article small{white-space:nowrap;flex:none}
+.print{position:relative}
+.print:before,.print:after{content:'';position:absolute;inset:0;background:#063ceb;clip-path:url(#tide);transform:translate(-5%,4%)}
+.print:after{background:var(--lime);transform:translate(5%,-4%);z-index:0}
+.story figure{width:100%;clip-path:url(#tide);transform:none;position:relative;z-index:1}
+.story img{transform:scale(1.09)}
+.story h2{font-size:6.4vw}
+.story{grid-template-columns:44% 47%;gap:9%}
+.echo{position:absolute;z-index:1;width:26%;left:44%;top:43%;transform:rotate(-25deg);background-image:url(assets/metal1.webp)}
+footer h2{font-size:11.5vw}
+footer>div:not(.echo){z-index:2}
+footer .base{position:relative}
+@media(max-aspect-ratio:1/1){
+picture img{object-position:0 40%;height:100%;max-height:193vw}
+picture{background:#031e43}
+picture:after{background:linear-gradient(#00153970,transparent 23%,transparent 62%,#031e43 min(100%,193vw))}
+}
+@media(max-width:800px){
+.story h2{font-size:11.7vw}
+.print{margin:0 6vw 17vw}
+#list button{font-size:7vw}
+footer h2{font-size:13vw}
+footer img{top:29vw;height:75vw;clip-path:url(#tide)}
+.echo{top:48vw;width:42%;left:4%}
+footer h2{margin-bottom:47vw}
+}
+</style>
+<body id="top">
+<header><a class="brand" href="#top"><svg viewBox="0 0 72 42" aria-hidden="true"><path id="wave" d="M1 22Q12 -4 35 6T71 3Q64 25 36 16T1 22"/><use href="#wave" y="16"/></svg><span>Тату-студия<br>Москва</span></a>
+<nav><a href="#works">Работы</a><a href="#about">Студия</a><a href="#session">Сеанс</a><a href="#faq">Вопросы</a><a href="#end">Контакты</a></nav>
+<button data-open="demo">Демо ⓘ</button><button class="menu" aria-label="Меню" aria-expanded="false"></button></header>
+<main><section class="cover">
+<picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/small.webp"><img fetchpriority="high" src="assets/cover.webp" alt="Карп кои на плече"></picture>
+<div class="fish metal"><canvas data-kind="0"></canvas></div>
+<div class="mast"><h1 aria-label="Волна"><svg aria-hidden="true" viewBox="0 0 760 168"><text x="380" text-anchor="middle" y="144" textLength="720" lengthAdjust="spacingAndGlyphs" font-size="180">ВОЛНА</text></svg></h1>
+<div class="row"><a href="#works">↓　Работы</a><small>Татуировка в движении</small><button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button></div></div></section>
+<section id="works">
+<div class="row"><small>01 / Портфолио</small><small>Визуализации стилей · не работы студии</small></div>
+<h2>Стили</h2>
+<div class="album"><div class="deck"><button class="plate" data-title="Япония"><img loading="lazy" fetchpriority="low" src="assets/0.webp" alt="Япония"><span><small>№ 01</small> Япония<b>＋</b></span></button><button class="plate" data-title="Тонкая линия"><img loading="lazy" fetchpriority="low" src="assets/1.webp" alt="Тонкая линия"><span><small>№ 02</small> Тонкая линия<b>＋</b></span></button><button class="plate" data-title="Блэкворк"><img loading="lazy" fetchpriority="low" src="assets/2.webp" alt="Блэкворк"><span><small>№ 03</small> Блэкворк<b>＋</b></span></button><button class="plate" data-title="Цвет"><img loading="lazy" fetchpriority="low" src="assets/3.webp" alt="Цвет"><span><small>№ 04</small> Цвет<b>＋</b></span></button></div><div class="selector"><div id="list"></div><button class="zoom">Смотреть крупнее　＋</button></div></div>
+<div class="jelly metal"><canvas data-kind="1"></canvas></div>
+</section>
+<section id="about">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="tide" clipPathUnits="objectBoundingBox"><path d="M0 .16 C.29 .22 .47 -.11 1 .045 L1 .86 C.56 .76 .38 1.12 0 .95Z"/></clipPath></defs></svg>
+<div class="story"><div class="print"><figure><img loading="lazy" src="assets/back.webp" alt="Дракон на плече"></figure></div>
+<div><small>02 / Тату-студия　Москва</small><h2>Волна</h2><p>Рисунок меняется с каждым движением. На консультации обсудите с мастером, как провести линию по изгибу плеча или продолжить её от шеи до запястья.</p><button class="line" data-open="booking">Обсудить с мастером ↗</button></div></div>
+<figure class="wide"><img loading="lazy" src="assets/studio.webp" alt="Мастер работает с эскизом"><figcaption>Студия и эскизы · визуализация</figcaption></figure></section>
+<section id="session"><small>03 / Запись</small><h2>До сеанса</h2><div class="steps">
+<div class="eddy metal"><canvas data-kind="2"></canvas></div>
+<div>
+<article><small>01</small><div><h3>Эскиз</h3><p>Покажите свой рисунок или опишите идею. Если сложно выбрать стиль, отметьте в альбоме работу, которая вам близка.</p></div></article>
+<article><small>02</small><div><h3>Стоимость</h3><p>Укажите место и размер в сантиметрах. По ним и сложности рисунка мастер сможет оценить время и цену сеанса.</p></div></article>
+<article><small>03</small><div><h3>Примерка</h3><p>Обсудите масштаб и положение татуировки. Посмотрите, как эскиз выглядит в движении и в покое.</p></div></article>
+<button class="cta" data-open="booking">Собрать заявку <b>↗</b></button></div></div></section>
+<section id="faq"><small>04 / Вопросы</small>
+<details><summary>Как выбрать стиль?</summary>Сохраните две-три работы и отметьте, что именно понравилось. Например, чёткий контур, мягкая тень или сочетание цветов.</details>
+<details><summary>Можно со своим рисунком?</summary>Покажите его мастеру до записи. Обсудите, какие детали удастся сохранить при выбранном размере.</details>
+<details><summary>Как перекрыть татуировку?</summary>Для обсуждения перекрытия подготовьте фото при дневном свете и укажите размер старого рисунка.</details>
+<details><summary>Как подтвердить запись?</summary>В демо можно составить текст заявки. Время сеанса и окончательную цену нужно согласовать со студией напрямую.</details></section>
+</main>
+<footer id="end"><div class="echo metal"><canvas data-kind="1"></canvas></div><img loading="lazy" src="assets/1.webp" alt=""><div><small>05 / Тату-студия　Москва</small><h2>Ваша<br>идея?</h2>
+<button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button><p></p></div>
+<div class="base"><strong>Волна</strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="demo"><button class="close" aria-label="Закрыть">×</button><h3>О проекте</h3><p>Вымышленная студия.  Это пример сайта для «Волна». Изображения в этой демонстрации созданы с помощью ИИ. Они не подтверждают авторство работ или облик студии.</p><p>Владелец студии может добавить своё портфолио, цены и контакты. Посетитель выберет стиль и подготовит запрос на расчёт.</p><a class="cta" href="https://t.me/haseshka">Обсудить сайт ↗</a></dialog>
+<dialog id="light"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Далее">→</button></div><button class="cta" data-open="booking">Хочу в этом стиле ↗</button></dialog>
+<dialog id="booking"><button class="close" aria-label="Закрыть">×</button><h3>Ваш эскиз</h3><p>Демо · без отправки и бронирования</p>
+<form><label>Стиль<select><option>Нужен совет</option><option>Япония</option><option>Тонкая линия</option><option>Блэкворк</option><option>Цвет</option></select></label><label>Место и размер<input placeholder="Например, плечо, 12 см" maxlength="100"></label><label>Идея<textarea placeholder="Расскажите о сюжете" maxlength="600"></textarea></label><button class="cta">Подготовить текст ↗</button></form>
+<div hidden><textarea readonly aria-label="Текст обращения"></textarea><button class="cta">Скопировать</button> <button class="edit">Изменить</button></div></dialog>
+<script>function sculpt(c){
+ const g=c.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
+ if(!g)return
+ const p=g.createProgram(),kind=+c.dataset.kind
+ function shader(type,s){
+  const h=g.createShader(type);g.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);g.compileShader(h)
+  if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h))
+  g.attachShader(p,h)
+ }
+ shader(g.VERTEX_SHADER,`layout(location=0) in vec3 a;layout(location=1) in vec3 n;layout(location=2) in float mat;
+ uniform vec3 pose;out vec3 N;out vec3 V;out float M;
+ mat2 rot(float r){return mat2(cos(r),sin(r),-sin(r),cos(r));}
+ void main(){
+ float t=pose.x;
+ V=a;N=n;M=mat;
+ if(${kind}==0){
+ float k=max(0.,a.x+.35);
+ V.y+=.21*k*k*sin(t*2.6-3.*a.x);
+ N.xy=rot(.37*k*sin(t*2.6-3.*a.x)-.63*k*k*cos(t*2.6-3.*a.x))*N.xy;
+ }else if(${kind}==1){
+ V.x+=.10*max(0.,-a.y+.15)*sin(t*2.+a.y*6.);
+ V.x*=1.+.045*sin(t*2.);
+ }else{V.xy=rot(t*.18)*V.xy;N.xy=rot(t*.18)*N.xy;}
+ mat2 tilt=rot(.29*sin(t+pose.z)+pose.y);
+ V.yz=tilt*V.yz;N.yz=tilt*N.yz;
+ mat2 turn=rot(.19*sin(t*.84)+pose.z);
+ V.xy=turn*V.xy;N.xy=turn*N.xy;
+ gl_Position=vec4(V.xy*.87,-V.z*.55,1.-.18*V.z);}`)
+ shader(g.FRAGMENT_SHADER,`in vec3 N;in vec3 V;in float M;out vec4 color;
+ void main(){
+ vec3 n=normalize(N);
+ vec3 r=reflect(normalize(vec3(.3*V.xy,-1.)),n);
+ float f=r.y+.36*r.x+.19*sin(4.*r.z+3.*V.x);
+ vec3 dark=vec3(.012,.036,.116),sky=vec3(.28,.65,.95),white=vec3(1.);
+ vec3 col=mix(sky,white,smoothstep(-1.,-.51,f));
+ col=mix(col,dark,smoothstep(-.5,-.455,f));
+ col=mix(col,vec3(.83,1.,.12),smoothstep(-.31,-.23,f));
+ col=mix(col,dark,smoothstep(-.23,-.19,f));
+ col=mix(col,vec3(.64,.81,.94),smoothstep(-.10,-.04,f));
+ col=mix(col,white,smoothstep(.03,.46,f));
+ col=mix(col,vec3(.16,.29,.45),smoothstep(.48,.52,f));
+ col=mix(col,white,smoothstep(.56,.94,f));
+ if(M>.5)col*=vec3(.02,.09,.19);
+ col+=.83*smoothstep(.87,.98,abs(r.x))+.6*smoothstep(.955,.999,r.z);
+ color=vec4(col,1.);}`)
+ g.linkProgram(p);g.useProgram(p)
+ const {sin,cos,PI,sqrt,pow}=Math,T=2*PI,D=[],I=[]
+ function mesh(u,v,fn,m=0){
+  for(let i=0;i<=u;i++)for(let j=0;j<=v;j++){
+   let k=D.length/7,s=i/u,t=j/v
+   function diff(a,b){let x=fn(Math.min(1,s+a),Math.min(1,t+b)),y=fn(Math.max(0,s-a),Math.max(0,t-b));return x.map((n,l)=>n-y[l])}
+   let [a,b,d]=diff(.0001,0),[x,y,z]=diff(0,.0001),N=[b*z-d*y,d*x-a*z,a*y-b*x],len=Math.hypot(...N)||1
+   D.push(...fn(s,t),...N.map(n=>n/len),m)
+   if(i*j)I.push(k-v-2,k-1,k,k,k-v-1,k-v-2)
+  }
+ }
+ function ball(x,y,z,r,m){mesh(12,14,(u,v)=>[x+r*sin(u*PI)*cos(v*T),y+r*cos(u*PI),z+r*sin(u*PI)*sin(v*T)],m)}
+ if(kind===0){
+ mesh(56,36,(u,v)=>{
+ let r=.326*pow(Math.max(0,sin(PI*u)),.44)*(1.26-u)+.004*sin(55*u)*sin(11*T*v)
+ return [-.87+1.51*u,.14*sin(u*5)+r*cos(v*T),r*.78*sin(v*T)]})
+ for(let s of [-1,1]){
+ ball(-.635,.118+s*.15,.148,.061,0);ball(-.64,.118+s*.15,.184,.038,1)
+ mesh(30,18,(u,v)=>[-.34+.63*u-.23*v*sin(PI*u),.106+s*(.13+.48*u-.29*v*sin(PI*u)),.11+.095*sin(PI*v)+.012*sin(31*v)*u])
+ mesh(26,18,(u,v)=>[.41+.56*u-.22*u*v,-.14+s*(.08*(1-u)+.38*u*u-.32*v*u),.06*sin(PI*v)+.018*sin(v*19)*u])
+ mesh(24,7,(u,v)=>[-.79-.19*sin(PI*u)+.014*cos(T*v),.03+s*.33*u,.012*sin(T*v)])
+ }
+ }else if(kind===1){
+ mesh(34,80,(u,v)=>{let r=.57*sin(1.84*u)*(1+.045*cos(12*T*v));return [r*cos(T*v),.28+.58*cos(1.84*u)+.039*u*cos(12*T*v),r*sin(T*v)]})
+ for(let i=-3;i<=3;i++)mesh(46,10,(u,v)=>{let r=(.049+.025*sin(14*u+i))*(1-.82*u);return [i*.126+.087*sin(9*u+i)+r*sin(T*v),.28-u*(1.23-.1*Math.abs(i)),.12*cos(i+7*u)+r*cos(T*v)]})
+ }else{
+ for(let i=0;i<3;i++)mesh(88,16,(u,v)=>{let a=u*4.8+i*T/3,r=.15+.75*u+.142*sin(PI*u)*cos(T*v),z=.22*sin(2*PI*u)+.15*sin(PI*u)*sin(T*v);return [r*cos(a),r*sin(a),z]})
+ }
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(D),g.STATIC_DRAW)
+ for(let i=0;i<3;i++){g.vertexAttribPointer(i,i===2?1:3,g.FLOAT,false,28,i*12);g.enableVertexAttribArray(i)}
+ g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW)
+ g.enable(g.DEPTH_TEST)
+ const pose=g.getUniformLocation(p,'pose')
+ let active=false,turn=0,target=0,id,scroll=0
+ function frame(ms){
+  if(!active)return
+  turn+=(target-turn)*.08
+  g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
+  g.uniform3f(pose,ms*.001,turn,scroll)
+  g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0)
+  if(!c.style.opacity){c.style.opacity=1;c.parentNode.style.backgroundImage='none'}
+  id=requestAnimationFrame(frame)
+ }
+ function update(){if(active)scroll=.43*(c.getBoundingClientRect().top/innerHeight-.5)}
+ addEventListener('scroll',update,{passive:true})
+ addEventListener('pointermove',e=>target=(e.clientX/innerWidth-.5)*.51,{passive:true})
+ const io=new IntersectionObserver(([e])=>{
+ active=e.isIntersecting;cancelAnimationFrame(id)
+ if(active){let size=Math.min(navigator.hardwareConcurrency<=4?294:460,Math.ceil(c.clientWidth*devicePixelRatio));c.width=c.height=size;g.viewport(0,0,size,size);update();id=requestAnimationFrame(frame)}
+ })
+ c.onwebglcontextlost=()=>{io.disconnect();active=false;c.style.opacity=0;c.parentNode.style.backgroundImage=''}
+ io.observe(c)
+}
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const menu=$('.menu'),header=$('header'),light=$('#light'),booking=$('#booking'),form=$('form'),result=$('#booking div'),plates=all('.plate')
+if('scrollRestoration'in history)history.scrollRestoration='manual'
+if(!location.hash)scrollTo(0,0)
+function toggle(v){header.classList.toggle('open',v);menu.setAttribute('aria-expanded',v)}
+menu.onclick=()=>toggle(!header.classList.contains('open'))
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+all('.close').forEach(x=>x.onclick=()=>x.closest('dialog').close())
+all('[data-open]').forEach(x=>x.onclick=()=>{
+ if(light.open){light.close();$('select').selectedIndex=current+1;edit()}
+ $('#'+x.dataset.open).showModal()
+})
+let current=0,start
+function show(i){
+ current=(i+plates.length)%plates.length
+ let x=plates[current],img=$('#light img')
+ img.src=x.querySelector('img').src;img.alt=x.dataset.title
+ $('#light span').textContent=(current+1)+' / '+plates.length+'　'+x.dataset.title
+ if(!light.open)light.showModal()
+ if(!reduce.matches)img.animate([{clipPath:'inset(0 10%)'},{clipPath:'inset(0)'}],{duration:380,easing:'ease-out'})
+}
+plates.forEach((x,i)=>x.onclick=()=>show(i))
+all('#light div button').forEach((x,i)=>x.onclick=()=>show(current+(i?1:-1)))
+light.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show(current+(e.key==='ArrowRight'?1:-1))}
+light.ontouchstart=e=>start=e.touches[0].clientX
+light.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(current+(dx<0?1:-1))}
+function edit(){form.hidden=false;result.hidden=true}
+$('.edit').onclick=edit
+form.onsubmit=e=>{
+ e.preventDefault();form.hidden=true;result.hidden=false
+ $('textarea[readonly]').value=['Здравствуйте! Хочу обсудить эскиз.',$('select').value,$('input').value,$('textarea').value,'Подскажите, пожалуйста, стоимость и свободные даты.'].filter(Boolean).join('\n')
+ $('#booking div .cta').textContent='Скопировать'
+}
+$('#booking div .cta').onclick=async e=>{
+ try{await navigator.clipboard.writeText($('textarea[readonly]').value);e.target.textContent='Скопировано'}
+ catch{$('textarea[readonly]').select();e.target.textContent='Выделено'}
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+if(!reduce.matches){
+ const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}}))
+ all('.wide,h2').forEach(x=>io.observe(x))
+ const boot=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+  if(isIntersecting){boot.unobserve(target);try{sculpt(target)}catch{target.hidden=true}}
+ }),{rootMargin:'180px'})
+ addEventListener('load',()=>setTimeout(()=>all('canvas').forEach(c=>boot.observe(c)),160))
+}
+let chosen=0
+function choose(i){
+ chosen=(i+plates.length)%plates.length
+ plates.forEach((x,j)=>{
+ let d=(j-chosen+plates.length)%plates.length
+ x.style.zIndex=plates.length-d;x.style.setProperty('--angle',[-4,7,-11,11][d%4]+'deg')
+ x.style.setProperty('--x',[0,10,-8,3][d%4]+'%')
+ x.classList.toggle('active',!d);x.tabIndex=d?-1:0
+ $('#list').children[j].setAttribute('aria-pressed',!d)
+ })
+}
+plates.forEach((x,i)=>{
+ let b=document.createElement('button'),n=document.createElement('small');n.textContent='0'+(i+1)
+ b.append(n,x.dataset.title);b.onclick=()=>choose(i);$('#list').append(b)
+ x.onclick=()=>i===chosen?show(i):choose(i)
+})
+choose(0);$('.zoom').onclick=()=>show(chosen)
+let down
+$('.deck').ontouchstart=e=>down=e.touches[0].clientX
+$('.deck').ontouchend=e=>{let dx=e.changedTouches[0].clientX-down;if(Math.abs(dx)>45)choose(chosen+(dx<0?1:-1))}
+all('h2').forEach(x=>{let t=x.innerText;if(t.length>12||x.querySelector('br'))return;x.setAttribute('aria-label',t);x.textContent='';[...t].forEach((a,i)=>{let s=document.createElement('span');s.textContent=a===' '?'\u00a0':a;s.style.setProperty('--i',i);x.append(s)})})
+const arm=$('.story img'),wide=$('.wide'),hero=$('picture img')
+function position(){
+ header.classList.toggle('solid',scrollY>30)
+ if(reduce.matches)return
+ let a=arm.getBoundingClientRect().top/innerHeight
+ if(a<1.3&&a>-2)arm.style.translate='0 '+Math.max(-3,Math.min(3,a*4))+'%' 
+ let v=wide.getBoundingClientRect().top/innerHeight
+ if(v<1.3&&v>-2)wide.firstChild.style.transform='scale(1.10) translateY('+Math.max(-4,Math.min(4,v*4))+'%)'
+ if(scrollY<innerHeight*1.1)hero.style.translate='0 '+scrollY*.14+'px'
+}
+position();addEventListener('scroll',position,{passive:true})
+</script></html>
