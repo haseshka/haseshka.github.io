@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- beauty-04c5db1919f94020 -->
+<!-- beauty-5dcf1b60efb8f1ef -->
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c7dafa">
@@ -411,34 +411,29 @@ body>header{position:absolute;inset:0 0 auto;z-index:12;height:clamp(78px,11svh,
 summary b{max-width:35%;flex-shrink:0}
 summary .icon,.base .icon{flex-shrink:0}
 
-h1.custom{display:flex;justify-content:center;height:13%!important;top:calc(var(--head) + 1%)}
-.custom svg{height:100%;width:100%;fill:currentColor}
-.signature.custom{color:transparent}
+.hero h1.custom{
+  height:auto; top:calc(var(--head) + 2.4%); text-align:center;
+}
+.brand-wordmark{
+  display:block; margin-inline:auto; max-width:1100px;
+  font:800 min(12vw, 170px, var(--word-limit))/.98 var(--display);
+  letter-spacing:-.037em; text-wrap:balance; overflow-wrap:normal; word-break:normal;
+}
 #studio h2.long{font-size:clamp(24px,4vw,82px);line-height:1.12}
 @media(max-width:1000px){
- .hero h1.custom{top:calc(var(--rail) + 1%);height:15%!important}
+ .hero h1.custom{top:calc(var(--rail) + 2%)}
  .brand span{max-width:28vw}
 }
 @media(max-width:700px){
- .hero h1.custom{height:16%!important}
+ .brand-wordmark{font-size:min(11vw, var(--word-limit));line-height:1.04}
  .base a:first-child{max-width:100%}
  .brand span{max-width:33vw}
  .visit p{font-size:19px}
 }
-@media(max-height:650px){.hero h1.custom{height:12%!important}}
-
-.hero h1.custom svg{overflow:hidden}
 @media(max-width:700px) and (max-height:630px){
  .hero{min-height:540px}
  .hero .thumb,.hero .explore{bottom:max(15px,env(safe-area-inset-bottom));font-size:13px;gap:6px}
  .legend{bottom:max(78px,calc(60px + env(safe-area-inset-bottom)))}
- .hero h1.custom{height:13%!important}
-}
-.hero h1.custom .wide-name{display:none}
-@media(min-width:1001px){
- .hero h1.custom{height:calc(22% - var(--head))!important}
- .hero h1.custom .wide-name{display:block}
- .hero h1.custom .stack-name{display:none}
 }
 #looks h2 span{display:inline-block}
 #studio figure{background:#d6e5ff}
@@ -476,18 +471,13 @@ header .brand small{font-size:.77em;font-weight:450}
 #booking{overflow-wrap:anywhere}
 .rates>p{font-size:clamp(18px,2vw,34px)}
 
-.hero h1.compact-name{height:30%!important;top:calc(var(--head) + 1%)}
-@media(max-width:1000px){.hero h1.compact-name{height:22%!important;top:calc(var(--rail) + 1%)}}
-@media(max-width:700px){.hero h1.compact-name{height:min(22%,49vw)!important}}
-@media(max-height:700px) and (max-width:700px){.hero h1.compact-name{height:18%!important}}
-.signature text{stroke-width:1.55}
 .visit a .out,#booking a .out{display:inline-block;width:.72em;height:.72em;margin-left:.3em;vertical-align:baseline}
 @media(max-width:700px){
  .signature{height:56%}
  .base{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:2px;align-items:center}
  .base a:first-child{min-width:0;overflow-wrap:anywhere}
 }
-@media(prefers-reduced-motion:no-preference){.present h1.custom svg{animation:stamp .82s var(--spring) backwards}}
+@media(prefers-reduced-motion:no-preference){.present .brand-wordmark{animation:light .55s ease backwards}}
 @media(max-width:700px){
  .lash .triptych button:first-child span,.brow .triptych button:first-child span{background-position-y:26%}
  .eyes .triptych button:first-child span{background-position-y:30%}
@@ -520,7 +510,7 @@ header .brand small{font-size:.77em;font-weight:450}
 <main>
 <section class="hero" aria-label="Обложка">
 
-<h1 class="custom compact-name" aria-label="Бонжур"><svg class="stack-name" aria-hidden="true" style="width:100%" viewBox="0 0 1000 120" preserveAspectRatio="none"><text x="500" y="98" font-family="Unbounded, sans-serif" font-weight="800" font-size="96" text-anchor="middle" textLength="930.0" lengthAdjust="spacingAndGlyphs">БОНЖУР</text></svg><svg class="wide-name" aria-hidden="true" style="width:100%" viewBox="0 0 1000 120" preserveAspectRatio="none"><text x="500" y="98" font-family="Unbounded, sans-serif" font-weight="800" font-size="96" text-anchor="middle" textLength="930" lengthAdjust="spacingAndGlyphs">БОНЖУР</text></svg></h1>
+<h1 class="custom" aria-label="Бонжур"><span class="brand-wordmark" style="--word-limit:13.84vw">БОНЖУР</span></h1>
 <div class="cast">
 <picture class="face on"><source type="image/avif" sizes="(max-width: 700px) min(124vw, 430px), (max-width: 1000px) 80vw, 64vw" srcset="../beauty-37c38fca61fc/assets/media/red-wide560.avif 560w, ../beauty-37c38fca61fc/assets/media/red-wide860.avif 860w, ../beauty-37c38fca61fc/assets/media/red-wide1122.avif 1122w"><img alt="Алый лак и графичные стрелки" width="1122" height="1402" sizes="(max-width: 700px) min(124vw, 430px), (max-width: 1000px) 80vw, 64vw" srcset="../beauty-37c38fca61fc/assets/media/red-wide560.webp 560w, ../beauty-37c38fca61fc/assets/media/red-wide860.webp 860w" src="../beauty-37c38fca61fc/assets/media/red-wide860.webp" fetchpriority="high" loading="eager"></picture><picture class="face"><source type="image/avif" sizes="(max-width: 700px) min(124vw, 430px), (max-width: 1000px) 80vw, 64vw" data-srcset="../beauty-37c38fca61fc/assets/media/blue560.avif 560w, ../beauty-37c38fca61fc/assets/media/blue860.avif 860w, ../beauty-37c38fca61fc/assets/media/blue1122.avif 1122w"><img alt="Платиновое каре и кобальтовый акцент" width="1122" height="1402" sizes="(max-width: 700px) min(124vw, 430px), (max-width: 1000px) 80vw, 64vw" data-srcset="../beauty-37c38fca61fc/assets/media/blue560.webp 560w, ../beauty-37c38fca61fc/assets/media/blue860.webp 860w" data-src="../beauty-37c38fca61fc/assets/media/blue860.webp" fetchpriority="low" loading="eager"></picture><picture class="face"><source type="image/avif" sizes="(max-width: 700px) min(124vw, 430px), (max-width: 1000px) 80vw, 64vw" data-srcset="../beauty-37c38fca61fc/assets/media/pearl-wide560.avif 560w, ../beauty-37c38fca61fc/assets/media/pearl-wide860.avif 860w, ../beauty-37c38fca61fc/assets/media/pearl-wide1122.avif 1122w"><img alt="Жемчужные тени и скульптурная волна" width="1122" height="1402" sizes="(max-width: 700px) min(124vw, 430px), (max-width: 1000px) 80vw, 64vw" data-srcset="../beauty-37c38fca61fc/assets/media/pearl-wide560.webp 560w, ../beauty-37c38fca61fc/assets/media/pearl-wide860.webp 860w" data-src="../beauty-37c38fca61fc/assets/media/pearl-wide860.webp" fetchpriority="low" loading="eager"></picture>
 </div>
@@ -570,7 +560,14 @@ header .brand small{font-size:.77em;font-weight:450}
 <figure><picture><source type="image/avif" data-srcset="../beauty-37c38fca61fc/assets/media/room960.avif 960w, ../beauty-37c38fca61fc/assets/media/room1536.avif 1536w" sizes="100vw"><img data-src="../beauty-37c38fca61fc/assets/media/room960.webp" width="1536" height="1024" alt="Визуализация интерьера с серебристыми зеркалами и синим креслом"></picture><figcaption>Интерьер · визуализация</figcaption></figure>
 </section>
 </main>
-<footer id="contacts"><div class="signature" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 1300 300" preserveAspectRatio="none"><text x="650" y="278" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="300" font-weight="800" textLength="1300" lengthAdjust="spacingAndGlyphs">БОНЖУР</text></svg></div>
+<footer id="contacts"><div class="signature" aria-hidden="true">
+<svg viewBox="0 0 1300 300" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+<path d="M0 4H145Q251 4 251 81Q251 128 206 143Q260 153 260 211Q260 296 156 296H0ZM88 68V118H131Q162 118 162 92Q162 68 131 68ZM88 176V232H139Q171 232 171 204Q171 176 139 176Z"/>
+<path d="M267 4H483V75H355V115H472V182H355V225H486V296H267Z"/>
+<path d="M490 296L556 4H660L725 296H635L607 82L576 296Z"/>
+<path d="M733 4H816V112H836Q850 0 945 0Q1062 0 1062 150Q1062 300 945 300Q850 300 836 188H816V296H733ZM915 150Q915 229 945 229Q975 229 975 150Q975 71 945 71Q915 71 915 150Z"/>
+<path d="M1072 4H1193Q1300 4 1300 108Q1300 210 1193 210H1160V296H1072ZM1160 72V142H1180Q1214 142 1214 107Q1214 72 1180 72Z"/>
+</svg></div>
 <div class="index">04 / Контакты</div><h2>На связи</h2>
 <div class="visit"><p><a href="https://2gis.ru/ntagil/firm/6333715257040544">Нижний Тагил, улица Юности, 20<svg class="icon out" aria-hidden="true" viewBox="0 0 32 32"><use href="#out"/></svg></a><br><a href="tel:+79676361597">+7 967 636-15-97<svg class="icon out" aria-hidden="true" viewBox="0 0 32 32"><use href="#out"/></svg></a></p><button class="book" data-book="">Записаться <svg class="icon out" aria-hidden="true" viewBox="0 0 32 32"><use href="#out"/></svg></button></div>
 <div class="base"><a href="#top"><svg class="icon mark" aria-hidden="true" viewBox="0 0 32 32"><use href="#mark"/></svg> Бонжур</a><button data-show="about">О демо-версии <svg class="icon info" aria-hidden="true" viewBox="0 0 32 32"><use href="#info"/></svg></button><a href="#top">Наверх <svg class="icon down" aria-hidden="true" viewBox="0 0 32 32"><use href="#down"/></svg></a></div>
