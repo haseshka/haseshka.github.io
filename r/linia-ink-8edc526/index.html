@@ -1,5 +1,10 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Линия — Тату-студия Москва</title>
 <link rel="preload" as="image" href="assets/close1.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" href="assets/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+history.scrollRestoration = 'manual'
+if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+addEventListener('pageshow', () => scrollTo({top:0,left:0,behavior:'instant'}))
+</script>
 <style>dialog{background:white;color:var(--ink);border:0;width:min(94%,510px);max-height:92svh;padding:34px}
 dialog::backdrop{background:#181118b8}
 dialog p{margin:22px 0}
@@ -283,11 +288,18 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
  .cta{transition:color .22s,background .22s,transform .15s ease-out}
  .cta:active{transform:translateY(2px)}
 }
+
+.ui-arrow{display:inline-block;vertical-align:-.15em;flex:none;width:1em;height:1em}
+.cta .ui-arrow{width:1.35em;height:1.35em;transition:transform .23s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .cta:hover .ui-arrow{transform:translate(3px,-3px)}
+}
+:where(main section, footer, body)[tabindex="-1"]:focus{outline:none}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
 <nav><a href="#works">Работы</a><a href="#about">Студия</a><a href="#session">Сеанс</a><a href="#faq">Вопросы</a><a href="#end">Контакты</a></nav>
-<button data-open="demo">Демо ⓘ</button><button class="quick" data-open="booking">Записаться ↗</button><button class="menu" aria-label="Меню" aria-expanded="false"></button></header>
+<button data-open="demo">Демо ⓘ</button><button class="quick" data-open="booking">Записаться <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button class="menu" aria-label="Меню" aria-expanded="false"></button></header>
 <main><section class="cover">
 <div class="cast"><picture><source media="(max-width:760px)" srcset="assets/close1.webp"><img fetchpriority="high" src="assets/dark1.webp" alt="Татуировка дракона на предплечье"></picture></div>
 <h1 aria-label="Линия"><svg style="--extent:100%" aria-hidden="true" viewBox="0 0 3102 940" preserveAspectRatio="none"><g><path transform="translate(0 880) scale(1 -1)" d="M7 0V126Q41 126 62 130.5Q83 135 95 152Q107 169 114 204Q121 239 125.5 298Q130 357 137 448L163 810H592V0H414V673H325L309 414Q302 314 295 241.5Q288 169 272.5 120Q257 71 226.5 43.5Q196 16 143 6Q90 -4 7 0Z"/></g><g><path transform="translate(666 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(1266 880) scale(1 -1)" d="M63 0V810H242V482H368V810H547V0H368V354H242V0Z"/></g><g><path transform="translate(1886 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(2486 880) scale(1 -1)" d="M10 0 164 360Q118 388 88.5 442Q59 496 59 568Q59 662 92 714.5Q125 767 186.5 788.5Q248 810 334 810H542V0H364V320H321L203 0ZM338 446H364V687H336Q281 687 253.5 656.5Q226 626 226 567Q226 515 250 480.5Q274 446 338 446Z"/></g></svg></h1>
@@ -297,12 +309,12 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 </defs></svg>
 <div class="cast layer" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/close1.webp"><img src="assets/dark1.webp" alt=""></picture></div>
 <div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
-<div class="choices"><a href="#works">Смотреть работы ↓</a><button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button></div>
+<div class="choices"><a href="#works">Смотреть работы <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><button class="cta" data-open="booking">Обсудить эскиз <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </section>
 <section id="works">
 <div class="line"><h2>Работы</h2><small>Визуализации стилей · не работы студии</small></div>
 <div class="deck"><button class="plate" data-title="Тонкая линия"><img loading="lazy" fetchpriority="low" data-src="assets/0.webp" alt="Тонкая линия"></button><button class="plate" data-title="Графика"><img loading="lazy" fetchpriority="low" data-src="assets/1.webp" alt="Графика"></button><button class="plate" data-title="Блэкворк"><img loading="lazy" fetchpriority="low" data-src="assets/2.webp" alt="Блэкворк"></button><button class="plate" data-title="Цвет"><img loading="lazy" fetchpriority="low" data-src="assets/3.webp" alt="Цвет"></button></div><div id="list"></div>
-<div class="pick"><button class="zoom">Увеличить ＋</button><button data-open="booking" id="pick">Выбрать стиль ↗</button></div>
+<div class="pick"><button class="zoom">Увеличить ＋</button><button data-open="booking" id="pick">Выбрать стиль <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </section>
 <section id="about">
 <figure class="wide"><img loading="lazy" data-src="assets/room.webp" alt="Мастер наносит татуировку на предплечье"><figcaption>Визуализация</figcaption><h2>В студии</h2></figure>
@@ -312,7 +324,7 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <div class="info"><article><button>Идея</button><p>Расскажите, что хотите набить и где. Можно начать с пары слов и приложить к сообщению подборку рисунков.</p></article>
 <article><button>Стоимость</button><p>Укажите размер в сантиметрах. По нему и сложности рисунка мастер сможет оценить время и цену сеанса.</p></article>
 <article><button>Примерка</button><p>Перед сеансом посмотрите на переводной контур в зеркале. Подвигайтесь и проверьте, как меняется рисунок при повороте тела.</p></article>
-<button class="cta" data-open="booking">Составить заявку <b>↗</b></button></div>
+<button class="cta" data-open="booking">Составить заявку <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 <figure class="workbench"><div class="pair"><img loading="lazy" data-src="assets/art0.webp" alt="Татуировка на спине"><div class="paper"><img loading="lazy" data-src="assets/art1.webp" alt="Рисунок тушью на бумаге"></div></div>
 <figcaption class="arrows"><button>Эскиз</button><button>На коже</button></figcaption><small>Пример переноса рисунка</small></figure></div></section>
 <section id="faq"><div class="line"><h2>Вопросы</h2><div class="metal link" aria-hidden="true"><img src="assets/link.webp" alt=""><canvas data-model="link"></canvas></div></div>
@@ -326,19 +338,29 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <div class="end-content"><h2>Контакты</h2>
 <div class="contact"><div><strong>Москва</strong><p></p></div></div>
 <p class="end-note">Укажите место, примерный размер и идею татуировки. Соберите это в одно сообщение для мастера.</p>
-<button class="cta" data-open="booking">Записаться <b>↗</b></button></div>
+<button class="cta" data-open="booking">Записаться <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 <div class="end-art" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/dark1.webp" alt=""></div>
 </div>
-<div class="base"><strong class="end-name"><span class="end-name-text">Линия</span><span class="sign" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 3102 940" preserveAspectRatio="xMidYMid meet"><g><path transform="translate(0 880) scale(1 -1)" d="M7 0V126Q41 126 62 130.5Q83 135 95 152Q107 169 114 204Q121 239 125.5 298Q130 357 137 448L163 810H592V0H414V673H325L309 414Q302 314 295 241.5Q288 169 272.5 120Q257 71 226.5 43.5Q196 16 143 6Q90 -4 7 0Z"/></g><g><path transform="translate(666 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(1266 880) scale(1 -1)" d="M63 0V810H242V482H368V810H547V0H368V354H242V0Z"/></g><g><path transform="translate(1886 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(2486 880) scale(1 -1)" d="M10 0 164 360Q118 388 88.5 442Q59 496 59 568Q59 662 92 714.5Q125 767 186.5 788.5Q248 810 334 810H542V0H364V320H321L203 0ZM338 446H364V687H336Q281 687 253.5 656.5Q226 626 226 567Q226 515 250 480.5Q274 446 338 446Z"/></g></svg></span></strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх ↑</a></div></footer>
+<div class="base"><strong class="end-name"><span class="end-name-text">Линия</span><span class="sign" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 3102 940" preserveAspectRatio="xMidYMid meet"><g><path transform="translate(0 880) scale(1 -1)" d="M7 0V126Q41 126 62 130.5Q83 135 95 152Q107 169 114 204Q121 239 125.5 298Q130 357 137 448L163 810H592V0H414V673H325L309 414Q302 314 295 241.5Q288 169 272.5 120Q257 71 226.5 43.5Q196 16 143 6Q90 -4 7 0Z"/></g><g><path transform="translate(666 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(1266 880) scale(1 -1)" d="M63 0V810H242V482H368V810H547V0H368V354H242V0Z"/></g><g><path transform="translate(1886 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(2486 880) scale(1 -1)" d="M10 0 164 360Q118 388 88.5 442Q59 496 59 568Q59 662 92 714.5Q125 767 186.5 788.5Q248 810 334 810H542V0H364V320H321L203 0ZM338 446H364V687H336Q281 687 253.5 656.5Q226 626 226 567Q226 515 250 480.5Q274 446 338 446Z"/></g></svg></span></strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3m-4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></footer>
 <dialog id="demo"><button class="close" aria-label="Закрыть">×</button><h3>О проекте</h3><p>Вымышленная студия.  Это пример сайта для «Линия». Изображения в этой демонстрации созданы с помощью ИИ. Они не подтверждают авторство работ или облик студии.</p><p>Здесь можно выбрать стиль и составить текст заявки. Сообщения не отправляются, время сеанса не бронируется.</p></dialog>
-<dialog id="light"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Далее">→</button></div><button class="cta" data-open="booking">Хочу в этом стиле ↗</button></dialog>
+<dialog id="light"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад"><svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><span></span><button aria-label="Далее"><svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div><button class="cta" data-open="booking">Хочу в этом стиле <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></dialog>
 <dialog id="booking"><button class="close" aria-label="Закрыть">×</button><h3>Заявка</h3><p>Демо · без отправки и бронирования</p>
-<form><label>Стиль<select><option>Нужен совет</option><option>Тонкая линия</option><option>Графика</option><option>Блэкворк</option><option>Цвет</option></select></label><label>Место и размер<input placeholder="Например, плечо, 12 см" maxlength="100"></label><label>Идея<textarea placeholder="Расскажите о сюжете" maxlength="600"></textarea></label><button class="cta">Подготовить текст ↗</button></form>
+<form><label>Стиль<select><option>Нужен совет</option><option>Тонкая линия</option><option>Графика</option><option>Блэкворк</option><option>Цвет</option></select></label><label>Место и размер<input placeholder="Например, плечо, 12 см" maxlength="100"></label><label>Идея<textarea placeholder="Расскажите о сюжете" maxlength="600"></textarea></label><button class="cta">Подготовить текст <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></form>
 <div hidden><textarea readonly aria-label="Текст обращения"></textarea><button class="cta">Скопировать</button> <button class="edit">Изменить</button></div></dialog>
 <script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const menu=$('.menu'),header=$('header'),light=$('#light'),booking=$('#booking'),form=$('form'),result=$('#booking div'),plates=all('.plate')
-if('scrollRestoration'in history)history.scrollRestoration='manual'
-if(!location.hash)scrollTo(0,0)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+all('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ const target=document.getElementById(link.hash.slice(1))
+ if(!target)return
+ event.preventDefault()
+ toggle(false)
+ if(target===document.body)scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'})
+ else target.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
+ target.setAttribute('tabindex','-1')
+ target.focus({preventScroll:true})
+}))
 function toggle(v){header.classList.toggle('open',v);menu.setAttribute('aria-expanded',v)}
 menu.onclick=()=>toggle(!header.classList.contains('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
@@ -373,7 +395,6 @@ $('#booking div .cta').onclick=async e=>{
  try{await navigator.clipboard.writeText($('textarea[readonly]').value);e.target.textContent='Скопировано'}
  catch{$('textarea[readonly]').select();e.target.textContent='Выделено'}
 }
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const animate=(el,frames,duration=700,delay=0)=>!reduce.matches&&el.animate(frames,{duration,delay,easing:'cubic-bezier(.19,.79,.18,1)',fill:'backwards'})
 let selected=0
 function choose(i){
@@ -414,9 +435,9 @@ new IntersectionObserver(([e])=>e.target.classList.toggle('inView',e.isIntersect
 const reveal=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting})=>{
  if(!isIntersecting)return
  reveal.unobserve(t)
- animate(t,[{opacity:.68,transform:'translateY(7px)'},{opacity:1,transform:'none'}],340)
-}),{threshold:.18})
-if(!reduce.matches)all('h2,.pick,.end-content').forEach(x=>reveal.observe(x))
+ animate(t,[{opacity:.32,transform:'translateY(24px)'},{opacity:1,transform:'none'}],520)
+}),{threshold:.23})
+if(!reduce.matches)all('h2,.pick,.end-content,.deck,.workbench,.end-art').forEach(x=>reveal.observe(x))
 const images=new IntersectionObserver(entries=>entries.forEach(({target:x,isIntersecting})=>{
  if(isIntersecting){images.unobserve(x);x.loading='eager';x.src=x.dataset.src}
 }),{rootMargin:'680px'})
@@ -612,7 +633,9 @@ function position(){
  }
 }
 position();addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(position)}},{passive:true})
-animate($('h1'),[{opacity:.8,transform:'translateY(9px)'},{opacity:1,transform:'none'}],390)
+animate($('h1'),[{opacity:.18,transform:'translateY(28px)'},{opacity:1,transform:'none'}],610)
+animate($('.choices'),[{opacity:.25,transform:'translateY(14px)'},{opacity:1,transform:'none'}],440,130)
+animate(flourish,[{opacity:.25,scale:.84},{opacity:1,scale:1}],640,65)
 const lettering=$('.long h1 span')
 if(lettering){
  const box=lettering.parentElement
