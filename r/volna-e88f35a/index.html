@@ -176,6 +176,7 @@ footer img{top:29vw;height:75vw;clip-path:url(#tide)}
 .echo{top:48vw;width:42%;left:4%}
 footer h2{margin-bottom:47vw}
 }
+body:not(.ready) .metal:not(.fish){background-image:none}.plate{width:100%;height:100%}
 </style>
 <body id="top">
 <header><a class="brand" href="#top"><svg viewBox="0 0 72 42" aria-hidden="true"><path id="wave" d="M1 22Q12 -4 35 6T71 3Q64 25 36 16T1 22"/><use href="#wave" y="16"/></svg><span>Тату-студия<br>Москва</span></a>
@@ -189,14 +190,14 @@ footer h2{margin-bottom:47vw}
 <section id="works">
 <div class="row"><small>01 / Портфолио</small><small>Визуализации стилей · не работы студии</small></div>
 <h2>Стили</h2>
-<div class="album"><div class="deck"><button class="plate" data-title="Япония"><img loading="lazy" fetchpriority="low" src="assets/0.webp" alt="Япония"><span><small>№ 01</small> Япония<b>＋</b></span></button><button class="plate" data-title="Тонкая линия"><img loading="lazy" fetchpriority="low" src="assets/1.webp" alt="Тонкая линия"><span><small>№ 02</small> Тонкая линия<b>＋</b></span></button><button class="plate" data-title="Блэкворк"><img loading="lazy" fetchpriority="low" src="assets/2.webp" alt="Блэкворк"><span><small>№ 03</small> Блэкворк<b>＋</b></span></button><button class="plate" data-title="Цвет"><img loading="lazy" fetchpriority="low" src="assets/3.webp" alt="Цвет"><span><small>№ 04</small> Цвет<b>＋</b></span></button></div><div class="selector"><div id="list"></div><button class="zoom">Смотреть крупнее　＋</button></div></div>
+<div class="album"><div class="deck"><button class="plate" data-title="Япония"><img loading="lazy" fetchpriority="low" data-src="assets/0.webp" alt="Япония"><span><small>№ 01</small> Япония<b>＋</b></span></button><button class="plate" data-title="Тонкая линия"><img loading="lazy" fetchpriority="low" data-src="assets/1.webp" alt="Тонкая линия"><span><small>№ 02</small> Тонкая линия<b>＋</b></span></button><button class="plate" data-title="Блэкворк"><img loading="lazy" fetchpriority="low" data-src="assets/2.webp" alt="Блэкворк"><span><small>№ 03</small> Блэкворк<b>＋</b></span></button><button class="plate" data-title="Цвет"><img loading="lazy" fetchpriority="low" data-src="assets/3.webp" alt="Цвет"><span><small>№ 04</small> Цвет<b>＋</b></span></button></div><div class="selector"><div id="list"></div><button class="zoom">Смотреть крупнее　＋</button></div></div>
 <div class="jelly metal"><canvas data-kind="1"></canvas></div>
 </section>
 <section id="about">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="tide" clipPathUnits="objectBoundingBox"><path d="M0 .16 C.29 .22 .47 -.11 1 .045 L1 .86 C.56 .76 .38 1.12 0 .95Z"/></clipPath></defs></svg>
-<div class="story"><div class="print"><figure><img loading="lazy" src="assets/back.webp" alt="Дракон на плече"></figure></div>
+<div class="story"><div class="print"><figure><img loading="lazy" data-src="assets/back.webp" alt="Дракон на плече"></figure></div>
 <div><small>02 / Тату-студия　Москва</small><h2>Волна</h2><p>Рисунок меняется с каждым движением. На консультации обсудите с мастером, как провести линию по изгибу плеча или продолжить её от шеи до запястья.</p><button class="line" data-open="booking">Обсудить с мастером ↗</button></div></div>
-<figure class="wide"><img loading="lazy" src="assets/studio.webp" alt="Мастер работает с эскизом"><figcaption>Студия и эскизы · визуализация</figcaption></figure></section>
+<figure class="wide"><img loading="lazy" data-src="assets/studio.webp" alt="Мастер работает с эскизом"><figcaption>Студия и эскизы · визуализация</figcaption></figure></section>
 <section id="session"><small>03 / Запись</small><h2>До сеанса</h2><div class="steps">
 <div class="eddy metal"><canvas data-kind="2"></canvas></div>
 <div>
@@ -210,7 +211,7 @@ footer h2{margin-bottom:47vw}
 <details><summary>Как перекрыть татуировку?</summary>Для обсуждения перекрытия подготовьте фото при дневном свете и укажите размер старого рисунка.</details>
 <details><summary>Как подтвердить запись?</summary>В демо можно составить текст заявки. Время сеанса и окончательную цену нужно согласовать со студией напрямую.</details></section>
 </main>
-<footer id="end"><div class="echo metal"><canvas data-kind="1"></canvas></div><img loading="lazy" src="assets/1.webp" alt=""><div><small>05 / Тату-студия　Москва</small><h2>Ваша<br>идея?</h2>
+<footer id="end"><div class="echo metal"><canvas data-kind="1"></canvas></div><img loading="lazy" data-src="assets/1.webp" alt=""><div><small>05 / Тату-студия　Москва</small><h2>Ваша<br>идея?</h2>
 <button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button><p></p></div>
 <div class="base"><strong>Волна</strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх ↑</a></div></footer>
 <dialog id="demo"><button class="close" aria-label="Закрыть">×</button><h3>О проекте</h3><p>Вымышленная студия.  Это пример сайта для «Волна». Изображения в этой демонстрации созданы с помощью ИИ. Они не подтверждают авторство работ или облик студии.</p><p>Владелец студии может добавить своё портфолио, цены и контакты. Посетитель выберет стиль и подготовит запрос на расчёт.</p><a class="cta" href="https://t.me/haseshka">Обсудить сайт ↗</a></dialog>
@@ -333,7 +334,7 @@ let current=0,start
 function show(i){
  current=(i+plates.length)%plates.length
  let x=plates[current],img=$('#light img')
- img.src=x.querySelector('img').src;img.alt=x.dataset.title
+ img.src=x.querySelector('img').dataset.src;img.alt=x.dataset.title
  $('#light span').textContent=(current+1)+' / '+plates.length+'　'+x.dataset.title
  if(!light.open)light.showModal()
  if(!reduce.matches)img.animate([{clipPath:'inset(0 10%)'},{clipPath:'inset(0)'}],{duration:380,easing:'ease-out'})
@@ -395,4 +396,15 @@ function position(){
  if(scrollY<innerHeight*1.1)hero.style.translate='0 '+scrollY*.14+'px'
 }
 position();addEventListener('scroll',position,{passive:true})
+
+
+const photos=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(isIntersecting){target.loading='eager';target.src=target.dataset.src;photos.unobserve(target)}
+}),{rootMargin:'650px'})
+function hydrate(){
+ document.body.classList.add('ready')
+ all('img[data-src]').forEach(x=>photos.observe(x))
+}
+hero.decode().catch(()=>{}).then(()=>requestAnimationFrame(hydrate))
+addEventListener('scroll',hydrate,{once:true,passive:true})
 </script></html>
