@@ -1,0 +1,584 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Форма — Тату-студия Москва</title>
+<link rel="preload" as="image" href="assets/close0.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" href="assets/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<style>dialog{background:white;color:var(--ink);border:0;width:min(94%,510px);max-height:92svh;padding:34px}
+dialog::backdrop{background:#181118b8}
+dialog p{margin:22px 0}
+dialog h3{font-size:46px}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;background:white;font:28px Arial;border-radius:50%}
+input,select,textarea{display:block;width:100%;background:transparent;font:16px Body,sans-serif;border:1px solid;padding:12px;color:inherit;margin:5px 0 18px}
+textarea{height:105px}
+textarea[readonly]{height:200px}
+#light{padding:12px;text-align:center}
+#light img{height:60svh;object-fit:contain;touch-action:pan-y}
+#light div button{font:26px Arial;width:54px;height:54px}
+html:has(dialog[open]){overflow:hidden}
+@font-face{font-family:Body;font-weight:100 900;src:url(assets/onest-latin.woff2);unicode-range:U+0000-03FF,U+2000-2FFF;font-display:swap}
+@font-face{font-family:Body;font-weight:100 900;src:url(assets/onest-cyrillic.woff2);unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:Title;src:url(assets/oswald.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#121314;--fog:#e5e5e1;--accent:#ff6736;--pad:4.5vw;--bar:82px;font:500 17px/1.45 Body,sans-serif;scroll-padding-top:var(--bar);overflow-wrap:anywhere}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--ink);color:#fafaf7}
+a,button{color:inherit;text-decoration:none;background:none;border:none;padding:0;cursor:pointer;font:inherit}
+header,nav,.brand,.base,.line,.cta,summary,#light div,.tools,.choices,.arrows,.contact{display:flex;align-items:center;justify-content:space-between}
+header{height:var(--bar);position:fixed;inset:0 0 auto;z-index:6;padding:0 var(--pad);font-size:15px;transition:background .3s}
+header.solid,header.open{background:#121314;box-shadow:0 1px #fff2}
+.brand{gap:13px;line-height:1.04;font-size:15px;max-width:23%;margin-right:auto;font-weight:650}
+.brand svg{width:46px;color:var(--accent);flex:none}
+nav{gap:2.5vw;margin:0 auto}
+nav a,.choices a{position:relative}
+nav a:after,.choices a:after{content:'';position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transition:.35s;transform-origin:left}
+nav a:hover:after,.choices a:hover:after{transform:scaleX(1)}
+.quick,.cta{border-radius:3px;background:#fafaf7;color:var(--ink);padding:13px 22px;transition:.3s;font-weight:650}
+.quick{margin-left:2vw}
+.cta{display:inline-flex;font-size:18px;padding:0 25px;height:62px;gap:3vw;background:var(--accent);color:#111}
+.cta b{font:26px Arial;transition:transform .35s}
+.cta:hover b{transform:translate(4px,-4px)}
+.cta:hover,.quick:hover{background:#ff926e}
+.menu{display:none}
+section,footer{position:relative;padding:7vw var(--pad);overflow:clip}
+img{display:block;width:100%;object-fit:cover}
+.cover{background:#171717;padding:0;height:max(54vw,100svh);max-height:76vw;min-height:640px;isolation:isolate}
+.cast,.cast picture,.cast img,.cover:after{position:absolute;inset:0;width:100%;height:100%}
+.cast img{object-position:56% 42%}
+.cast{z-index:-2}
+.cover:after{content:'';z-index:-1;background:linear-gradient(180deg,#0007,transparent 23%,transparent 55%,#090a0bd9),linear-gradient(90deg,#090a0b66,transparent 55%)}
+h1,h2,h3,.sign{font:700 8.5vw/1.04 Title,sans-serif;letter-spacing:-.046em;text-transform:uppercase}
+.mast{position:absolute;bottom:calc(10% + 85px);left:var(--pad);width:53%;container-type:inline-size}
+.mast small:before,#about small:before,#session small:before{content:'';display:inline-block;width:25px;height:10px;background:repeating-linear-gradient(110deg,var(--accent) 0 3px,transparent 3px 6px);margin-right:9px}
+h1{margin-top:12px}
+h1 svg,.sign svg{width:100%;overflow:visible;display:block;height:19vw;fill:currentColor}
+h1 svg{margin-left:-1.6%;transform:skewX(-6deg)}
+h1 span,.sign span{display:block;text-wrap:balance;text-transform:uppercase;max-width:100%}
+.metal{position:absolute;aspect-ratio:1;pointer-events:none;z-index:2}
+.metal canvas,.metal img{position:absolute;inset:0;width:100%;height:100%}
+.metal.ready img{opacity:0}
+.metal img{transition:opacity .32s}
+.metal.ready canvas{animation:lit .36s ease-out}
+@keyframes lit{from{opacity:0}}
+.cover .stroke{width:20vw;left:45%;bottom:9%;transform:rotate(-30deg)}
+.tools{position:absolute;inset:auto var(--pad) 6%;align-items:center;z-index:3;flex-direction:row-reverse}
+.caption{display:grid;grid-template-columns:1fr auto;gap:0 2vw}
+.caption strong{font:650 clamp(20px,1.9vw,45px)/1.2 Body;letter-spacing:-.045em;grid-row:2}
+small,figcaption{font-size:13px;font-weight:600;letter-spacing:.065em;text-transform:uppercase}
+.arrows{justify-content:flex-start;gap:8px;grid-row:1/3;grid-column:2}
+.arrows button,.zoom{width:53px;height:53px;border:1px solid #fff9;border-radius:50%;font:26px Arial;transition:.35s}
+.arrows button:hover{background:white;color:var(--ink)}
+.choices{gap:2vw}
+.custom .caption{display:none}
+.line{gap:12px;padding-bottom:3vw;border-bottom:1px solid #1114}
+.line small:last-child{text-align:right}
+.album,.story,.steps{display:grid;grid-template-columns:46% 46%;gap:8%;align-items:center}
+h2{margin:2vw 0 4vw}
+#works,#faq{background:var(--fog);color:var(--ink)}
+#works .album{margin-top:4vw}
+#works h2{margin-top:0}
+.deck{position:relative;aspect-ratio:1/1.15;touch-action:pan-y;overflow:hidden;background:#272727;clip-path:polygon(0 0,85% 0,100% 13%,100% 100%,0 100%)}
+.plate{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;overflow:hidden}
+.plate img{height:100%;transition:transform .8s}
+.plate.active{visibility:visible}
+.plate:hover img{transform:scale(1.05)}
+.plate span{display:none}
+.zoom{position:absolute;right:20px;bottom:20px;background:white;border:none;z-index:3}
+#list button,article button,summary{display:flex;justify-content:space-between;align-items:center;width:100%;gap:1.5vw;border-top:1px solid #17171955;padding:1.5vw 0;font:650 2.5vw/1.18 Body;letter-spacing:-.05em;text-align:left;transition:color .25s}
+#list button:after,article button:after,summary:after{content:'↗';margin-left:auto;font:24px Arial;transition:.28s}
+#list [aria-pressed=true]:after{transform:rotate(45deg);color:#b3370a}
+.samples{display:flex;gap:10px;margin-top:3vw}
+.samples button{width:21%;padding:4px;border:1px solid transparent;transition:.4s}
+.samples img{aspect-ratio:1.55}
+.samples button[aria-pressed=true]{border-color:#b3370a}
+.samples button:hover{translate:0 -4px}
+#about{background:#151618;color:var(--fog);padding-bottom:0}
+.story{position:relative}
+.story p{max-width:30em;font-size:clamp(20px,1.9vw,38px);letter-spacing:-.035em}
+.story h2{font-size:9vw}
+.story h3{margin:28px 0 12px}
+.cut{width:84%;justify-self:end;overflow:hidden;transform:rotate(5deg)}
+.cut img{aspect-ratio:.86;filter:saturate(.38)}
+.link{width:33%;right:19%;bottom:-10%;transform:rotate(-30deg)}
+.wide{position:relative;margin:9vw calc(-1 * var(--pad)) 0;overflow:hidden}
+.wide img{aspect-ratio:2.1;filter:saturate(.54) contrast(1.08)}
+figcaption{position:absolute;left:var(--pad);bottom:5%;background:#151618;padding:10px 18px}
+#session{background:#24262a}
+.detail{position:relative}
+.stepPhoto{position:relative;overflow:hidden;aspect-ratio:1;width:90%;clip-path:polygon(0 0,100% 0,100% 100%,20% 100%,0 80%)}
+.stepPhoto img{height:100%}
+.stepPhoto span{position:absolute;left:0;top:0;padding:1vw 1.8vw;font:700 3vw Title;background:var(--accent);color:#111}
+.coil{width:51%;right:-6%;bottom:-11%;transform:rotate(-28deg)}
+article button{border-color:#fff5}
+article button:after,summary:after{content:'+'}
+article button[aria-expanded=true]:after,details[open] summary:after{transform:rotate(45deg)}
+article p,details[open]{padding-bottom:24px}
+.info>.cta{margin-top:24px}
+#faq{display:grid;grid-template-columns:32% 64%;gap:0 4%}
+#faq small{grid-row:1/5;font:700 5vw/.98 Title;letter-spacing:-.04em}
+summary{font-size:clamp(22px,2.1vw,48px)}
+summary::-webkit-details-marker{display:none}
+footer{background:linear-gradient(120deg,#121416,#303337 68%,#1d2022);color:white;padding-bottom:0;isolation:isolate}
+footer h2{font-size:10vw;margin-bottom:6vw}
+footer .cta{background:var(--fog)}
+footer p,.contact strong{font-size:23px}
+.contact{gap:2vw;padding-bottom:5vw}
+.sign{position:absolute;z-index:-1;left:1%;width:101%;bottom:-8%;container-type:inline-size;color:#c4cbd0;opacity:.29}
+.sign svg{height:31vw}
+.sign path{stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;fill:none;stroke-linejoin:round}
+.sign span{color:transparent;-webkit-text-stroke:1px #c4cbd0}
+.base{padding:2vw 0;gap:16px;border-top:1px solid #fff6}
+.base strong{max-width:44%}
+h3{font-size:clamp(30px,3vw,60px)}
+dialog h3{margin-right:30px}
+@media(min-width:761px) and (max-width:1080px){
+:root{--pad:3vw;--bar:72px}
+nav{gap:1.5vw}
+header,.brand{font-size:13px}
+.quick{padding:10px 13px}
+.cover .cta{padding:0 15px;font-size:15px}
+}
+@media(max-width:760px){
+:root{--bar:64px;--pad:5vw}
+header{gap:18px;font-size:14px}
+.brand{max-width:55%;font-size:13px;gap:8px}
+.brand svg{width:35px}
+.menu{display:block;width:38px;height:44px}
+.menu:before,.menu:after{content:'';display:block;height:1.5px;background:currentColor;margin:7px 0}
+.quick{display:none}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#121314;padding:24px;font:650 27px Body;max-height:80svh;overflow:auto}
+header.open nav{display:grid;gap:16px}
+.cover{height:100svh;min-height:590px;max-height:220vw;background:#111}
+.cast{height:84%;top:0}
+.cast img{object-position:52% 25%}
+.cover:after{background:linear-gradient(#05060799,transparent 22%,transparent 44%,#111 84%)}
+.mast{width:90%;bottom:calc(7vw + 118px)}
+.mast small{display:none}
+h1 svg{height:32vw}
+.cover .stroke{bottom:calc(7vw + 113px + 17vw);left:66%;width:36vw}
+.tools{inset:auto var(--pad) max(5vw,env(safe-area-inset-bottom));display:block}
+.caption{margin-bottom:4vw;align-items:center;display:flex;justify-content:flex-start;gap:3vw}
+.caption strong{font-size:18px}
+.arrows{margin-left:auto}
+.arrows button{width:44px;height:44px;font-size:23px}
+.choices{gap:8px;font-size:14px}
+.cta{font-size:15px;height:53px;padding:0 18px;gap:16px}
+section,footer{padding:14vw var(--pad)}
+small,figcaption{font-size:10px}
+.line small:last-child{max-width:56%}
+.line{padding-bottom:6vw;margin-bottom:7vw}
+.album,.index{display:contents}
+#works{display:flex;flex-direction:column}
+h2{font-size:16vw;margin:5vw 0 8vw}
+.deck{width:100%;aspect-ratio:1.1}
+.samples{margin:0 0 4vw;justify-content:space-between;gap:1vw}
+.samples button{width:24%}
+.samples img{aspect-ratio:1.32}
+#list{order:2;margin-top:6vw}
+#list button,article button,summary{font-size:6.25vw;gap:4vw;padding:4.5vw 0}
+.story,.steps{display:block}
+.story h2{font-size:16vw}
+.cut{width:76%;margin:12vw 5vw 0 auto}
+.link{width:60%;right:40%;bottom:-4%}
+.wide{margin-top:16vw}
+.wide img{aspect-ratio:.94;object-position:56% center}
+.detail{margin-bottom:11vw}
+.stepPhoto{width:92%;aspect-ratio:1.55}
+.stepPhoto span{padding:3vw 5vw;font-size:7vw}
+.coil{width:42%;right:-4%}
+#faq{display:block}
+#faq small{display:block;font-size:12vw;margin-bottom:9vw}
+footer{padding-bottom:0}
+footer h2{font-size:16vw;margin-bottom:15vw}
+.contact{padding-bottom:12vw}
+.contact strong,footer p{font-size:16px}
+.sign{bottom:2%;left:-7%;width:115%}
+.sign svg{height:61vw}
+.sign path{stroke-width:.7}
+.base{font-size:13px;flex-wrap:wrap;padding:6vw 0}
+dialog{padding:28px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sign{opacity:.39}
+.sign path{stroke-width:1.15}
+.cut{width:77%;margin-right:6%}
+@media(max-width:760px){
+ .cast{height:74%;top:3.5%}
+ .cast img{object-position:0 40%}
+ body[data-look="1"] .cast img{object-position:59% 40%}
+ .cover:after{background:linear-gradient(#111 0%,#111b 8%,transparent 23%,transparent 45%,#111 77%)}
+ .cover .stroke{left:64%;width:40vw;bottom:calc(7vw + 118px + 18vw)}
+ .cut{margin-right:9%}
+ .sign path{stroke-width:.78}
+ .sign{bottom:1%;width:110%;left:-4%}
+}
+@media(max-width:760px){
+.cover{min-height:540px}
+.cover .stroke{left:58%;width:40vw}
+body[data-look="1"] .cast img{object-position:90% 40%}
+.choices a,.choices button{white-space:nowrap}
+}
+@media(max-width:365px){
+.choices a{font-size:12px}
+.choices .cta{font-size:14px;gap:12px;padding:0 12px;height:46px}
+.caption strong{font-size:16px}
+.arrows button{width:40px;height:40px}
+.mast{bottom:calc(7vw + 101px)}
+.cover .stroke{bottom:calc(7vw + 101px + 17vw)}
+.brand{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ h1 g{transform-box:fill-box;transform-origin:center bottom}
+ .inView .sign path{animation:draw 2s cubic-bezier(.17,.8,.25,1) both}
+ @keyframes draw{from{stroke-dasharray:0 7500}to{stroke-dasharray:7500 0}}
+}
+@media(min-width:761px) and (min-aspect-ratio: 37/20){
+.cover{height:100svh}
+.cast img{object-position:center 25%}
+.mast{width:min(53vw,105svh)}
+h1 svg{height:min(19vw,37svh)}
+.cover .stroke{left:min(45vw,91svh);width:min(20vw,40svh)}
+}
+</style>
+<body id="top" data-look="0" class="short">
+<header><a class="brand" href="#top"><svg viewBox="0 0 56 44" aria-hidden="true"><path fill="currentColor" d="M0 43 14 1H24L10 43ZM16 43 30 1H40L26 43ZM32 43 46 1H56L42 43Z"/></svg><span>Тату-студия<br>Москва</span></a>
+<nav><a href="#works">Работы</a><a href="#about">Студия</a><a href="#session">Сеанс</a><a href="#faq">Вопросы</a><a href="#end">Контакты</a></nav>
+<button data-open="demo">Демо ⓘ</button><button class="quick" data-open="booking">Записаться　↗</button><button class="menu" aria-label="Меню" aria-expanded="false"></button></header>
+<main><section class="cover">
+<div class="mast"><small>Тату-студия　/　Москва</small><h1 aria-label="Форма"><svg aria-hidden="true" viewBox="0 0 3221 940" preserveAspectRatio="none"><g><path transform="translate(0 880) scale(1 -1)" d="M307 -29V92Q292 91 276.5 90Q261 89 245 89Q190 89 144.5 112Q99 135 72.5 179.5Q46 224 46 288V532Q46 590 73.5 635Q101 680 150.5 705.5Q200 731 264 731Q275 731 286.5 730.5Q298 730 307 729V857H451V729Q460 730 470 730.5Q480 731 491 731Q558 731 607.5 705.5Q657 680 684.5 635Q712 590 712 532V287Q712 223 685.5 178.5Q659 134 615.5 111Q572 88 519 88Q502 88 485.5 89Q469 90 451 91V-29ZM287 200Q292 200 298 200.5Q304 201 307 202V622Q303 623 296.5 623.5Q290 624 285 624Q260 624 242 613Q224 602 214 582Q204 562 204 534V285Q204 261 212 242Q220 223 238 211.5Q256 200 287 200ZM472 201Q501 201 519 211.5Q537 222 545.5 241Q554 260 554 285V534Q554 564 545 584Q536 604 519.5 614Q503 624 480 624Q472 624 465 623.5Q458 623 451 622V203Q456 202 461.5 201.5Q467 201 472 201Z"/></g><g><path transform="translate(769 880) scale(1 -1)" d="M292 -12Q201 -12 148 20Q95 52 72 112Q49 172 49 255V556Q49 640 72 699Q95 758 148 789.5Q201 821 292 821Q384 821 437.5 789.5Q491 758 514 699Q537 640 537 556V255Q537 172 514 112Q491 52 437.5 20Q384 -12 292 -12ZM292 115Q320 115 333 129Q346 143 350 165Q354 187 354 210V600Q354 624 350 645.5Q346 667 333 681Q320 695 292 695Q266 695 253 681Q240 667 236 645.5Q232 624 232 600V210Q232 187 235.5 165Q239 143 251.5 129Q264 115 292 115Z"/></g><g><path transform="translate(1365 880) scale(1 -1)" d="M60 0V810H332Q405 810 452 782.5Q499 755 522 702.5Q545 650 545 575Q545 481 514 431.5Q483 382 430 363Q377 344 311 344H239V0ZM239 469H299Q332 469 349 481Q366 493 371.5 517Q377 541 377 578Q377 609 372.5 632.5Q368 656 351 670Q334 684 298 684H239Z"/></g><g><path transform="translate(1946 880) scale(1 -1)" d="M57 0 71 810H263L352 339L448 810H633L647 0H520L505 539L411 0H298L198 543L186 0Z"/></g><g><path transform="translate(2660 880) scale(1 -1)" d="M21 0 174 810H378L529 0H364L337 171H218L190 0ZM234 278H320L277 594Z"/></g></svg></h1></div>
+<div class="cast"><picture><source media="(max-width:760px)" srcset="assets/close0.webp"><img fetchpriority="high" src="assets/dark0.webp" alt="Каллиграфическая татуировка на шее"></picture></div>
+<div class="mark"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
+<div class="tools">
+<div class="caption"><small><span id="num">01</span> / 02</small><strong id="look">Блэкворк</strong>
+<div class="arrows"><button aria-label="Предыдущий портрет">←</button><button aria-label="Следующий портрет">→</button></div></div>
+<div class="choices"><button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button><a href="#works">К работам　↓</a></div>
+</div></section>
+<section id="works">
+<div class="line"><small>01　/　Портфолио</small><small>Визуализации стилей · не работы студии</small></div>
+<div class="album"><div class="index"><h2>Работы</h2><div id="list"></div><div class="samples"></div></div>
+<div class="deck"><button class="plate" data-title="Тонкая линия"><img loading="lazy" fetchpriority="low" data-src="assets/0.webp" alt="Тонкая линия"><span><small>№ 01</small> Тонкая линия<b>＋</b></span></button><button class="plate" data-title="Графика"><img loading="lazy" fetchpriority="low" data-src="assets/1.webp" alt="Графика"><span><small>№ 02</small> Графика<b>＋</b></span></button><button class="plate" data-title="Блэкворк"><img loading="lazy" fetchpriority="low" data-src="assets/2.webp" alt="Блэкворк"><span><small>№ 03</small> Блэкворк<b>＋</b></span></button><button class="plate" data-title="Цвет"><img loading="lazy" fetchpriority="low" data-src="assets/3.webp" alt="Цвет"><span><small>№ 04</small> Цвет<b>＋</b></span></button><button class="zoom" aria-label="Увеличить">＋</button></div></div>
+</section>
+<section id="about">
+<div class="story"><div><small>02　/　Тату-студия　Москва</small><h2>Форма</h2><p>Где закончится штрих, когда вы согнёте руку? Как изменится тень на повороте плеча? Эти детали стоит обсудить с мастером ещё на примерке.</p></div>
+<figure class="cut"><img loading="lazy" data-src="assets/neck.webp" alt="Тонкая линия за ухом"></figure><div class="metal link" aria-hidden="true"><img src="assets/link.webp" alt=""><canvas data-model="link"></canvas></div></div>
+<figure class="wide"><img loading="lazy" data-src="assets/room.webp" alt="Работа мастера в студии"><figcaption>В студии　 /　 Визуализация</figcaption></figure></section>
+<section id="session"><small>03　/　Запись</small><h2>До сеанса</h2>
+<div class="steps"><div class="detail"><div class="metal coil" aria-hidden="true"><img src="assets/coil.webp" alt=""><canvas data-model="coil"></canvas></div><div class="stepPhoto"><img loading="lazy" data-src="assets/2.webp" alt="Изгиб штриха на плече"><span>01</span></div></div>
+<div class="info"><article><button>Эскиз</button><p>Покажите свой рисунок или опишите идею. Если сложно выбрать стиль, отметьте в альбоме работу, которая вам близка.</p></article>
+<article><button>Стоимость</button><p>Укажите место и размер в сантиметрах. По ним и сложности рисунка мастер сможет оценить время и цену сеанса.</p></article>
+<article><button>Примерка</button><p>Обсудите масштаб и положение татуировки. Посмотрите, как эскиз выглядит в движении и в покое.</p></article>
+<button class="cta" data-open="booking">Собрать заявку <b>↗</b></button></div></div></section>
+<section id="faq"><small>Вопросы</small>
+<details><summary>Как выбрать стиль?</summary>Сохраните две-три работы и отметьте, что именно понравилось. Например, чёткий контур, мягкая тень или сочетание цветов.</details>
+<details><summary>Можно со своим рисунком?</summary>Покажите его мастеру до записи. Обсудите, какие детали удастся сохранить при выбранном размере.</details>
+<details><summary>Как перекрыть татуировку?</summary>Для обсуждения перекрытия подготовьте фото при дневном свете и укажите размер старого рисунка.</details>
+<details><summary>Как подтвердить запись?</summary>В демо можно составить текст заявки. Время сеанса и окончательную цену нужно согласовать со студией напрямую.</details></section>
+</main>
+<footer id="end"><small>05　/　Тату-студия　Москва</small>
+<h2>На связи</h2><div class="contact"><div><strong>Москва</strong><p></p></div><button class="cta" data-open="booking">Обсудить эскиз <b>↗</b></button></div>
+<div class="sign" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 3221 940" preserveAspectRatio="none"><g><path transform="translate(0 880) scale(1 -1)" d="M307 -29V92Q292 91 276.5 90Q261 89 245 89Q190 89 144.5 112Q99 135 72.5 179.5Q46 224 46 288V532Q46 590 73.5 635Q101 680 150.5 705.5Q200 731 264 731Q275 731 286.5 730.5Q298 730 307 729V857H451V729Q460 730 470 730.5Q480 731 491 731Q558 731 607.5 705.5Q657 680 684.5 635Q712 590 712 532V287Q712 223 685.5 178.5Q659 134 615.5 111Q572 88 519 88Q502 88 485.5 89Q469 90 451 91V-29ZM287 200Q292 200 298 200.5Q304 201 307 202V622Q303 623 296.5 623.5Q290 624 285 624Q260 624 242 613Q224 602 214 582Q204 562 204 534V285Q204 261 212 242Q220 223 238 211.5Q256 200 287 200ZM472 201Q501 201 519 211.5Q537 222 545.5 241Q554 260 554 285V534Q554 564 545 584Q536 604 519.5 614Q503 624 480 624Q472 624 465 623.5Q458 623 451 622V203Q456 202 461.5 201.5Q467 201 472 201Z"/></g><g><path transform="translate(769 880) scale(1 -1)" d="M292 -12Q201 -12 148 20Q95 52 72 112Q49 172 49 255V556Q49 640 72 699Q95 758 148 789.5Q201 821 292 821Q384 821 437.5 789.5Q491 758 514 699Q537 640 537 556V255Q537 172 514 112Q491 52 437.5 20Q384 -12 292 -12ZM292 115Q320 115 333 129Q346 143 350 165Q354 187 354 210V600Q354 624 350 645.5Q346 667 333 681Q320 695 292 695Q266 695 253 681Q240 667 236 645.5Q232 624 232 600V210Q232 187 235.5 165Q239 143 251.5 129Q264 115 292 115Z"/></g><g><path transform="translate(1365 880) scale(1 -1)" d="M60 0V810H332Q405 810 452 782.5Q499 755 522 702.5Q545 650 545 575Q545 481 514 431.5Q483 382 430 363Q377 344 311 344H239V0ZM239 469H299Q332 469 349 481Q366 493 371.5 517Q377 541 377 578Q377 609 372.5 632.5Q368 656 351 670Q334 684 298 684H239Z"/></g><g><path transform="translate(1946 880) scale(1 -1)" d="M57 0 71 810H263L352 339L448 810H633L647 0H520L505 539L411 0H298L198 543L186 0Z"/></g><g><path transform="translate(2660 880) scale(1 -1)" d="M21 0 174 810H378L529 0H364L337 171H218L190 0ZM234 278H320L277 594Z"/></g></svg></div>
+<div class="base"><strong>Форма</strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="demo"><button class="close" aria-label="Закрыть">×</button><h3>О проекте</h3><p>Вымышленная студия.  Это пример сайта для «Форма». Изображения в этой демонстрации созданы с помощью ИИ. Они не подтверждают авторство работ или облик студии.</p><p>Владелец студии может добавить своё портфолио, цены и контакты. Посетитель выберет стиль и подготовит запрос на расчёт.</p><a class="cta" href="https://t.me/haseshka">Обсудить сайт ↗</a></dialog>
+<dialog id="light"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Далее">→</button></div><button class="cta" data-open="booking">Хочу в этом стиле ↗</button></dialog>
+<dialog id="booking"><button class="close" aria-label="Закрыть">×</button><h3>Ваш эскиз</h3><p>Демо · без отправки и бронирования</p>
+<form><label>Стиль<select><option>Нужен совет</option><option>Тонкая линия</option><option>Графика</option><option>Блэкворк</option><option>Цвет</option></select></label><label>Место и размер<input placeholder="Например, плечо, 12 см" maxlength="100"></label><label>Идея<textarea placeholder="Расскажите о сюжете" maxlength="600"></textarea></label><button class="cta">Подготовить текст ↗</button></form>
+<div hidden><textarea readonly aria-label="Текст обращения"></textarea><button class="cta">Скопировать</button> <button class="edit">Изменить</button></div></dialog>
+<script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const menu=$('.menu'),header=$('header'),light=$('#light'),booking=$('#booking'),form=$('form'),result=$('#booking div'),plates=all('.plate')
+if('scrollRestoration'in history)history.scrollRestoration='manual'
+if(!location.hash)scrollTo(0,0)
+function toggle(v){header.classList.toggle('open',v);menu.setAttribute('aria-expanded',v)}
+menu.onclick=()=>toggle(!header.classList.contains('open'))
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+all('.close').forEach(x=>x.onclick=()=>x.closest('dialog').close())
+all('[data-open]').forEach(x=>x.onclick=()=>{
+ if(light.open){light.close();$('select').selectedIndex=current+1;edit()}
+ $('#'+x.dataset.open).showModal()
+})
+let current=0,start
+function show(i){
+ current=(i+plates.length)%plates.length
+ let x=plates[current],img=$('#light img')
+ img.src=x.querySelector('img').dataset.src;img.alt=x.dataset.title
+ $('#light span').textContent=(current+1)+' / '+plates.length+'　'+x.dataset.title
+ if(!light.open)light.showModal()
+ if(!reduce.matches)img.animate([{clipPath:'inset(0 10%)'},{clipPath:'inset(0)'}],{duration:380,easing:'ease-out'})
+}
+plates.forEach((x,i)=>x.onclick=()=>show(i))
+all('#light div button').forEach((x,i)=>x.onclick=()=>show(current+(i?1:-1)))
+light.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show(current+(e.key==='ArrowRight'?1:-1))}
+light.ontouchstart=e=>start=e.touches[0].clientX
+light.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(current+(dx<0?1:-1))}
+function edit(){form.hidden=false;result.hidden=true}
+$('.edit').onclick=edit
+form.onsubmit=e=>{
+ e.preventDefault();form.hidden=true;result.hidden=false
+ $('textarea[readonly]').value=['Здравствуйте! Хочу обсудить эскиз.',$('select').value,$('input').value,$('textarea').value,'Подскажите, пожалуйста, стоимость и свободные даты.'].filter(Boolean).join('\n')
+ $('#booking div .cta').textContent='Скопировать'
+}
+$('#booking div .cta').onclick=async e=>{
+ try{await navigator.clipboard.writeText($('textarea[readonly]').value);e.target.textContent='Скопировано'}
+ catch{$('textarea[readonly]').select();e.target.textContent='Выделено'}
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const animate=(el,frames,duration=700,delay=0)=>!reduce.matches&&el.animate(frames,{duration,delay,easing:'cubic-bezier(.19,.79,.18,1)',fill:'backwards'})
+const trace=(el)=>animate(el,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],720)
+let selected=0
+function choose(i){
+ selected=(i+plates.length)%plates.length
+ plates.forEach((p,j)=>{
+ let on=selected===j;p.classList.toggle('active',on)
+ $('#list').children[j].setAttribute('aria-pressed',on);$('.samples').children[j].setAttribute('aria-pressed',on)
+ if(on&&i!==null)animate(p,[{clipPath:'ellipse(0% 90% at 0% 50%)',transform:'scale(1.09)'},{clipPath:'ellipse(145% 115% at 0% 50%)',transform:'none'}])
+ })
+}
+plates.forEach((x,i)=>{
+ let b=document.createElement('button'),n=document.createElement('small');n.textContent=String(i+1).padStart(2,'0')
+ b.append(n,x.dataset.title);b.onclick=()=>choose(i);$('#list').append(b)
+ let thumb=document.createElement('button');thumb.append(x.querySelector('img').cloneNode());thumb.onclick=b.onclick;$('.samples').append(thumb)
+})
+choose(null);$('.zoom').onclick=()=>show(selected)
+function swipe(el,cb){
+ let x,y
+ el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
+ el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>Math.max(44,Math.abs(e.changedTouches[0].clientY-y)))cb(dx<0?1:-1)},{passive:true})
+}
+swipe($('.deck'),d=>choose(selected+d))
+const hero=$('picture img'),front=$('.cast'),body=document.body,first=$('picture')
+let busy=false
+async function portrait(){
+ if(busy||body.classList.contains('custom'))return
+ busy=true
+ try{
+ let back=body.dataset.look==='0',next=first
+ if(back){
+ next=document.createElement('picture')
+ next.innerHTML='<source media="(max-width:760px)" srcset="assets/close1.webp"><img src="assets/dark1.webp" alt="Дракон на предплечье">'
+ }
+ await next.querySelector('img').decode()
+ let old=front.firstChild
+ const fold='polygon(0 83%,100% 13%,100% 14%,0 84%)',open='polygon(0 0,100% 0,100% 100%,0 100%)'
+ let a=animate(old,[{clipPath:open},{clipPath:fold}],280)
+ if(a)await a.finished
+ body.dataset.look=back?'1':'0'
+ front.replaceChildren(next)
+ $('#num').textContent=back?'02':'01';$('#look').textContent=back?'Япония':'Блэкворк'
+ trace($('#look'));animate($('h1'),[{transform:'scaleX(.93)'},{transform:'none'}])
+ let z=animate(next,[{clipPath:fold},{clipPath:open}],580)
+ if(z)await z.finished
+ }finally{busy=false}
+}
+all('.arrows button').forEach(x=>x.onclick=portrait);swipe($('.cover'),portrait)
+const stepImg=$('.stepPhoto img')
+function step(i){
+ all('article').forEach((a,j)=>{a.lastChild.hidden=i!==j;a.firstChild.setAttribute('aria-expanded',i===j)})
+ $('.stepPhoto span').textContent='0'+(i+1)
+ stepImg.dataset.src='assets/'+[2,0,1][i]+'.webp'
+ if(stepImg.hasAttribute('src')){stepImg.src=stepImg.dataset.src;trace(stepImg)}
+}
+all('article button').forEach((x,i)=>x.onclick=()=>step(i));step(0)
+new IntersectionObserver(([e])=>e.target.classList.toggle('inView',e.isIntersecting)).observe($('footer'))
+const reveal=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting})=>{
+ if(!isIntersecting)return
+ reveal.unobserve(t)
+ if(t.matches('h2,.caption'))trace(t)
+ else if(t.matches('.wide,.deck'))animate(t,[{clipPath:'inset(12% 21% 0 21% round 20%)'},{clipPath:'inset(0)'}],1050)
+ else if(t.matches('.cut'))animate(t,[{transform:'rotate(-10deg) scale(.8)'},{transform:'rotate(14deg)'}],1150)
+ else if(t.matches('.sign'))animate(t,[{transform:'translateX(-22%)'},{transform:'none'}],1450)
+ else animate(t,[{transform:'translateX(12%)',clipPath:'inset(0 0 0 100%)'},{transform:'none',clipPath:'inset(0)'}],720)
+}),{threshold:.12})
+all('h2,.deck,.wide,.caption,.cut,.sign,article,details').forEach(x=>reveal.observe(x))
+const images=new IntersectionObserver(entries=>entries.forEach(({target:x,isIntersecting})=>{
+ if(isIntersecting){images.unobserve(x);x.loading='eager';x.src=x.dataset.src}
+}),{rootMargin:'680px'})
+function setup(){
+ all('img[data-src]').forEach(x=>images.observe(x))
+ const start=()=>{ // Three parametric surfaces, one studio lighting rig. Coordinates in object space.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const small=matchMedia('(max-width:700px)')
+ if(reduced.matches || navigator.connection?.saveData || navigator.hardwareConcurrency<=2 || navigator.deviceMemory<=2 || !window.IntersectionObserver) return
+ const vs=`
+ attribute vec2 coord;
+ uniform float time,turn,kind,shift,bead;
+ varying vec3 normal,position;
+ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+ vec3 spine(float u){
+ float t=time+turn;
+ float h=sin(u*3.141593);
+ if(kind<.5){
+ // Round pressure stroke with a second, narrower crossing.
+ float x=1.56*u-.78+.36*sin(u*6.28318);
+ float y=.52*sin(6.28318*u-.5)+.19*sin(u*12.566+.35);
+ return vec3(x,y+.10*h*sin(t+u*5.),.27*cos(u*6.283+t*.68));
+ }
+ if(kind<1.5){
+ float a=u*7.9-1.6;
+ float r=.88-.67*u+.08*cos(a*3.+t);
+ return vec3(r*cos(a),r*sin(a)*.94,.26*sin(a*2.+t));
+ }
+ float a=6.2831853*u;
+ return vec3(.79*sin(a),.44*sin(2.*a+.32*sin(t)),.34*cos(a));
+ }
+ vec3 surface(vec2 p){
+ float u=p.x/6.2831853,v=p.y,t=time+turn;
+ vec3 tangent=normalize(spine(u+.001)-spine(u-.001));
+ vec3 B=normalize(cross(tangent,vec3(0.,0.,1.)));
+ vec3 A=cross(B,tangent);
+ float pressure=kind>1.5?.7+.27*cos(u*12.566+t):pow(max(.00001,sin(u*3.141593)),.57);
+ float r=pressure*(.137+.048*cos(u*12.566+t*.92));
+ float twist=u*6.283*(kind<1.5?1.18:2.)+.56*sin(t+u*6.283);
+ vec2 section=rot(twist)*vec2(r*(1.+.17*cos(v*3.))*cos(v),r*.63*sin(v));
+ vec3 q=spine(u)+B*section.x+A*section.y;
+ q.yz=rot(.29*cos(t*1.14)+shift*.4)*q.yz;
+ q.xz=rot(.38*sin(t*.97)+shift)*q.xz;
+ q.xy=rot(.16*cos(t*.76)+.14*sin(time*1.4))*q.xy;
+ return q*.97;
+ }
+ void main(){
+   position=surface(coord);
+   vec2 eps=vec2(.004,0.);
+   normal=normalize(cross(surface(coord+eps)-surface(coord-eps),surface(coord+eps.yx)-surface(coord-eps.yx)));
+   gl_Position=vec4(position.xy,-position.z*.7,1.);
+ }`
+ const fs=`
+ precision highp float;
+ varying vec3 normal,position;
+ uniform float time,turn,kind,shift,bead;
+ uniform vec3 tint;
+ float panel(float x,float edge,float w){return 1.-smoothstep(edge,edge+w,abs(x));}
+ void main(){
+   vec3 n=normalize(normal);
+   vec3 r=reflect(normalize(vec3(position.xy*.25,-1.)),n);
+   float y=r.y+.27*r.x+.16*sin(4.*r.z+shift+time*.42)+.085*cos(r.x*6.+turn);
+   vec3 chrome=mix(vec3(.045,.052,.066),vec3(.81,.88,.99),smoothstep(-.4,.64,y));
+   chrome=mix(chrome,vec3(.9,.95,1.),smoothstep(.76,1.,r.z)*.76);
+   chrome=mix(chrome,vec3(.055,.063,.12),panel(y-.28,.068,.035)*.95);
+   chrome=mix(chrome,vec3(.86,.9,1.),panel(y+.53,.128,.09)*.89);
+   chrome+=vec3(.85)*panel(y-.52,.075,.075);
+   chrome+=vec3(.97)*panel(y+.1,.036,.025)*smoothstep(-.9,-.35,r.z);
+   chrome+=vec3(.85)*panel(r.x-.58+.25*r.z,.058,.048)*smoothstep(-.42,.24,r.y);
+   chrome*=1.-.86*panel(r.x+.62-.22*r.y,.1,.049)*smoothstep(-.52,.55,r.z);
+   chrome=mix(chrome,tint,.67*panel(y+.8,.083,.15));
+   chrome=mix(chrome,vec3(.68,.75,.83),.52*panel(r.x+.75,.12,.19));
+   chrome+=vec3(.37)*pow(1.-abs(n.z),3.);
+   gl_FragColor=vec4(chrome,1.);
+ }`
+ const models={stroke:0,coil:1,link:2}
+ const palette=[[.88,.27,.09],[.32,.48,.67],[.84,.42,.22]]
+ let pointer=0
+ addEventListener('pointermove',e=>{pointer=e.clientX/innerWidth-.5},{passive:true})
+ function init(canvas) {
+   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})
+   if(!gl)return
+   const program=gl.createProgram()
+   for(const [kind,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+     const sh=gl.createShader(kind)
+     gl.shaderSource(sh,source)
+     gl.compileShader(sh)
+     if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+     gl.attachShader(program,sh)
+   }
+   gl.linkProgram(program)
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+   gl.useProgram(program)
+   const kind=models[canvas.dataset.model],N=small.matches?100:160,M=small.matches?26:42
+   const coord=[],indices=[]
+   function mesh(n,m,sphere){
+     const off=indices.length,start=coord.length/2
+     for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+       coord.push(2*Math.PI*i/n, Math.PI*(sphere?(j/m-.5)*.9998:2*j/m))
+       if(i<n && j<m){
+         const a=start+i*(m+1)+j,b=a+m+1
+         indices.push(a,b,a+1,b,b+1,a+1)
+       }
+     }
+     return [indices.length-off,off*2]
+   }
+   const main=mesh(N,M,false),ball=mesh(32,16,true)
+   for (const [type,data] of [[gl.ARRAY_BUFFER,new Float32Array(coord)],[gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices)]]) {
+     gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,data,gl.STATIC_DRAW)
+   }
+   const loc=gl.getAttribLocation(program,'coord')
+   gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)
+   gl.enable(gl.DEPTH_TEST)
+   const uniform=Object.fromEntries(['kind','time','turn','shift','tint','bead'].map(k=>[k,gl.getUniformLocation(program,k)]))
+   gl.uniform1f(uniform.kind,kind)
+   let x=0,spin=0,last=0,raf,visible=false,lost=false,clock=0,pace=0
+   const tint=[...palette[+document.body.dataset.look]]
+   const wrap=canvas.parentElement
+   // Cache layout dimensions outside the rendering loop.
+   let width=0,base=0,budget=1
+   function measure(){
+    width=canvas.clientWidth
+    base=canvas.getBoundingClientRect().top+scrollY
+   }
+   measure()
+   new ResizeObserver(measure).observe(wrap)
+   // Upload first frame once before lower sections enter the viewport.
+   function render(now){
+     if(!visible||lost||document.hidden||reduced.matches){if(lost||reduced.matches)wrap.classList.remove('ready');last=0;return}
+     raf=requestAnimationFrame(render)
+     const dt=last?now-last:0
+     if(dt&&dt<pace)return
+     if(dt>42){pace=Math.min(30,pace+5);budget=Math.max(.68,budget-.08)}
+     else if(dt<21)pace=Math.max(0,pace-.35)
+     last=now
+     clock+=Math.min(60,dt)
+     const size=Math.min(small.matches?270:412,Math.round(width*Math.min(devicePixelRatio,2)*budget))
+     if(canvas.width!==size)canvas.width=canvas.height=size
+     x+=(pointer*.5+((base-scrollY)/innerHeight-.5)*.49-x)*.085
+     spin+=((+document.body.dataset.look)*1.7-spin)*.052
+     gl.viewport(0,0,size,size)
+     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+     gl.uniform1f(uniform.time,clock*.00062)
+     gl.uniform1f(uniform.turn,spin)
+     gl.uniform1f(uniform.shift,x)
+     const target=palette[+document.body.dataset.look]
+     for(let j=0;j<3;j++)tint[j]+=(target[j]-tint[j])*.19
+     gl.uniform3fv(uniform.tint,tint)
+     for(let i=0;i<=(0);i++){
+       gl.uniform1f(uniform.bead,i)
+       const [count,offset]=i?ball:main
+       gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,offset)
+     }
+     wrap.classList.add('ready')
+   }
+   if(!wrap.closest('.cover')){
+     gl.viewport(0,0,1,1)
+     gl.uniform3fv(uniform.tint,tint)
+     gl.drawElements(gl.TRIANGLES,main[0],gl.UNSIGNED_SHORT,main[1])
+   }
+   function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+   canvas.addEventListener('webglcontextlost',()=>{lost=true;schedule()})
+   document.addEventListener('visibilitychange',schedule)
+   reduced.addEventListener('change',schedule)
+   new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{rootMargin:'0px'}).observe(canvas)
+ }
+ const pending=[...document.querySelectorAll('canvas')]
+ function prepare(){
+   if(!pending.length)return
+   const c=pending.shift()
+   try{init(c)}catch{ /* static render remains available */ }
+   if(pending.length)setTimeout(()=>window.requestIdleCallback?requestIdleCallback(prepare,{timeout:350}):prepare(),130)
+ }
+ prepare()
+})()
+ }
+ if(window.requestIdleCallback)requestIdleCallback(start,{timeout:800});else setTimeout(start,80)
+}
+hero.decode().catch(()=>{}).then(()=>requestAnimationFrame(setup))
+const wide=$('.wide'),cover=$('.cover')
+let pending=false
+function position(){
+ pending=false
+ header.classList.toggle('solid',scrollY>35)
+ if(reduce.matches)return
+ const v=wide.getBoundingClientRect().top/innerHeight
+ if(v<1.4&&v>-2)wide.firstChild.style.transform='scale(1.11) translateY('+Math.max(-4,Math.min(4,v*4))+'%)'
+ if(scrollY<innerHeight*1.25){
+ $('h1').style.translate='0 '+Math.min(scrollY,innerHeight)*.18+'px'
+ front.style.translate='0 '+scrollY*.1+'px'
+ $('.cover .stroke').style.translate='0 '+scrollY*-.075+'px'
+ }
+}
+position();addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(position)}},{passive:true})
+all('h1 g').forEach((el,i)=>animate(el,[{scale:'.96 .7',translate:'0 8%'},{scale:'1 1',translate:'0 0'}],800,i*45))
+</script></html>
