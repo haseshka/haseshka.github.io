@@ -250,6 +250,27 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 .contact>div{max-width:100%}
 .steps{row-gap:1.8em}
 }
+
+#end{display:block}
+.end-panel{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);border-block:1px solid #fff4ea55}
+.end-content{padding:clamp(22px,3vw,54px) clamp(20px,4vw,70px) clamp(22px,3vw,54px) 0}
+.end-content .contact{margin-top:1em}
+.end-note{max-width:37ch;margin:1.15em 0 1.4em}
+.end-art{position:relative;overflow:hidden;background:#641322}
+.end-art img{position:absolute;width:135%;height:100%;left:-35%;object-fit:cover;object-position:85% 54%;filter:grayscale(1) contrast(1.12);mix-blend-mode:luminosity}
+.end-art::after{content:'';position:absolute;inset:0;background:#64132226}
+#end .base{border-top:0;padding-top:1.2em}
+.end-name{width:clamp(100px,18vw,265px)}
+.end-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#end .sign{display:block;margin:0}
+#end .sign svg{height:auto;max-height:58px}
+@media(max-width:680px){
+ .end-panel{grid-template-columns:1fr}
+ .end-content{padding-right:0}
+ .end-art{aspect-ratio:2.55}
+ .end-name{max-width:30%}
+ #end .base{gap:9px}
+}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
@@ -289,9 +310,14 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <details><summary>Как подготовиться к сеансу?</summary>Уточните у мастера длительность встречи и рекомендации по подготовке. Подберите одежду, которая оставит открытым место для рисунка.</details></section>
 </main>
 <footer id="end">
-<h2>Контакты</h2><div class="contact"><div><strong>Москва</strong><p></p></div><button class="cta" data-open="booking">Записаться <b>↗</b></button></div>
-<div class="sign" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 3102 940" preserveAspectRatio="xMidYMid meet"><g><path transform="translate(0 880) scale(1 -1)" d="M7 0V126Q41 126 62 130.5Q83 135 95 152Q107 169 114 204Q121 239 125.5 298Q130 357 137 448L163 810H592V0H414V673H325L309 414Q302 314 295 241.5Q288 169 272.5 120Q257 71 226.5 43.5Q196 16 143 6Q90 -4 7 0Z"/></g><g><path transform="translate(666 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(1266 880) scale(1 -1)" d="M63 0V810H242V482H368V810H547V0H368V354H242V0Z"/></g><g><path transform="translate(1886 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(2486 880) scale(1 -1)" d="M10 0 164 360Q118 388 88.5 442Q59 496 59 568Q59 662 92 714.5Q125 767 186.5 788.5Q248 810 334 810H542V0H364V320H321L203 0ZM338 446H364V687H336Q281 687 253.5 656.5Q226 626 226 567Q226 515 250 480.5Q274 446 338 446Z"/></g></svg></div>
-<div class="base"><strong>Линия</strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх ↑</a></div></footer>
+<div class="end-panel">
+<div class="end-content"><h2>Контакты</h2>
+<div class="contact"><div><strong>Москва</strong><p></p></div></div>
+<p class="end-note">Укажите место, примерный размер и идею татуировки. Соберите это в одно сообщение для мастера.</p>
+<button class="cta" data-open="booking">Записаться <b>↗</b></button></div>
+<div class="end-art" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/dark1.webp" alt=""></div>
+</div>
+<div class="base"><strong class="end-name"><span class="end-name-text">Линия</span><span class="sign" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 3102 940" preserveAspectRatio="xMidYMid meet"><g><path transform="translate(0 880) scale(1 -1)" d="M7 0V126Q41 126 62 130.5Q83 135 95 152Q107 169 114 204Q121 239 125.5 298Q130 357 137 448L163 810H592V0H414V673H325L309 414Q302 314 295 241.5Q288 169 272.5 120Q257 71 226.5 43.5Q196 16 143 6Q90 -4 7 0Z"/></g><g><path transform="translate(666 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(1266 880) scale(1 -1)" d="M63 0V810H242V482H368V810H547V0H368V354H242V0Z"/></g><g><path transform="translate(1886 880) scale(1 -1)" d="M63 0V810H204V346L411 810H527V0H383V472L172 0Z"/></g><g><path transform="translate(2486 880) scale(1 -1)" d="M10 0 164 360Q118 388 88.5 442Q59 496 59 568Q59 662 92 714.5Q125 767 186.5 788.5Q248 810 334 810H542V0H364V320H321L203 0ZM338 446H364V687H336Q281 687 253.5 656.5Q226 626 226 567Q226 515 250 480.5Q274 446 338 446Z"/></g></svg></span></strong><button data-open="demo">О демонстрации ⓘ</button><a href="#top">Наверх ↑</a></div></footer>
 <dialog id="demo"><button class="close" aria-label="Закрыть">×</button><h3>О проекте</h3><p>Вымышленная студия.  Это пример сайта для «Линия». Изображения в этой демонстрации созданы с помощью ИИ. Они не подтверждают авторство работ или облик студии.</p><p>Здесь можно выбрать стиль и составить текст заявки. Сообщения не отправляются, время сеанса не бронируется.</p></dialog>
 <dialog id="light"><button class="close" aria-label="Закрыть">×</button><img alt=""><div><button aria-label="Назад">←</button><span></span><button aria-label="Далее">→</button></div><button class="cta" data-open="booking">Хочу в этом стиле ↗</button></dialog>
 <dialog id="booking"><button class="close" aria-label="Закрыть">×</button><h3>Заявка</h3><p>Демо · без отправки и бронирования</p>
