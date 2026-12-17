@@ -90,6 +90,7 @@ article p{max-width:38ch;margin:.4em 0 1.6em}
 dialog .cta{background:var(--ink);color:var(--white);margin-top:1em}
 .workbench{position:relative;transform:rotate(3deg);text-align:center}
 .pair{position:relative;aspect-ratio:4/5;overflow:hidden}
+.pair>img,.paper{position:absolute;inset:0}
 .pair>img,.paper{transition:opacity .8s ease;background:#d6d3ce}
 [data-look="0"] .paper{opacity:0}
 .paper img{transform:translateY(7.5%) scale(1.017);mask-image:linear-gradient(transparent,black 6%)}
@@ -353,7 +354,7 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <clipPath id="phone" clipPathUnits="objectBoundingBox"><path transform="scale(.003125 .0025)" d="M0 233Q58 178 120 227 Q187 194 320 171V304 Q168 369 60 382 Q8 384 0 335Z"/></clipPath>
 </defs></svg>
 <div class="cast layer" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/close1.webp"><img src="assets/dark1.webp" alt=""></picture></div>
-<div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
+<div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke-orbit.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
 <div class="choices"><a href="#works-transition">Смотреть работы <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><button class="cta" data-open="booking">Обсудить эскиз <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </section>
 <div id="works-transition" class="chrome-seam" aria-hidden="true">
@@ -415,7 +416,7 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <article><button>Стоимость</button><p>Укажите размер в сантиметрах. По нему и сложности рисунка мастер сможет оценить время и цену сеанса.</p></article>
 <article><button>Примерка</button><p>Перед сеансом посмотрите на переводной контур в зеркале. Подвигайтесь и проверьте, как меняется рисунок при повороте тела.</p></article>
 <button class="cta" data-open="booking">Составить заявку <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-<figure class="workbench"><div class="pair"><img loading="lazy" data-src="assets/art0.webp" alt="Татуировка на спине"><div class="paper"><img loading="lazy" data-src="assets/art1.webp" alt="Рисунок тушью на бумаге"></div></div>
+<figure class="workbench"><div class="pair"><img loading="lazy" decoding="async" src="assets/art0.webp" alt="Татуировка на спине"><div class="paper"><img loading="lazy" decoding="async" src="assets/art1.webp" alt="Рисунок тушью на бумаге"></div></div>
 <figcaption class="arrows"><button>Эскиз</button><button>На коже</button></figcaption><small>Пример переноса рисунка</small></figure></div></section>
 <section id="faq"><div class="line"><h2>Вопросы</h2><div class="metal link" aria-hidden="true"><img src="assets/link.webp" alt=""><canvas data-model="link"></canvas></div></div>
 <details><summary>Как выбрать стиль?</summary>Сохраните две-три работы и отметьте, что именно понравилось. Например, чёткий контур, мягкая тень или сочетание цветов.</details>
@@ -540,10 +541,11 @@ function setup(){
  float t=time+turn;
  float h=sin(u*3.141593);
  if(kind<.5){
- // Round pressure stroke with a second, narrower crossing.
- float x=1.56*u-.78+.36*sin(u*6.28318);
- float y=.52*sin(6.28318*u-.5)+.19*sin(u*12.566+.35);
- return vec3(x,y+.10*h*sin(t+u*5.),.27*cos(u*6.283+t*.68));
+ // Asymmetric closed stroke, lifted at the upper bend.
+ float a=u*6.2831853;
+ float x=.60*cos(a)+.11*sin(2.*a)+.06*cos(3.*a);
+ float y=.62*sin(a)-.11*cos(2.*a)+.12*x;
+ return vec3(x,y,.21*sin(a-.55)+.10*cos(2.*a)+.055*sin(t+a));
  }
  if(kind<1.5){
  float a=u*7.9-1.6;
@@ -560,7 +562,9 @@ function setup(){
  vec3 A=cross(B,tangent);
  float pressure=kind>1.5?.7+.27*cos(u*12.566+t):pow(max(.00001,sin(u*3.141593)),.57);
  float r=pressure*(.137+.048*cos(u*12.566+t*.92));
+ if(kind<.5)r=.128+.051*sin(u*6.2831853-.65)+.016*cos(u*12.56637);
  float twist=u*6.283*(kind<1.5?1.18:2.)+.56*sin(t+u*6.283);
+ if(kind<.5)twist=u*6.2831853+.48*sin(u*6.2831853+t);
  vec2 section=rot(twist)*vec2(r*(1.+.17*cos(v*3.))*cos(v),r*.63*sin(v));
  vec3 q=spine(u)+B*section.x+A*section.y;
  q.yz=rot(.29*cos(t*1.14)+shift*.4)*q.yz;
@@ -658,7 +662,7 @@ function setup(){
      else if(dt<21)pace=Math.max(0,pace-.35)
      last=now
      clock+=Math.min(60,dt)
-     const size=Math.min(small.matches?270:412,Math.round(width*Math.min(devicePixelRatio,2)*budget))
+     const size=Math.min(kind===0?(small.matches?360:640):small.matches?270:412,Math.round(width*Math.min(devicePixelRatio,2)*budget))
      if(canvas.width!==size)canvas.width=canvas.height=size
      x+=(pointer*.5+((base-scrollY)/innerHeight-.5)*.49-x)*.085
      spin+=((+document.body.dataset.look)*1.7-spin)*.052
