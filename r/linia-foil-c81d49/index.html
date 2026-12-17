@@ -351,6 +351,13 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 
 .flourish .stroke{filter:brightness(.86)}
 #session .coil{filter:brightness(.79)}
+
+@media(max-width:760px){
+ .cover .flourish{left:9%;top:43%;width:40vw}
+}
+@media(max-width:760px) and (max-height:620px){
+ .cover .flourish{top:40%;width:34vw}
+}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
@@ -364,7 +371,7 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <clipPath id="phone" clipPathUnits="objectBoundingBox"><path transform="scale(.003125 .0025)" d="M0 233Q58 178 120 227 Q187 194 320 171V304 Q168 369 60 382 Q8 384 0 335Z"/></clipPath>
 </defs></svg>
 <div class="cast layer" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/close1.webp"><img src="assets/dark1.webp" alt=""></picture></div>
-<div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke-fold.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
+<div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke-pen.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
 <div class="choices"><a href="#works-transition">Смотреть работы <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><button class="cta" data-open="booking">Обсудить эскиз <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </section>
 <div id="works-transition" class="chrome-seam" aria-hidden="true">
@@ -615,42 +622,35 @@ function setup(){
  attribute vec2 coord;
  uniform float time,turn,kind,shift,bead;
  varying vec3 normal,position;
+ varying float axial, flutes;
  mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
- vec3 spine(float u){
-   float t=time+turn*.28;
-   float a=6.2831853*u;
-   if(kind<.5){
-     // A rising stroke, echoing the diagonal of the tattooed arm.
-     return vec3(1.47*(u-.5)+.19*sin(a),
-       1.10*(u-.5)-.26*sin(a+.24), .21*sin(a-.55)+.05*sin(t+a));
-   }
-   if(kind<1.5){
-     // An open crescent, weighted on the outer curve.
-     float arc=mix(-1.75,2.50,u);
-     return vec3(.63*cos(arc)-.09,.64*sin(arc)+.055*cos(2.*arc),
-        .23*sin(arc+.9)+.045*sin(t+a));
-   }
-   // A narrow fold with a pronounced return face.
-   float arc=mix(-1.15,3.8,u);
-   return vec3(.62*sin(arc)+.11*(u-.5),.82*(u-.5)+.22*cos(arc),
-      .27*cos(arc)+.055*sin(t+a));
+ // Axial profile of a rotary tattoo pen: motor cap, grip, cartridge, needle.
+ float profile(float u){
+   float motor=.169*smoothstep(-.002,.021,u);
+   motor+=.034*smoothstep(.04,.063,u)-.014*smoothstep(.29,.32,u);
+   float grip=.035*smoothstep(.35,.38,u)-.061*smoothstep(.61,.65,u);
+   float cartridge=-.036*smoothstep(.68,.715,u)-.060*smoothstep(.755,.855,u);
+   float point=-.048*smoothstep(.86,.880,u)-.040*smoothstep(.889,.906,u);
+   return max(.003,motor+grip+cartridge+point-.008*smoothstep(.925,1.,u));
  }
  vec3 surface(vec2 p){
-   float u=p.x/6.2831853,v=p.y,t=time+turn*.28;
-   vec3 tangent=normalize(spine(u+.001)-spine(u-.001));
-   vec3 B=normalize(cross(tangent,vec3(0.,0.,1.)));
-   vec3 A=cross(B,tangent);
-   float pressure=pow(max(.00005,sin(clamp(u,0.,1.)*3.141593)),.43);
-   float r=pressure*(.156+.033*cos(u*6.2831853-.65+kind));
-   float twist=mix(-.8,2.65,u)+kind*.46+.20*sin(t+u*5.);
-   vec2 section=rot(twist)*vec2(r*cos(v),r*.48*sin(v));
-   vec3 q=spine(u)+B*section.x+A*section.y;
-   q.yz=rot(.18*cos(t)+shift*.22)*q.yz;
-   q.xz=rot(.25*sin(t*.83)+shift*.36)*q.xz;
-   q.xy=rot(.095*cos(t*.76))*q.xy;
-   return q*.97;
+   float u=p.x/6.2831853;
+   float t=time;
+   float rim=.008*sin(u*314.159)*(smoothstep(.415,.43,u)-smoothstep(.575,.589,u));
+   float seam=.009*(1.-smoothstep(.002,.010,abs(u-.333)));
+   float r=profile(u)+rim-seam;
+   // The cartridge has two flattened faces; the pen body remains round.
+   float flats=smoothstep(.68,.725,u)*(1.-smoothstep(.87,.902,u));
+   float c=cos(p.y),sn=sin(p.y);
+   vec3 q=vec3(1.81*(u-.5),r*c,r*sn*(1.-.33*flats));
+   q.yz=rot(.29*sin(t*.71))*q.yz;
+   q.xz=rot(-.26+.13*sin(t*.64)+shift*.22)*q.xz;
+   q.xy=rot(.68+.07*sin(t*.81))*q.xy;
+   return q;
  }
  void main(){
+   axial=coord.x/6.2831853;
+   flutes=sin(axial*314.159);
    position=surface(coord);
    vec2 eps=vec2(.004,0.);
    normal=normalize(cross(surface(coord+eps)-surface(coord-eps),surface(coord+eps.yx)-surface(coord-eps.yx)));
@@ -659,6 +659,7 @@ function setup(){
  const fsHero=`
  precision highp float;
  varying vec3 normal,position;
+ varying float axial,flutes;
  uniform float time,turn,kind,shift,bead;
  uniform vec3 tint;
  float panel(float x,float edge,float w){return 1.-smoothstep(edge,edge+w,abs(x));}
@@ -678,6 +679,12 @@ function setup(){
    reflected=mix(reflected,tint,.08);
    chrome=mix(chrome,reflected,.58*panel(y+.82,.11,.19));
    chrome+=vec3(.15)*pow(1.-abs(n.z),2.7);
+   float grip=smoothstep(.408,.425,axial)*(1.-smoothstep(.578,.596,axial));
+   chrome*=1.-grip*(.16+.16*smoothstep(.0,.85,flutes));
+   float collar=panel(axial-.665,.009,.006);
+   chrome=mix(chrome,vec3(.20,.045,.047)+.20*chrome,.75*collar);
+   float cartridge=smoothstep(.689,.717,axial)*(1.-smoothstep(.878,.902,axial));
+   chrome=mix(chrome,vec3(.35,.37,.38)+.46*chrome,cartridge*.48);
    gl_FragColor=vec4(chrome,1.);
  }`
  const models={stroke:0,coil:1,link:2}
