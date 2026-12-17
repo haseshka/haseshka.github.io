@@ -723,21 +723,33 @@ function setup(){
  const palette=[[.44,.07,.08],[.47,.37,.31],[.84,.42,.22]]
  let pointer=0
  addEventListener('pointermove',e=>{pointer=e.clientX/innerWidth-.5},{passive:true})
- function init(canvas) {
+ async function init(canvas) {
    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})
    if(!gl)return
    const kind=models[canvas.dataset.model],hero=kind===0
-   const program=gl.createProgram()
-   for(const [kind,source] of [[gl.VERTEX_SHADER,hero?vsHero:vs],[gl.FRAGMENT_SHADER,hero?fsHero:fs]]){
-     const sh=gl.createShader(kind)
-     gl.shaderSource(sh,source)
-     gl.compileShader(sh)
-     if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
-     gl.attachShader(program,sh)
-     gl.deleteShader(sh)
+   const program=gl.createProgram(),shaders=[]
+   const parallel=gl.getExtension('KHR_parallel_shader_compile')
+   for(const [type,source] of [[gl.VERTEX_SHADER,hero?vsHero:vs],[gl.FRAGMENT_SHADER,hero?fsHero:fs]]){
+     const shader=gl.createShader(type)
+     gl.shaderSource(shader,source)
+     gl.compileShader(shader)
+     gl.attachShader(program,shader)
+     shaders.push(shader)
    }
    gl.linkProgram(program)
-   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+   if(parallel){
+     while(!gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR)){
+       if(gl.isContextLost())return
+       await new Promise(resolve=>setTimeout(resolve,16))
+     }
+   }
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS)){
+     const reason=gl.getProgramInfoLog(program)
+     shaders.forEach(shader=>gl.deleteShader(shader))
+     gl.deleteProgram(program)
+     throw Error(reason)
+   }
+   shaders.forEach(shader=>gl.deleteShader(shader))
    gl.useProgram(program)
    const N=hero?(small.matches?120:174):(small.matches?100:160)
    const M=hero?(small.matches?32:44):(small.matches?26:42)
@@ -806,6 +818,12 @@ function setup(){
      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
      if(!wrap.classList.contains('ready'))wrap.classList.add('ready')
    }
+   if(!hero){
+     // Warm the lower scene's shader while its poster is still off screen.
+     gl.viewport(0,0,1,1)
+     gl.uniform3fv(uniform.tint,tint)
+     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
+   }
    function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
    const visibilityObserver=new IntersectionObserver(([e])=>{
      visible=e.isIntersecting
@@ -824,7 +842,7 @@ function setup(){
      listeners.abort()
      resizeObserver.disconnect()
      visibilityObserver.disconnect()
-     init(canvas)
+     init(canvas).catch(()=>{})
    },options)
    document.addEventListener('visibilitychange',schedule,options)
    reduced.addEventListener('change',schedule,options)
@@ -832,15 +850,173 @@ function setup(){
  // The cover starts after the portrait. Lower scenes compile near their section.
  const idle=callback=>window.requestIdleCallback?requestIdleCallback(callback,{timeout:350}):setTimeout(callback,0)
  function prepare(canvas){
-   idle(()=>{try{init(canvas)}catch{/* The approved static render stays visible. */}})
+   idle(()=>{init(canvas).catch(()=>{/* The approved static render stays visible. */})})
+ }
+ // Chromium configurations without parallel compile can stall on the first
+ // WebGL draw. Keep the two lower scenes off the page's animation thread.
+ function lowerWorker(){
+   const scenes=new Map()
+   const frame=typeof requestAnimationFrame==='function'?requestAnimationFrame:cb=>setTimeout(()=>cb(performance.now()),16)
+   const cancel=typeof cancelAnimationFrame==='function'?cancelAnimationFrame:clearTimeout
+   function open(scene){
+     const {canvas,kind,vs,fs,N,M}=scene
+     const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})
+     if(!gl)throw Error('WebGL unavailable in worker')
+     const program=gl.createProgram()
+     for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+       const shader=gl.createShader(type)
+       gl.shaderSource(shader,source);gl.compileShader(shader)
+       gl.attachShader(program,shader);gl.deleteShader(shader)
+     }
+     gl.linkProgram(program)
+     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+     gl.useProgram(program)
+     const coords=new Float32Array((N+1)*(M+1)*2),indices=new Uint16Array(N*M*6)
+     let vertex=0,index=0
+     for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){
+       coords[vertex++]=2*Math.PI*i/N;coords[vertex++]=2*Math.PI*j/M
+       if(i<N&&j<M){
+         const a=i*(M+1)+j,b=a+M+1
+         indices[index++]=a;indices[index++]=b;indices[index++]=a+1
+         indices[index++]=b;indices[index++]=b+1;indices[index++]=a+1
+       }
+     }
+     for(const [type,data] of [[gl.ARRAY_BUFFER,coords],[gl.ELEMENT_ARRAY_BUFFER,indices]]){
+       gl.bindBuffer(type,gl.createBuffer());gl.bufferData(type,data,gl.STATIC_DRAW)
+     }
+     const loc=gl.getAttribLocation(program,'coord')
+     gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)
+     gl.enable(gl.DEPTH_TEST)
+     const uniform=Object.fromEntries(['kind','time','turn','shift','tint'].map(k=>[k,gl.getUniformLocation(program,k)]))
+     gl.uniform1f(uniform.kind,kind)
+     gl.viewport(0,0,1,1)
+     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
+     Object.assign(scene,{gl,uniform,count:indices.length,maximum:Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]),size:0,last:0,lost:false,ready:false,aa:gl.getContextAttributes().antialias})
+   }
+   function render(scene,now){
+     if(!scene.active||scene.lost){scene.last=0;scene.raf=undefined;return}
+     scene.raf=frame(next=>render(scene,next))
+     const elapsed=scene.last?Math.min(60,now-scene.last):0
+     scene.last=now;scene.clock+=elapsed
+     const amount=w=>1-Math.pow(1-w,elapsed/(1000/60))
+     const {gl,canvas,uniform}=scene
+     const size=Math.max(1,Math.min(scene.maximum,scene.density))
+     if(size!==scene.size){
+       canvas.width=canvas.height=size;scene.size=size
+       gl.viewport(0,0,size,size)
+     }
+     scene.x+=(scene.targetShift-scene.x)*amount(.085)
+     scene.spin+=(scene.look*1.7-scene.spin)*amount(.052)
+     for(let j=0;j<3;j++)scene.tint[j]+=(scene.palette[scene.look][j]-scene.tint[j])*amount(.19)
+     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+     gl.uniform1f(uniform.time,scene.clock*.00062)
+     gl.uniform1f(uniform.turn,scene.spin)
+     gl.uniform1f(uniform.shift,scene.x)
+     gl.uniform3fv(uniform.tint,scene.tint)
+     gl.drawElements(gl.TRIANGLES,scene.count,gl.UNSIGNED_SHORT,0)
+     if(!scene.ready||scene.reported!==size){
+       scene.ready=true;scene.reported=size
+       postMessage({id:scene.kind,ready:true,size,aa:scene.aa})
+     }
+   }
+   function start(scene){
+     if(scene.active&&!scene.lost&&scene.raf===undefined)scene.raf=frame(now=>render(scene,now))
+   }
+   self.onmessage=({data})=>{
+     if(data.canvas){
+       const scene={...data,last:0,clock:0,x:0,spin:0,tint:[...data.palette[data.look]]}
+       scenes.set(data.kind,scene)
+       try{
+         open(scene)
+         scene.canvas.addEventListener('webglcontextlost',event=>{
+           event.preventDefault();scene.lost=true
+           if(scene.raf!==undefined)cancel(scene.raf)
+           scene.raf=undefined
+           postMessage({id:scene.kind,ready:false})
+         })
+         scene.canvas.addEventListener('webglcontextrestored',()=>{
+           try{open(scene);start(scene)}catch{postMessage({id:scene.kind,failed:true})}
+         })
+         start(scene)
+       }catch{postMessage({id:data.kind,failed:true})}
+     }else{
+       const scene=scenes.get(data.kind)
+       if(!scene)return
+       if(!scene.active&&data.active)scene.ready=false
+       Object.assign(scene,data)
+       start(scene)
+     }
+   }
+ }
+ let worker,workerDisabled=false
+ const transfers=new Map()
+ function renderer(canvas){
+   if(workerDisabled||!/Chrome\//.test(navigator.userAgent)||!window.Worker||!canvas.transferControlToOffscreen)return false
+   if(!worker){
+     const source=URL.createObjectURL(new Blob(['('+lowerWorker.toString()+')()'],{type:'text/javascript'}))
+     try{worker=new Worker(source)}catch{workerDisabled=true;return false}finally{URL.revokeObjectURL(source)}
+     worker.onmessage=({data})=>{
+       const scene=transfers.get(data.id)
+       if(!scene)return
+       if(data.failed){scene.fallback();return}
+       if(data.ready){scene.canvas.dataset.bufferSize=data.size;scene.canvas.dataset.antialias=data.aa}
+       scene.paint()
+       scene.canvas.parentElement.classList.toggle('ready',data.ready&&!reduced.matches)
+     }
+     worker.onerror=()=>{
+       workerDisabled=true
+       for(const scene of transfers.values())scene.fallback()
+       worker.terminate()
+     }
+   }
+   const kind=models[canvas.dataset.model],controller=new AbortController()
+   let visible=false,width=canvas.clientWidth,base=canvas.getBoundingClientRect().top+scrollY,scheduled=false,observer,resize
+   const payload=()=>({kind,active:visible&&!document.hidden&&!reduced.matches,look:+document.body.dataset.look,
+     density:Math.max(1,Math.round(width*(devicePixelRatio||1))),targetShift:pointer*.5+((base-scrollY)/innerHeight-.5)*.49})
+   const paint=()=>{if(reduced.matches)canvas.parentElement.classList.remove('ready')}
+   function send(){
+     if(scheduled)return
+     scheduled=true
+     requestAnimationFrame(()=>{
+       scheduled=false
+       if(!controller.signal.aborted){paint();worker.postMessage(payload())}
+     })
+   }
+   function fallback(){
+     controller.abort();observer?.disconnect();resize?.disconnect();stateObserver.disconnect()
+     transfers.delete(kind)
+     const replacement=document.createElement('canvas')
+     replacement.dataset.model=canvas.dataset.model
+     canvas.parentElement.classList.remove('ready')
+     canvas.replaceWith(replacement)
+     prepare(replacement)
+   }
+   const stateObserver=new MutationObserver(send)
+   transfers.set(kind,{canvas,fallback,paint})
+   try{
+     const offscreen=canvas.transferControlToOffscreen()
+     worker.postMessage({...payload(),canvas:offscreen,vs,fs,palette,N:small.matches?100:160,M:small.matches?26:42},[offscreen])
+   }catch{fallback();return true}
+   observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;send()})
+   observer.observe(canvas)
+   resize=new ResizeObserver(()=>{width=canvas.clientWidth;base=canvas.getBoundingClientRect().top+scrollY;send()})
+   resize.observe(canvas.parentElement)
+   stateObserver.observe(document.body,{attributes:true,attributeFilter:['data-look']})
+   const options={signal:controller.signal,passive:true}
+   addEventListener('scroll',send,options)
+   addEventListener('pointermove',send,options)
+   addEventListener('resize',send,options)
+   document.addEventListener('visibilitychange',send,options)
+   reduced.addEventListener('change',send,options)
+   return true
  }
  const approaching=new IntersectionObserver(entries=>{
    for(const entry of entries){
      if(!entry.isIntersecting)continue
      approaching.unobserve(entry.target)
-     prepare(entry.target)
+     if(!renderer(entry.target))prepare(entry.target)
    }
- },{rootMargin:'520px'})
+ },{rootMargin:'1050px'})
  for(const canvas of document.querySelectorAll('canvas')){
    if(canvas.closest('.cover'))prepare(canvas)
    else approaching.observe(canvas)
