@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Линия — Тату-студия Москва</title>
-<link rel="preload" as="image" href="../linia-hq-1b7a60/assets/close1.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" href="../linia-hq-1b7a60/assets/oswald.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../linia-hq-1b7a60/assets/close1.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="../linia-hq-1b7a60/assets/dark1.webp" media="(min-width:761px)" fetchpriority="high"><link rel="preload" as="image" href="../linia-hq-1b7a60/assets/stroke-pen.webp"><link rel="preload" as="font" type="font/woff2" href="../linia-hq-1b7a60/assets/onest-cyrillic.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="../linia-hq-1b7a60/assets/onest-latin.woff2" crossorigin>
 <script>
 document.documentElement.classList.add('cover-loading')
 const coverTimeout=setTimeout(()=>document.documentElement.classList.remove('cover-loading'),6000)
@@ -360,7 +360,12 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 @media(max-width:760px) and (max-height:620px){
  .cover .flourish{top:27%;width:29vw}
 }
-.cover-loading header,.cover-loading .cover,.cover-loading .hero{visibility:hidden}</style>
+.cover-loading header,.cover-loading .cover,.cover-loading .hero>*,.cover-loading .hero .face.on{visibility:hidden}
+.cover .metal canvas{opacity:0}
+.cover .metal.ready canvas{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .cover .metal :is(img,canvas){transition:opacity .20s ease-out}
+}</style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
 <nav><a href="#works">Работы</a><a href="#about">Студия</a><a href="#session">Сеанс</a><a href="#faq">Вопросы</a><a href="#end">Контакты</a></nav>
@@ -1051,7 +1056,7 @@ updateHeader()
 addEventListener('scroll',updateHeader,{passive:true})
 function waitForCover(images){
  const decoded=images.map(img=>img.decode().catch(()=>{}))
- const fonts=document.fonts?document.fonts.ready:Promise.resolve()
+ const fonts=document.fonts?document.fonts.load('600 16px Body','Тату-студия Москва Обсудить эскиз Demo').catch(()=>{}):Promise.resolve()
  return Promise.all([...decoded,fonts])
 }
 waitForCover(all('.cover .cast img, .cover .flourish img')).then(()=>requestAnimationFrame(()=>{
