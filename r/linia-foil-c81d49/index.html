@@ -351,6 +351,8 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
  #faq .line{position:static}
  #faq .link{left:auto;right:var(--pad);top:auto;bottom:7px;width:86px}
 }
+
+.flourish .stroke,#session .coil{filter:brightness(.86)}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
@@ -421,14 +423,14 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 <figure class="wide"><img loading="lazy" data-src="assets/room.webp" alt="Мастер наносит татуировку на предплечье"><figcaption>Визуализация</figcaption><h2>В студии</h2></figure>
 <div class="facts"></div></section>
 <section id="session"><h2>До сеанса</h2>
-<div class="steps"><div class="detail"><div class="metal coil" aria-hidden="true"><img src="assets/coil-fold.webp" alt=""><canvas data-model="coil"></canvas></div><div class="stepPhoto"><img loading="lazy" data-src="assets/2.webp" alt=""><span aria-label="Этап">01</span></div></div>
+<div class="steps"><div class="detail"><div class="metal coil" aria-hidden="true"><img src="assets/coil.webp" alt=""><canvas data-model="coil"></canvas></div><div class="stepPhoto"><img loading="lazy" data-src="assets/2.webp" alt=""><span aria-label="Этап">01</span></div></div>
 <div class="info"><article><button>Идея</button><p>Расскажите, что хотите набить и где. Можно начать с пары слов и приложить к сообщению подборку рисунков.</p></article>
 <article><button>Стоимость</button><p>Укажите размер в сантиметрах. По нему и сложности рисунка мастер сможет оценить время и цену сеанса.</p></article>
 <article><button>Примерка</button><p>Перед сеансом посмотрите на переводной контур в зеркале. Подвигайтесь и проверьте, как меняется рисунок при повороте тела.</p></article>
 <button class="cta" data-open="booking">Составить заявку <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 <figure class="workbench"><div class="pair"><img loading="lazy" decoding="async" src="assets/art0.webp" alt="Татуировка на спине"><div class="paper"><img loading="lazy" decoding="async" src="assets/art1.webp" alt="Рисунок тушью на бумаге"></div></div>
 <figcaption class="arrows"><button>Эскиз</button><button>На коже</button></figcaption><small>Пример переноса рисунка</small></figure></div></section>
-<section id="faq"><div class="line"><h2>Вопросы</h2><div class="metal link" aria-hidden="true"><img src="assets/link-fold.webp" alt=""><canvas data-model="link"></canvas></div></div>
+<section id="faq"><div class="line"><h2>Вопросы</h2><div class="metal link" aria-hidden="true"><img src="assets/link.webp" alt=""><canvas data-model="link"></canvas></div></div>
 <details><summary>Как выбрать стиль?</summary>Сохраните две-три работы и отметьте, что именно понравилось. Например, чёткий контур, мягкая тень или сочетание цветов.</details>
 <details><summary>Можно со своим рисунком?</summary>Покажите его мастеру до записи. Обсудите, какие детали удастся сохранить при выбранном размере.</details>
 <details><summary>Как перекрыть татуировку?</summary>Для обсуждения перекрытия подготовьте фото при дневном свете и укажите размер старого рисунка.</details>
@@ -548,6 +550,75 @@ function setup(){
  varying vec3 normal,position;
  mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
  vec3 spine(float u){
+ float t=time+turn;
+ float h=sin(u*3.141593);
+ if(kind<.5){
+ // Asymmetric closed stroke, lifted at the upper bend.
+ float a=u*6.2831853;
+ float x=.60*cos(a)+.11*sin(2.*a)+.06*cos(3.*a);
+ float y=.62*sin(a)-.11*cos(2.*a)+.12*x;
+ return vec3(x,y,.21*sin(a-.55)+.10*cos(2.*a)+.055*sin(t+a));
+ }
+ if(kind<1.5){
+ float a=u*7.9-1.6;
+ float r=.88-.67*u+.08*cos(a*3.+t);
+ return vec3(r*cos(a),r*sin(a)*.94,.26*sin(a*2.+t));
+ }
+ float a=6.2831853*u;
+ return vec3(.79*sin(a),.44*sin(2.*a+.32*sin(t)),.34*cos(a));
+ }
+ vec3 surface(vec2 p){
+ float u=p.x/6.2831853,v=p.y,t=time+turn;
+ vec3 tangent=normalize(spine(u+.001)-spine(u-.001));
+ vec3 B=normalize(cross(tangent,vec3(0.,0.,1.)));
+ vec3 A=cross(B,tangent);
+ float pressure=kind>1.5?.7+.27*cos(u*12.566+t):pow(max(.00001,sin(u*3.141593)),.57);
+ float r=pressure*(.137+.048*cos(u*12.566+t*.92));
+ if(kind<.5)r=.128+.051*sin(u*6.2831853-.65)+.016*cos(u*12.56637);
+ float twist=u*6.283*(kind<1.5?1.18:2.)+.56*sin(t+u*6.283);
+ if(kind<.5)twist=u*6.2831853+.48*sin(u*6.2831853+t);
+ vec2 section=rot(twist)*vec2(r*(1.+.17*cos(v*3.))*cos(v),r*.63*sin(v));
+ vec3 q=spine(u)+B*section.x+A*section.y;
+ q.yz=rot(.29*cos(t*1.14)+shift*.4)*q.yz;
+ q.xz=rot(.38*sin(t*.97)+shift)*q.xz;
+ q.xy=rot(.16*cos(t*.76)+.14*sin(time*1.4))*q.xy;
+ return q*.97;
+ }
+ void main(){
+   position=surface(coord);
+   vec2 eps=vec2(.004,0.);
+   normal=normalize(cross(surface(coord+eps)-surface(coord-eps),surface(coord+eps.yx)-surface(coord-eps.yx)));
+   gl_Position=vec4(position.xy,-position.z*.7,1.);
+ }`
+ const fs=`
+ precision highp float;
+ varying vec3 normal,position;
+ uniform float time,turn,kind,shift,bead;
+ uniform vec3 tint;
+ float panel(float x,float edge,float w){return 1.-smoothstep(edge,edge+w,abs(x));}
+ void main(){
+   vec3 n=normalize(normal);
+   vec3 r=reflect(normalize(vec3(position.xy*.25,-1.)),n);
+   float y=r.y+.27*r.x+.16*sin(4.*r.z+shift+time*.42)+.085*cos(r.x*6.+turn);
+   vec3 chrome=mix(vec3(.045,.052,.066),vec3(.81,.88,.99),smoothstep(-.4,.64,y));
+   chrome=mix(chrome,vec3(.9,.95,1.),smoothstep(.76,1.,r.z)*.76);
+   chrome=mix(chrome,vec3(.055,.063,.12),panel(y-.28,.068,.035)*.95);
+   chrome=mix(chrome,vec3(.86,.9,1.),panel(y+.53,.128,.09)*.89);
+   chrome+=vec3(.85)*panel(y-.52,.075,.075);
+   chrome+=vec3(.97)*panel(y+.1,.036,.025)*smoothstep(-.9,-.35,r.z);
+   chrome+=vec3(.85)*panel(r.x-.58+.25*r.z,.058,.048)*smoothstep(-.42,.24,r.y);
+   chrome*=1.-.86*panel(r.x+.62-.22*r.y,.1,.049)*smoothstep(-.52,.55,r.z);
+   chrome=mix(chrome,tint,.67*panel(y+.8,.083,.15));
+   chrome=mix(chrome,vec3(.68,.75,.83),.52*panel(r.x+.75,.12,.19));
+   chrome+=vec3(.37)*pow(1.-abs(n.z),3.);
+   gl_FragColor=vec4(chrome,1.);
+ }`
+ const vsHero=`
+ attribute vec2 coord;
+ uniform float time,turn,kind,shift,bead;
+ varying vec3 normal,position;
+ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+ vec3 spine(float u){
    float t=time+turn*.28;
    float a=6.2831853*u;
    if(kind<.5){
@@ -587,7 +658,7 @@ function setup(){
    normal=normalize(cross(surface(coord+eps)-surface(coord-eps),surface(coord+eps.yx)-surface(coord-eps.yx)));
    gl_Position=vec4(position.xy,-position.z*.7,1.);
  }`
- const fs=`
+ const fsHero=`
  precision highp float;
  varying vec3 normal,position;
  uniform float time,turn,kind,shift,bead;
@@ -618,8 +689,9 @@ function setup(){
  function init(canvas) {
    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})
    if(!gl)return
+   const kind=models[canvas.dataset.model],hero=kind===0
    const program=gl.createProgram()
-   for(const [kind,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+   for(const [kind,source] of [[gl.VERTEX_SHADER,hero?vsHero:vs],[gl.FRAGMENT_SHADER,hero?fsHero:fs]]){
      const sh=gl.createShader(kind)
      gl.shaderSource(sh,source)
      gl.compileShader(sh)
@@ -629,7 +701,8 @@ function setup(){
    gl.linkProgram(program)
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
    gl.useProgram(program)
-   const kind=models[canvas.dataset.model],N=small.matches?120:174,M=small.matches?32:44
+   const N=hero?(small.matches?120:174):(small.matches?100:160)
+   const M=hero?(small.matches?32:44):(small.matches?26:42)
    const coord=[],indices=[]
    function mesh(n,m,sphere){
      const off=indices.length,start=coord.length/2
@@ -668,11 +741,12 @@ function setup(){
      raf=requestAnimationFrame(render)
      const dt=last?now-last:0
      if(dt&&dt<pace)return
-     if(dt>50){pace=Math.min(24,pace+3)}
+     if(hero&&dt>50){pace=Math.min(24,pace+3)}
+     else if(!hero&&dt>42){pace=Math.min(30,pace+5);budget=Math.max(.68,budget-.08)}
      else if(dt<21)pace=Math.max(0,pace-.35)
      last=now
      clock+=Math.min(60,dt)
-     const size=Math.min(small.matches?420:720,Math.round(width*Math.min(devicePixelRatio,2)*budget))
+     const size=Math.min(hero?(small.matches?420:720):small.matches?270:412,Math.round(width*Math.min(devicePixelRatio,2)*budget))
      if(canvas.width!==size)canvas.width=canvas.height=size
      x+=(pointer*.5+((base-scrollY)/innerHeight-.5)*.49-x)*.085
      spin+=((+document.body.dataset.look)*1.7-spin)*.052
