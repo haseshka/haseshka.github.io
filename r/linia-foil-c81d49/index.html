@@ -339,6 +339,7 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 @media(max-width:600px){
  .chrome-seam svg{width:128%;margin-left:-14%}
 }
+.chrome-seam[tabindex="-1"]:focus{outline:none}
 </style>
 <body id="top" data-look="1" class="short">
 <header><a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 50C26 55 55 0 35 4S20 63 59 48C72 37 25 12 9 27S30 50 42 17"/><path d="M11 50Q31 34 52 4"/></g></svg><span>Тату-студия<br>Москва</span></a>
@@ -353,9 +354,9 @@ footer{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap
 </defs></svg>
 <div class="cast layer" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="assets/close1.webp"><img src="assets/dark1.webp" alt=""></picture></div>
 <div class="flourish" aria-hidden="true"><div class="metal stroke" aria-hidden="true"><img src="assets/stroke.webp" alt=""><canvas data-model="stroke"></canvas></div></div>
-<div class="choices"><a href="#works">Смотреть работы <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><button class="cta" data-open="booking">Обсудить эскиз <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+<div class="choices"><a href="#works-transition">Смотреть работы <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><button class="cta" data-open="booking">Обсудить эскиз <svg class="ui-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
 </section>
-<div class="chrome-seam" aria-hidden="true">
+<div id="works-transition" class="chrome-seam" aria-hidden="true">
 <svg viewBox="0 0 1440 150" preserveAspectRatio="none" focusable="false">
 <defs>
  <path id="seam-body" d="M-50 56C153 112 290 24 454 24C558 24 613 57 708 74C830 96 918 74 1033 47C1201 7 1314 23 1490 57L1490 99C1310 64 1225 56 1055 90C904 121 828 128 700 105C584 84 537 49 451 50C266 52 153 145 -50 99Z"/>
