@@ -67,18 +67,22 @@
  const palette=[[.87,.016,.075],[.028,.13,.98],[.85,.61,1]]
  let pointer=0
  addEventListener('pointermove',e=>{pointer=e.clientX/innerWidth-.5},{passive:true})
- function init(canvas) {
+ async function init(canvas) {
    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'})
    if(!gl)return
+   const asyncCompile=gl.getExtension('KHR_parallel_shader_compile')
    const program=gl.createProgram()
    for(const [kind,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
      const sh=gl.createShader(kind)
      gl.shaderSource(sh,source)
      gl.compileShader(sh)
-     if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+
      gl.attachShader(program,sh)
    }
    gl.linkProgram(program)
+   while(asyncCompile && !gl.isContextLost() && !gl.getProgramParameter(program,asyncCompile.COMPLETION_STATUS_KHR))
+     await new Promise(resolve=>requestAnimationFrame(resolve))
+   if(gl.isContextLost())return
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
    gl.useProgram(program)
    const kind=models[canvas.dataset.model],N=small.matches?100:160,M=small.matches?26:42
@@ -103,36 +107,39 @@
    gl.enable(gl.DEPTH_TEST)
    const uniform=Object.fromEntries(['kind','time','turn','shift','tint','bead'].map(k=>[k,gl.getUniformLocation(program,k)]))
    gl.uniform1f(uniform.kind,kind)
+   let ready=false
    let x=0,spin=0,last=0,raf,visible=false,lost=false,clock=0,pace=0
    const tint=[...palette[+document.body.dataset.look]]
    const wrap=canvas.parentElement
+   let width=canvas.clientWidth
+   new ResizeObserver(()=>{width=canvas.clientWidth}).observe(canvas)
    function render(now){
-     if(!visible||lost||document.hidden||reduced.matches){if(lost||reduced.matches)wrap.classList.remove('ready');last=0;return}
+     if(!visible||lost||document.hidden||reduced.matches){if(lost||reduced.matches){ready=false;wrap.classList.remove('ready')}last=0;return}
      raf=requestAnimationFrame(render)
      const dt=last?now-last:0
-     if(dt && dt<(small.matches?32:22)+pace)return
-     if(dt>70)pace=Math.min(24,pace+3)
-     else if(dt<55)pace=Math.max(0,pace-.35)
+     if(dt && dt<(small.matches?32:15)+pace)return
+     if(dt>43)pace=Math.min(24,pace+3)
+     else if(dt<39)pace=Math.max(0,pace-.35)
      last=now
      clock+=Math.min(60,dt)
-     const size=Math.min(small.matches?318:540,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2)))
-     if(canvas.width!==size)canvas.width=canvas.height=size
-     x+=(pointer-x)*.12
-     spin+=((+document.body.dataset.look)*1.5-spin)*.07
-     gl.viewport(0,0,size,size)
+     const size=Math.min(small.matches?318:540,Math.round(width*Math.min(devicePixelRatio,2)))
+     if(!size)return
+     if(canvas.width!==size||canvas.height!==size){canvas.width=canvas.height=size;gl.viewport(0,0,size,size)}
+     x+=(pointer-x)*(1-Math.pow(.88,dt/33.33))
+     spin+=((+document.body.dataset.look)*1.5-spin)*(1-Math.pow(.93,dt/33.33))
      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
      gl.uniform1f(uniform.time,clock*.00037)
      gl.uniform1f(uniform.turn,spin)
      gl.uniform1f(uniform.shift,x)
      const target=palette[+document.body.dataset.look]
-     for(let j=0;j<3;j++)tint[j]+=(target[j]-tint[j])*.19
+     for(let j=0;j<3;j++)tint[j]+=(target[j]-tint[j])*(1-Math.pow(.81,dt/33.33))
      gl.uniform3fv(uniform.tint,tint)
      for(let i=0;i<=(kind===2?0:2);i++){
        gl.uniform1f(uniform.bead,i)
        const [count,offset]=i?ball:main
        gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,offset)
      }
-     wrap.classList.add('ready')
+     if(!ready){wrap.classList.add('ready');ready=true}
    }
    function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
    canvas.addEventListener('webglcontextlost',()=>{lost=true;schedule()})
@@ -143,7 +150,7 @@
  const lazy=new IntersectionObserver(entries=>entries.forEach(e=>{
    if(!e.isIntersecting)return
    lazy.unobserve(e.target)
-   try{init(e.target)}catch(err){console.warn('Static material',err.message)}
- }),{rootMargin:'100px'})
+   init(e.target).catch(err=>console.warn('Static material',err.message))
+ }),{rootMargin:'650px 0px'})
  document.querySelectorAll('canvas').forEach(c=>lazy.observe(c))
 })()
